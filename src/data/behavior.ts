@@ -10,7 +10,7 @@ export const topics = {
 
 export type Topic = keyof typeof topics
 type Entry = [title: string, observation: string, interpretation: string]
-type Behavior = { topic: Topic; source: keyof typeof sources; de: Entry; en: Entry }
+export type Behavior = { topic: Topic; source: keyof typeof sources; de: Entry; en: Entry }
 
 export const behaviors: Behavior[] = [
   {

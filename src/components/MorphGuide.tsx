@@ -1,4 +1,5 @@
 import { MorphComparison } from "./MorphComparison"
+import { MorphTraitsTable } from "./MorphTraitsTable"
 import { useState } from "react"
 import { useLanguage } from "@/i18n/language-provider"
 import { basics, groups, profiles, references, type Profile } from "@/data/morphs"
@@ -97,6 +98,8 @@ export function MorphGuide({ guide }: { guide: { name: string, key: number } }) 
         </div>
         <ProfileBrowser key={guide.key} initial={guide.name} />
         <PunnettSquare />
+        <MorphTraitsTable />
+
         <h3 className="font-serif text-display-sm mt-14 mb-6">{de ? "Grundbegriffe der Genetik" : "Genetics essentials"}</h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-7">
           {basics.map(item => <article key={item[0]} className="border-t border-border pt-4">

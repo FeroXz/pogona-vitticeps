@@ -79,6 +79,7 @@ export function CareGuide() {
           <p><strong className="text-foreground">{isDe ? "Wechsel:" : "Replacement:"}</strong> {isDe ? "Nach Messwert und Herstellerangaben. Sichtbares Licht verrät wenig über die UVB-Leistung." : "Use measurements and manufacturer guidance. Visible light cannot indicate UVB output."}</p>
           <p><strong className="text-foreground">{isDe ? "Steuerung:" : "Control:"}</strong> {isDe ? "Dimm-Thermostat für Wärmespot; digitaler Timer für Photoperiode." : "Dimming thermostat for basking lamp; digital timer for photoperiod."}</p>
           <p><strong className="text-foreground">{isDe ? "Messung:" : "Measurement:"}</strong> {isDe ? "IR-Thermometer für Oberflächentemperaturen; Fühler für Lufttemperaturen." : "IR thermometer for surface temps; probe for air temps."}</p>
+          <LightingGradient />
         </div>
       ),
     },
@@ -295,5 +296,33 @@ export function CareGuide() {
         </div>
       </div>
     </section>
+  )
+}
+
+function LightingGradient() {
+  const { isDe } = useLanguage()
+  return (
+    <div className="space-y-2 mt-4">
+      <p className="text-body-sm text-muted-foreground">
+        {isDe ? "Temperaturgradient im Sonnenplatz:" : "Temperature gradient at the basking spot:"}
+      </p>
+      <div
+        className="flex h-3 rounded-full overflow-hidden border border-border/50"
+        role="img"
+        aria-label={isDe ? "Temperaturgradient: warmer Sonnenplatz, kühleres Versteck" : "Temperature gradient: warmer basking spot, cooler hide"}
+      >
+        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-orange-600" style={{ width: "65%" }} />
+        <div className="bg-blue-400" style={{ width: "35%" }} />
+      </div>
+      <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
+        <span>{isDe ? "Abkühlender Bereich" : "Cool area"}</span>
+        <span>{isDe ? "Sonnenplatz" : "Basking spot"}</span>
+      </div>
+      <p className="text-caption text-muted-foreground leading-relaxed">
+        {isDe
+          ? "Messen Sie die Oberflächentemperatur mit einem Infrarot-Thermometer. Der Gradient gibt an, warum Schatten- und Versteckplätze existieren."
+          : "Measure surface temperature with an IR thermometer. The gradient shows why shaded retreats exist."}
+      </p>
+    </div>
   )
 }

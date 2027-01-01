@@ -7,6 +7,8 @@ import { MorphGuide } from "@/components/MorphGuide"
 import { Genetics } from "@/components/Genetics"
 import { CareGuide } from "@/components/CareGuide"
 import { ConservationStatus } from "@/components/ConservationStatus"
+import { HealthAmpel } from "@/components/HealthAmpel"
+import { Reproduction } from "@/components/Reproduction"
 import { Footer } from "@/components/Footer"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider, useLanguage } from "@/i18n/language-provider"
@@ -76,6 +78,8 @@ function AppContent() {
         <MorphGuide guide={guide} />
         <CareGuide />
         <ConservationStatus />
+        <HealthAmpel />
+        <Reproduction />
       </main>
       <Footer onNavigate={navigateToSection} />
     </div>

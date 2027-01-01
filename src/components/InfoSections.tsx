@@ -128,6 +128,71 @@ function HabitatPanel() {
           ))}
         </div>
       </div>
+
+      {/* Temperatur durch den Tag — Luft vs. Sonnenplatz */}
+      <figure className="mt-8 border border-border rounded-xl p-4 sm:p-6 bg-surface">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+          <p className="folio-kicker">
+            {isDe ? "Temperatur im Tagesverlauf" : "Temperature through the day"}
+          </p>
+          <div className="flex flex-wrap gap-3 text-[11px] font-mono text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full border-b border-b-accent" aria-hidden="true" />
+              {isDe ? "Lufttemperatur" : "Air temperature"}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full border-b border-b-forest" aria-hidden="true" />
+              {isDe ? "Sonnenplatz-Oberfläche" : "Basking surface"}
+            </span>
+          </div>
+        </div>
+        <div className="relative w-full h-[120px] max-w-[520px] mx-auto">
+          <svg className="w-full h-full block" viewBox="0 0 560 150" role="img" aria-label={isDe ? "Temperaturkurven durch den Tag" : "Temperature curves through the day"}>
+            <defs />
+            {/* y-Achse 0–70 °C */}
+            <line x1="60" y1="20" x2="60" y2="110" stroke="rgb(var(--border))" strokeWidth="1" />
+            <line x1="60" y1="110" x2="520" y2="110" stroke="rgb(var(--border))" strokeWidth="1" />
+            {[0, 20, 40, 60].map((temp) => {
+              const y = Math.round(110 - (temp / 70) * 90)
+              return (
+                <g key={temp}>
+                  <line x1="56" x2="60" y1={y} y2={y} stroke="rgb(var(--border))" strokeWidth="1" />
+                  <text x="48" y={y + 4} fontSize="9" fontFamily="JetBrains Mono, monospace" fill="rgb(var(--fg-muted))" textAnchor="end">
+                    {temp}
+                  </text>
+                </g>
+              )
+            })}
+            <text x="520" y="126" fontSize="9" fontFamily="JetBrains Mono, monospace" fill="rgb(var(--fg-muted))" textAnchor="end">°C</text>
+            {/* x-Achse */}
+            {[
+              { de: "Morgen", en: "Morning" },
+              { de: "Vormittag", en: "Late morning" },
+              { de: "Mittag", en: "Midday" },
+              { de: "Nachmittag", en: "Afternoon" },
+              { de: "Abend", en: "Evening" },
+              { de: "Nacht", en: "Night" },
+            ].map((label, i) => {
+              const x = 60 + i * 92
+              return (
+                <g key={i}>
+                  <text x={x} y="126" fontSize="9" fontFamily="JetBrains Mono, monospace" fill="rgb(var(--fg-muted))" textAnchor="middle">
+                    {isDe ? label.de : label.en}
+                  </text>
+                </g>
+              )
+            })}
+            {/* Linien */}
+            <polyline points="60,89 152,83 244,73 336,76 428,83 520,92" fill="none" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinejoin="round" />
+            <polyline points="60,64 152,47 244,32 336,41 428,62 520,87" fill="none" stroke="rgb(var(--forest))" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <p className="mt-3 text-caption text-muted-foreground text-center max-w-[56ch] mx-auto leading-relaxed">
+          {isDe
+            ? "Oberflächen unter direkter Sonne erwärmen sich deutlich stärker als die Luft — ein Temperaturgradient im Terrarium gibt der Bartagame die Wahl. Messen Sie mit einem Infrarot-Thermometer die Oberfläche des Sonnenplatzes, nicht nur die Lufttemperatur."
+            : "Surfaces in direct sun heat up well above air temperature — a thermal gradient in the enclosure lets the dragon choose. Measure the basking-surface temperature with an IR thermometer, not just air temperature."}
+        </p>
+      </figure>
     </div>
   )
 }
@@ -189,6 +254,32 @@ function DietPanel() {
           ))}
         </div>
       </div>
+
+      {/* Wild-Diät: nach Anzahl vs. Volumen */}
+      <section className="my-8 border-l-2 border-accent pl-4">
+        <h3 className="folio-kicker mb-4">
+          {isDe ? "Freilandnahrung: nach Anzahl vs. Volumen" : "Wild diet: by count vs. volume"}
+        </h3>
+        <div className="flex gap-6 items-start">
+          <div className="max-w-48 flex-1">
+            <div className="h-4 bg-accent rounded-tight" style={{ width: "95%" }} aria-hidden="true" />
+            <p className="mt-1 text-[10px] font-mono text-muted-foreground">
+              {isDe ? "Nach Anzahl · 95 % Termiten" : "By count · 95 % termites"}
+            </p>
+          </div>
+          <div className="max-w-48 flex-1">
+            <div className="h-4 bg-forest rounded-tight" style={{ width: "54%" }} aria-hidden="true" />
+            <p className="mt-1 text-[10px] font-mono text-muted-foreground">
+              {isDe ? "Nach Volumen · 54 % Pflanzenmaterial" : "By volume · 54 % plant matter"}
+            </p>
+          </div>
+        </div>
+        <p className="mt-3 text-caption text-muted-foreground max-w-[100ch] mx-auto leading-relaxed">
+          {isDe
+            ? "In einer australischen Freilandstudie entfielen rund 95 Prozent der gezählten Beutetiere auf geflügelte Termiten. Nach Volumen nahm dagegen pflanzliches Material mit rund 54 Prozent den größten Raum ein. Die Stichprobe zeigt, wie Bartagamen ein zeitweises reiches Angebot nutzen – ganzjährige Futterquoten lassen sich daraus nicht ableiten."
+            : "In an Australian field study, winged termites accounted for about 95 percent of individual prey counted. Measured by volume, plant matter occupied the largest share at about 54 percent. The sample illustrates how dragons exploit a seasonal abundance of food. It cannot establish a year-round feeding ratio."}
+        </p>
+      </section>
 
       {/* Plant Foods */}
       <div>
