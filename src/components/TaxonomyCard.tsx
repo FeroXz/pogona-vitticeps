@@ -24,7 +24,7 @@ export function TaxonomyCard() {
     <section
       id="taxonomy"
       ref={sectionRef}
-      className={`editorial-section scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
+      className={`editorial-section bg-surface-warm/70 scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
     >
       <div className="editorial-container">
         <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-14">
@@ -53,7 +53,7 @@ export function TaxonomyCard() {
                   <div
                     key={item.rank}
                     className={`flex items-baseline justify-between gap-4 py-4 ${
-                      isSpecies ? "bg-surface-warm/70 -mx-3 px-3 rounded-tight border-b-0 mt-1" : ""
+                      isSpecies ? "bg-surface -mx-3 px-3 rounded-sm border border-border border-b mt-1" : ""
                     }`}
                   >
                     <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground w-24 shrink-0">

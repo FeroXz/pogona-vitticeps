@@ -105,7 +105,7 @@ export function CareGuide() {
     <section
       id="care"
       ref={sectionRef}
-      className={`editorial-section scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
+      className={`editorial-section bg-surface-warm/70 scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
     >
       <div className="editorial-container">
         <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-16">
@@ -270,7 +270,7 @@ export function CareGuide() {
         </div>
 
         {/* Legal DE Band */}
-        <div className="bg-surface-warm/70 border border-border rounded-lg p-6 sm:p-8">
+        <div className="bg-surface border border-border rounded-2xl p-6 sm:p-8">
           <p className="folio-kicker mb-2">Legal Requirements · Germany</p>
           <h3 className="font-serif text-heading-lg text-foreground mb-5">
             Compliance Checklist for Keepers

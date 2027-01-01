@@ -42,7 +42,7 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       ref={ref}
-      className={`border-t border-border bg-surface-warm/60 reveal ${isVisible ? "active" : ""}`}
+      className={`border-t border-border bg-surface-card reveal ${isVisible ? "active" : ""}`}
       role="contentinfo"
     >
       <div className="editorial-container py-16 sm:py-20">

@@ -1,0 +1,26 @@
+{
+  "source": "getdesign.md (oura + claude free catalog)",
+  "colors": {
+    "canvas": "#faf9f5",
+    "surface": "#ffffff",
+    "surface-soft": "#f5f0e8",
+    "surface-card": "#efe9de",
+    "surface-dark": "#181715",
+    "surface-dark-elevated": "#252320",
+    "ink": "#141413",
+    "stone": "#4a4741",
+    "clay": "#6b443d",
+    "espresso": "#39221e",
+    "primary": "#a9583e",
+    "primary-soft": "#cc785c",
+    "gold": "#af751b",
+    "ochre": "#bc924c",
+    "forest": "#224228",
+    "olive": "#5c6f5d",
+    "sage": "#849671",
+    "sage-pale": "#ced4b8",
+    "accent-teal": "#5db8a6",
+    "hairline": "#e6dfd8",
+    "hairline-oura": "#e1dcd3"
+  }
+}

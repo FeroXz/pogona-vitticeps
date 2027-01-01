@@ -10,33 +10,48 @@
 
 @layer base {
   :root {
-    --bg: 250 247 242;
-    --surface: 255 253 248;
-    --surface-warm: 242 236 225;
-    --fg: 28 26 23;
-    --fg-muted: 105 96 89;
-    --border: 222 213 200;
-    --border-soft: 235 229 218;
-    --accent: 192 81 47;
-    --accent-fg: 250 247 242;
-    --forest: 47 91 79;
-    --forest-fg: 250 247 242;
-    --ochre: 155 106 50;
+    /* Tokens synthesized from getdesign.md (claude + oura) */
+    --bg: 250 249 245;            /* #faf9f5 (claude canvas) */
+    --surface: 255 255 255;       /* #ffffff (oura surface) */
+    --surface-warm: 245 240 232;  /* #f5f0e8 (claude surface-soft) */
+    --surface-card: 239 233 222;  /* #efe9de (claude surface-card) */
+    --surface-dark: 24 23 21;     /* #181715 (claude surface-dark) */
+    --surface-dark-elevated: 37 35 32; /* #252320 */
+    --fg: 20 20 19;               /* #141413 (claude ink) */
+    --fg-muted: 96 93 88;         /* accessible warm muted (> 5.5:1 on #faf9f5) */
+    --border: 230 223 216;        /* #e6dfd8 (claude hairline) */
+    --border-soft: 225 220 211;   /* #e1dcd3 (oura hairline) */
+    --accent: 169 88 62;          /* #a9583e (claude primary-active, AA on #fff) */
+    --accent-soft: 204 120 92;    /* #cc785c (claude primary) */
+    --accent-fg: 255 255 255;
+    --forest: 34 66 40;           /* #224228 (oura forest) */
+    --forest-fg: 250 249 245;
+    --olive: 92 111 93;           /* #5c6f5d (oura olive) */
+    --sage: 132 150 113;          /* #849671 (oura sage) */
+    --ochre: 175 117 27;          /* #af751b (oura gold) */
+    --teal: 93 184 166;           /* #5db8a6 (claude accent-teal) */
   }
 
   .dark {
-    --bg: 21 19 16;
-    --surface: 30 27 23;
-    --surface-warm: 39 34 28;
-    --fg: 245 240 230;
-    --fg-muted: 170 160 147;
-    --border: 58 51 43;
-    --border-soft: 44 39 33;
-    --accent: 217 112 79;
-    --accent-fg: 21 19 16;
-    --forest: 102 158 141;
-    --forest-fg: 21 19 16;
-    --ochre: 207 160 100;
+    --bg: 20 19 17;               /* warm obsidian */
+    --surface: 29 27 24;
+    --surface-warm: 37 35 32;     /* #252320 (claude surface-dark-elevated) */
+    --surface-card: 17 16 14;
+    --surface-dark: 14 13 11;
+    --surface-dark-elevated: 26 24 21;
+    --fg: 250 249 245;            /* #faf9f5 */
+    --fg-muted: 168 164 156;
+    --border: 52 49 44;
+    --border-soft: 42 39 35;
+    --accent: 204 120 92;         /* #cc785c (claude coral) */
+    --accent-soft: 218 140 112;
+    --accent-fg: 20 20 19;
+    --forest: 132 178 144;        /* lifted sage-forest for dark legibility */
+    --forest-fg: 20 20 19;
+    --olive: 146 168 144;
+    --sage: 158 178 136;
+    --ochre: 221 170 97;          /* #ddaa61 (oura gold-soft) */
+    --teal: 93 184 166;
   }
 
   * {
@@ -143,9 +158,9 @@
     transform: translateY(0);
   }
 
-  /* Button styles matching Warm Editorial DESIGN.md */
+  /* Button styles inspired by getdesign.md oura pill CTAs */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 font-sans text-label font-medium rounded-card px-5 py-3 transition-all duration-150 ease-editorial focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:pointer-events-none cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 font-sans text-label font-medium rounded-full px-6 py-3 transition-all duration-150 ease-editorial focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:pointer-events-none cursor-pointer;
   }
   .btn-primary {
     @apply bg-accent text-accent-foreground hover:opacity-90 active:scale-[0.98];

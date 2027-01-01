@@ -13,6 +13,9 @@ export default {
         background: 'rgb(var(--bg) / <alpha-value>)',
         surface: 'rgb(var(--surface) / <alpha-value>)',
         'surface-warm': 'rgb(var(--surface-warm) / <alpha-value>)',
+        'surface-card': 'rgb(var(--surface-card) / <alpha-value>)',
+        'surface-dark': 'rgb(var(--surface-dark) / <alpha-value>)',
+        'surface-dark-elevated': 'rgb(var(--surface-dark-elevated) / <alpha-value>)',
         foreground: 'rgb(var(--fg) / <alpha-value>)',
         muted: {
           DEFAULT: 'rgb(var(--surface-warm) / <alpha-value>)',
