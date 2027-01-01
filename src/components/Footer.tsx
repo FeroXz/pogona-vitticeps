@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { GitBranch, X, Sun, Moon, Mail, Heart, Sparkles, Leaf } from "lucide-react"
+import { GitBranch, X, Mail, Heart, Sparkles, Leaf, Sun, Moon } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 import { useTheme } from "@/components/theme-provider"
 
@@ -53,20 +53,19 @@ export function Footer() {
       role="contentinfo"
     >
       <div className="container-wide py-16 lg:py-20">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5 stagger-children">
-          {/* Brand */}
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5 stagger">
           <div className="lg:col-span-2 space-y-6">
-          <div className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-terracotta-500 to-ochre-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_20px_-5px_rgba(var(--accent),0.4)]">
-              <span className="text-white font-display text-xl">◈</span>
+            <div className="flex items-center gap-3 group">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-terracotta-500 to-ochre-500 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                <span className="text-white font-display text-xl">◈</span>
+              </div>
+              <div>
+                <span className="font-display text-heading-lg text-[rgb(var(--foreground))]">
+                  <i className="species-name gradient-text">Pogona vitticeps</i>
+                </span>
+                <p className="font-sans text-caption text-[rgb(var(--muted-foreground))]">Zentralbartagame</p>
+              </div>
             </div>
-            <div>
-              <span className="font-display text-heading-lg text-[rgb(var(--foreground))]">
-                <i className="species-name shiny-text">Pogona vitticeps</i>
-              </span>
-              <p className="font-sans text-caption text-[rgb(var(--muted-foreground))]">Zentralbartagame</p>
-            </div>
-          </div>
 
             <p className="txt-body text-[rgb(var(--muted-foreground))] max-w-[55ch] leading-relaxed">
               A digital field guide for the Central Bearded Dragon.
@@ -79,12 +78,12 @@ export function Footer() {
                   key={social.label}
                   variant="ghost"
                   size="icon"
-                  className={`w-10 h-10 rounded-xl glass card-hover group ${social.color} transition-all duration-300`}
+                  className={`w-10 h-10 rounded-xl bg-[rgb(var(--muted))]/30 border border-border/30 hover:bg-[rgb(var(--muted))]/50 hover:border-terracotta-500/20 transition-all duration-200 ${social.color}`}
                   asChild
                   style={{ transitionDelay: `${index * 100}ms` }}
                 >
                   <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
-                    <social.icon className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
+                    <social.icon className="h-5 w-5 group-hover:scale-105 transition-transform duration-200" aria-hidden="true" />
                     <span className="sr-only">{social.label}</span>
                   </a>
                 </Button>
@@ -97,17 +96,16 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
           <nav className="space-y-3" aria-label="Footer navigation">
             <h4 className="font-display text-heading-sm text-[rgb(var(--foreground))] mb-2">Navigation</h4>
-            <ul className="space-y-2 stagger-children">
+            <ul className="space-y-2 stagger">
               {navLinks.map((item, index) => (
-                <li key={item} style={{ transitionDelay: `${index * 50}ms` }}>
+                <li key={item} style={{ transitionDelay: `${index * 40}ms` }}>
                   <Button
                     variant="ghost"
-                    className="w-full justify-start gap-2 px-3 py-2 text-body-sm rounded-xl glass card-hover group hover:border-terracotta-500/30 hover:text-[rgb(var(--accent))] transition-all duration-300"
+                    className="w-full justify-start gap-2 px-3 py-2 text-body-sm rounded-xl bg-[rgb(var(--muted))]/30 border border-border/30 hover:bg-[rgb(var(--muted))]/50 hover:border-terracotta-500/30 hover:text-[rgb(var(--accent))] transition-all duration-200"
                     asChild
-                    style={{ transitionDelay: `${index * 50}ms` }}
+                    style={{ transitionDelay: `${index * 40}ms` }}
                   >
                     <a href={`#${item.toLowerCase()}`} className="group-hover:translate-x-1 transition-transform">
                       {item}
@@ -118,17 +116,16 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Resources */}
           <nav className="space-y-3" aria-label="Resources">
             <h4 className="font-display text-heading-sm text-[rgb(var(--foreground))] mb-2">Resources</h4>
-            <ul className="space-y-2 stagger-children">
+            <ul className="space-y-2 stagger">
               {resources.map((item, index) => (
-                <li key={item.label} style={{ transitionDelay: `${index * 50}ms` }}>
+                <li key={item.label} style={{ transitionDelay: `${index * 40}ms` }}>
                   <Button
                     variant="ghost"
-                    className="w-full justify-start gap-2 px-3 py-2 text-body-sm rounded-xl glass card-hover group hover:border-terracotta-500/30 hover:text-[rgb(var(--accent))] transition-all duration-300"
+                    className="w-full justify-start gap-2 px-3 py-2 text-body-sm rounded-xl bg-[rgb(var(--muted))]/30 border border-border/30 hover:bg-[rgb(var(--muted))]/50 hover:border-terracotta-500/30 hover:text-[rgb(var(--accent))] transition-all duration-200"
                     asChild
-                    style={{ transitionDelay: `${index * 50}ms` }}
+                    style={{ transitionDelay: `${index * 40}ms` }}
                   >
                     <a href={item.href} target="_blank" rel="noopener noreferrer" className="group-hover:translate-x-1 transition-transform">
                       {item.label}
@@ -139,12 +136,11 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Legal */}
           <div className="space-y-3" aria-label="Legal">
             <h4 className="font-display text-heading-sm text-[rgb(var(--foreground))] mb-2">Legal (DE)</h4>
-            <ul className="space-y-2 stagger-children">
+            <ul className="space-y-2 stagger">
               {legalItems.map((item, index) => (
-                <li key={item} className="group p-3 rounded-xl glass card-hover hover:border-terracotta-500/30 hover:translate-x-1 transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+                <li key={item} className="group p-3 rounded-xl bg-[rgb(var(--muted))]/30 border border-border/30 hover:bg-[rgb(var(--muted))]/50 hover:border-terracotta-500/30 hover:translate-x-1 transition-all duration-200" style={{ transitionDelay: `${index * 40}ms` }}>
                   <div className="flex items-start gap-3">
                     <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center">
                       <Leaf className="h-4 w-4 text-terracotta-500" />
@@ -157,11 +153,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Divider */}
-        <Separator className="my-10 stagger-children" style={{ transitionDelay: "400ms" }} />
+        <Separator className="my-10 stagger" style={{ transitionDelay: "400ms" }} />
 
-        {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 stagger-children" style={{ transitionDelay: "500ms" }}>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 stagger" style={{ transitionDelay: "500ms" }}>
           <p className="text-caption text-[rgb(var(--muted-foreground))] text-center md:text-left">
             © {currentYear} Pogona vitticeps Field Guide.
             <span className="hidden sm:inline"> Crafted for herpetoculture.</span>
@@ -172,7 +166,7 @@ export function Footer() {
             <Button
               variant="ghost"
               size="icon"
-              className="w-10 h-10 rounded-xl glass card-hover group hover:bg-terracotta-500/10 hover:border-terracotta-500/20 transition-all duration-300"
+              className="w-10 h-10 rounded-xl bg-[rgb(var(--muted))]/30 border border-border/30 hover:bg-[rgb(var(--muted))]/50 hover:border-terracotta-500/20 transition-all duration-200"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
               aria-label={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
               aria-pressed={resolvedTheme === "dark"}

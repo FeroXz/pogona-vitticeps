@@ -5,7 +5,6 @@ import { InfoSections } from "@/components/InfoSections"
 import { CareGuide } from "@/components/CareGuide"
 import { ConservationStatus } from "@/components/ConservationStatus"
 import { Footer } from "@/components/Footer"
-import { GlowCursor } from "@/components/GlowCursor"
 import { ThemeProvider } from "@/components/theme-provider"
 
 function App() {
@@ -14,8 +13,7 @@ function App() {
       defaultTheme="system"
       storageKey="pogona-theme"
     >
-      <div className="min-h-screen bg-[rgb(var(--background))] font-sans antialiased relative">
-        <GlowCursor />
+      <div className="min-h-screen bg-[rgb(var(--background))] font-sans antialiased">
         <Header />
         <main>
           <Hero />
