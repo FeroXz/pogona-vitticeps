@@ -2,37 +2,9 @@ import { useLanguage } from "@/i18n/language-provider"
 import { useState } from "react"
 import { Plus, Search } from "lucide-react"
 
-import { limitedGreens, plantSources, plantWarnings } from "@/data/diet"
-
-const sources = {
-  ...plantSources,
-  activity: ["Journal of Animal Ecology", "https://doi.org/10.1111/1365-2656.70091"],
-  regions: ["Smith et al. · Proceedings B", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920320/"],
-  embryo: ["Frontiers in Physiology", "https://doi.org/10.3389/fphys.2018.00278"],
-  capture: ["PubMed · Prey capture", "https://pubmed.ncbi.nlm.nih.gov/17368008/"],
-  sight: ["PubMed · Delboeuf illusion", "https://pubmed.ncbi.nlm.nih.gov/30896231/"],
-  cognition: ["PubMed · Social cognition", "https://pubmed.ncbi.nlm.nih.gov/29291066/"],
-  choice: ["Applied Animal Behaviour Science · Preferences", "https://www.sciencedirect.com/science/article/pii/S0168159125003867"],
-  enrichment: ["Applied Animal Behaviour Science · Enrichment", "https://www.sciencedirect.com/science/article/pii/S0168159125002497"],
-  tracking: ["Molecular Ecology · Wild et al.", "https://doi.org/10.1111/mec.16404"],
-  wildDiet: ["Zoo Biology · Pogona vitticeps", "https://doi.org/10.1002/zoo.21209"],
-  learning: ["Animal Cognition · Social learning", "https://doi.org/10.1007/s10071-014-0803-7"],
-  sleep: ["Science · Sleep in Pogona vitticeps", "https://doi.org/10.1126/science.aaf3621"],
-  teeth: ["PeerJ · Pogona vitticeps", "https://doi.org/10.7717/peerj.5923"],
-  problems: ["VCA · Bearded Dragons – Problems", "https://vcahospitals.com/know-your-pet/bearded-dragons-problems"],
-  intake: ["VCA · Owning Bearded Dragons", "https://vcahospitals.com/know-your-pet/bearded-dragons-owning"],
-  quarantine: ["Merck Veterinary Manual", "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"],
-  museum: ["Australian Museum", "https://australian.museum/learn/animals/reptiles/central-bearded-dragon/"],
-  food: ["VCA · Feeding", "https://vcahospitals.com/know-your-pet/bearded-dragons-feeding"],
-  housing: ["VCA · Housing", "https://vcahospitals.com/know-your-pet/bearded-dragons-housing"],
-  vet: ["VCA · Diseases", "https://vcahospitals.com/know-your-pet/bearded-dragons-diseases"],
-  rest: ["VCA · Brumation", "https://vcahospitals.com/know-your-pet/brumation-in-bearded-dragons"],
-  hygiene: ["CDC · Reptiles", "https://www.cdc.gov/healthy-pets/about/reptiles-and-amphibians.html"],
-  welfare: ["Deutscher Tierschutzbund (PDF)", "https://www.tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Steckbriefe_Infos/Steckbrief_Bartagame_DTSchB.pdf"],
-  genetics: ["Holleley et al. · Nature", "https://www.nature.com/articles/nature14574"],
-  colour: ["Smith et al. · The American Naturalist", "https://doi.org/10.1086/688765"],
-  law: ["§ 2 TierSchG", "https://www.gesetze-im-internet.de/tierschg/__2.html"],
-} as const
+import { sources } from "@/data/sources"
+import { behaviors, responses } from "@/data/behavior"
+import { limitedGreens, plantWarnings } from "@/data/diet"
 
 type Note = [keyof typeof sources, string, string, string, string]
 
@@ -90,6 +62,18 @@ const chapters = {
       "For flowers, both identification and origin matter. Cut flowers may have been treated with pesticides or additives in vase water. Use edible species from a known untreated source. Wild insects can be difficult to identify and may carry pesticide residues. Choose captive-bred feeders. Fireflies can be lethal to lizards."],
   ],
   behavior: [
+    ["museum", "Warum faucht meine Bartagame beim Öffnen der Scheibe?",
+      "Fauchen ist ein Abwehrlaut. Tritt einen Schritt zurück und lass das Tier selbst entscheiden, ob es sich zurückzieht. Achte beim nächsten Öffnen darauf, ob der Laut schon beim Schieben der Scheibe, beim Griff zur Futterschale oder erst bei direkter Annäherung entsteht. Provoziere die Reaktion nicht absichtlich. Atemgeräusche in Ruhe gehören tierärztlich abgeklärt.",
+      "Why does my dragon hiss when I open the enclosure?",
+      "Hissing is a defensive sound. Step back and allow the animal to retreat. Next time you open the enclosure, notice whether the sound occurs as the door slides, when you reach for the bowl or only as your hand approaches the dragon. Avoid deliberately provoking a response. Noisy breathing at rest needs veterinary assessment."],
+    ["rspca", "Wie gewöhne ich die Bartagame an meine Anwesenheit?",
+      "Beginne mit den normalen Pflegeschritten. Stelle die Schale ruhig ab und ziehe die Hand wieder zurück. Beobachte, ob das Tier seine vorherige Tätigkeit fortsetzt. Wenn es ausweicht, folge ihm nicht bis ins Versteck. Ein hilfreiches erstes Ziel ist, dass die Bartagame in deiner Gegenwart selbstständig frisst oder ihren Platz wechselt.",
+      "How can I help a dragon get used to my presence?",
+      "Start with ordinary care. Set down the bowl gently and withdraw your hand. See whether the dragon resumes its previous activity. If it moves away, avoid following it into its hide. A useful first goal is for the dragon to eat or move between perches voluntarily while you are nearby."],
+    ["quarantine", "Wie dokumentiere ich auffälliges Verhalten für die Tierarztpraxis?",
+      "Filme nach Möglichkeit aus etwas Abstand den ganzen Körper und die Umgebung. Ein Eintrag könnte so aussehen – um 10 Uhr kurz nach der Fütterung drei Minuten an der linken Scheibe gekratzt, dann selbstständig zur Wurzel gewechselt. Ergänze, seit wann das vorkommt, ob es häufiger wird und was sich an Licht, Wärme oder Einrichtung geändert hat. Bei einem Notfall hat der Anruf Vorrang.",
+      "How should I document unusual behaviour for a vet?",
+      "If possible, film the whole animal and its surroundings from a distance. An example entry might read “10 am, just after feeding, scratched the left pane for three minutes, then moved to the root unaided.” Add when it began, whether it is becoming more frequent and any changes to lighting, heat or furnishings. In an emergency, call first."],
     ["museum", "Ist ein offenes Maul beim Sonnen normal?",
       "Eine Bartagame kann am Sonnenplatz das Maul öffnen und über die feuchten Schleimhäute Wärme abgeben. Beobachte, ob sie frei in den Schatten wechseln kann und das Maul dort wieder schließt. Angestrengte Atmung, Schleim oder ein dauerhaft geöffnetes Maul in Ruhe sind Warnzeichen. Bei Atemnot sofort den tierärztlichen Notdienst kontaktieren.",
       "Is an open mouth normal while basking?",
@@ -320,6 +304,14 @@ function ChapterFeature({ chapter }: { chapter: keyof typeof chapters }) {
   )
 }
 
+const behaviorNotes: Note[] = behaviors.map(({ source, de, en }) => [
+  source, de[0], de[1] + " " + de[2], en[0], en[1] + " " + en[2],
+])
+
+const responseNotes: Note[] = responses.de.map(([title, body], index) => [
+  (["rspca", "vet", "emergency"] as const)[index], title, body, responses.en[index][0], responses.en[index][1],
+])
+
 const plantNotes: Note[] = plantWarnings.map(({ source, de, en }) => [
   source, "Nicht verfüttern · " + de[0], de[1], "Do not feed · " + en[0], en[1],
 ])
@@ -336,6 +328,8 @@ export function NoteSearch() {
     ...Object.values(features).flatMap(({ title, entries }) =>
       title[isDe ? 0 : 1].toLowerCase().includes(term) ? entries : entries.filter(matches)
     ),
+    ...responseNotes.filter(matches),
+    ...behaviorNotes.filter(matches),
     ...plantNotes.filter(matches),
     ...Object.values(studies).filter(matches),
     ...Object.values(chapters).flat().filter(matches),

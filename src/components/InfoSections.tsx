@@ -5,7 +5,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { getDietData, limitedGreens, plantSources, plantWarningGroups } from "@/data/diet"
-import { getBehaviorData } from "@/data/behavior"
+import { BehaviorPanel } from "./BehaviorPanel"
 import { getBiologyData } from "@/data/biology"
 import { useReveal } from "@/hooks/useReveal"
 import { useLanguage } from "@/i18n/language-provider"
@@ -363,101 +363,6 @@ function DietPanel() {
   )
 }
 
-function BehaviorPanel() {
-  const { lang, isDe } = useLanguage()
-  const { behaviors, dailyCycle, stressSignals } = getBehaviorData(lang)
-
-  return (
-    <div className="space-y-12">
-      <div>
-        <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
-          {isDe ? "Verhaltensrepertoire" : "Behavioral Repertoire"}
-        </h3>
-        <div className="grid md:grid-cols-2 gap-x-12">
-          {behaviors.map((item, idx) => (
-            <article
-              key={item.name}
-              className="py-6 border-b border-border/80 flex gap-5"
-            >
-              <span className="font-mono text-[11px] text-muted-foreground tabular pt-1 shrink-0">
-                0{idx + 1}
-              </span>
-              <div>
-                <h4 className="font-serif text-heading-lg text-foreground">{item.name}</h4>
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent mt-1">
-                  {item.trigger}
-                </p>
-                <p className="text-body-sm text-muted-foreground mt-2 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid lg:grid-cols-12 gap-12 pt-4">
-        <div className="lg:col-span-7">
-          <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
-            {isDe ? "Beispiel für einen Tagesablauf" : "Daily Activity Cycle"}
-          </h3>
-          <ol className="divide-y divide-border/80">
-            {dailyCycle.map((item) => (
-              <li
-                key={item.phase}
-                className="grid sm:grid-cols-[112px_96px_1fr] gap-1 sm:gap-4 py-4 items-baseline"
-              >
-                <span className="font-mono text-data-sm text-accent tabular">
-                  {item.time}
-                </span>
-                <span className="font-serif text-heading-sm text-foreground">
-                  {item.phase}
-                </span>
-                <span className="text-body-sm text-muted-foreground">
-                  {item.behavior}
-                  <span className="font-mono text-[11px] text-muted-foreground/80 ml-2">
-                    ({item.temp})
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <aside className="lg:col-span-5 lg:border-l lg:border-border lg:pl-10 space-y-8">
-          <div>
-            <h3 className="folio-kicker pb-3 border-b border-accent/40 text-accent mb-4">
-              {isDe ? "Akute Stresssignale" : "Acute Stress Signals"}
-            </h3>
-            <ul className="space-y-2 text-body-sm text-foreground/90">
-              {stressSignals.acute.map((signal) => (
-                <li key={signal} className="flex items-baseline gap-2.5">
-                  <span className="text-accent font-mono text-xs" aria-hidden="true">!</span>
-                  <span>{signal}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="folio-kicker pb-3 border-b border-ochre/40 text-ochre mb-4">
-              {isDe ? "Chronische Stressindikatoren" : "Chronic Stress Indicators"}
-            </h3>
-            <ul className="space-y-2 text-body-sm text-muted-foreground">
-              {stressSignals.chronic.map((signal) => (
-                <li key={signal} className="flex items-baseline gap-2.5">
-                  <span className="text-ochre font-mono text-xs" aria-hidden="true">—</span>
-                  <span>{signal}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-      </div>
-    </div>
-  )
-}
-
 function BiologyPanel() {
   const { lang, isDe } = useLanguage()
   const { anatomy, reproduction, healthIssues } = getBiologyData(lang)
@@ -573,7 +478,7 @@ export function InfoSections({ activeTab, onTabChange }: InfoSectionsProps) {
 
           <TabsContent value="habitat"><ResearchNote chapter="habitat" /><HabitatPanel /><FieldNotes chapter="habitat" /></TabsContent>
           <TabsContent value="diet"><ResearchNote chapter="diet" /><DietPanel /><FieldNotes chapter="diet" /></TabsContent>
-          <TabsContent value="behavior"><ResearchNote chapter="behavior" /><BehaviorPanel /><FieldNotes chapter="behavior" /></TabsContent>
+          <TabsContent value="behavior"><BehaviorPanel /><ResearchNote chapter="behavior" /><FieldNotes chapter="behavior" /></TabsContent>
           <TabsContent value="biology"><ResearchNote chapter="biology" /><BiologyPanel /><FieldNotes chapter="biology" /></TabsContent>
         </Tabs>
       </div>
