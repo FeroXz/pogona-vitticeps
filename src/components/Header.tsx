@@ -20,6 +20,7 @@ export function Header({ onNavigate }: HeaderProps) {
     { label: isDe ? "Naturgeschichte" : "Natural History", href: "#habitat" },
     { label: isDe ? "Ernährung" : "Diet", href: "#diet" },
     { label: isDe ? "Verhalten" : "Behavior", href: "#behavior" },
+    { label: isDe ? "Genetik-Rechner" : "Genetics Calculator", href: "#genetics" },
     { label: isDe ? "Haltung" : "Husbandry", href: "#care" },
     { label: isDe ? "Artenschutz" : "Conservation", href: "#conservation" },
   ] as const
@@ -63,7 +64,7 @@ export function Header({ onNavigate }: HeaderProps) {
           </a>
 
           <nav
-            className="hidden lg:flex items-center gap-6"
+            className="hidden xl:flex items-center gap-4"
             aria-label={isDe ? "Hauptbereiche" : "Primary sections"}
           >
             {navItems.map((item) => (
@@ -146,7 +147,7 @@ export function Header({ onNavigate }: HeaderProps) {
                   : "Open navigation menu"
               }
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
+              className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
             >
               {mobileOpen ? (
                 <X className="h-[18px] w-[18px]" strokeWidth={1.5} />
@@ -159,7 +160,7 @@ export function Header({ onNavigate }: HeaderProps) {
 
         {mobileOpen && (
           <nav
-            className="lg:hidden border-t border-border py-4 animate-fade-in"
+            className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border py-4 animate-fade-in"
             aria-label={isDe ? "Mobile Navigation" : "Mobile navigation"}
           >
             <div className="flex flex-col divide-y divide-border/60">

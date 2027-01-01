@@ -3,6 +3,7 @@ import { Header } from "@/components/Header"
 import { Hero } from "@/components/Hero"
 import { TaxonomyCard } from "@/components/TaxonomyCard"
 import { InfoSections, type InfoTabId } from "@/components/InfoSections"
+import { Genetics } from "@/components/Genetics"
 import { CareGuide } from "@/components/CareGuide"
 import { ConservationStatus } from "@/components/ConservationStatus"
 import { Footer } from "@/components/Footer"
@@ -36,7 +37,12 @@ function AppContent() {
   useEffect(() => {
     const handleHash = () => {
       const id = window.location.hash.replace(/^#/, "")
-      if (isInfoTab(id)) {
+      if (id === "genetics") {
+        requestAnimationFrame(async () => {
+          await document.fonts.ready
+          if (window.location.hash === "#genetics") document.getElementById(id)?.scrollIntoView({ behavior: "instant" })
+        })
+      } else if (isInfoTab(id)) {
         setActiveInfoTab(id)
         requestAnimationFrame(() => {
           document.getElementById("biology")?.scrollIntoView({ behavior: "smooth" })
@@ -64,6 +70,7 @@ function AppContent() {
           setActiveInfoTab(tab)
           window.history.replaceState(null, "", `#${tab}`)
         }} />
+        <Genetics />
         <CareGuide />
         <ConservationStatus />
       </main>

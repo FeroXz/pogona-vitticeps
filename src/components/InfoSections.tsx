@@ -63,6 +63,7 @@ function HabitatPanel() {
         <div className="overflow-hidden rounded-lg">
           <img
             src={habitatPlate}
+            width={1344} height={756}
             alt={isDe
               ? "Minimalistische Wasserfarben-und-Tusche-Illustration von zentraler australischer Trockenlandschaft mit rotem Terracotta-Boden, Spinifex, Sandsteinfelsen und Mallee-Eukalypten"
               : "Minimalist watercolor-and-ink illustration of central Australian arid scrubland with red terracotta earth, spinifex grass, sandstone rock outcrop, and mallee eucalyptus"}
