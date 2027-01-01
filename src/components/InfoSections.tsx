@@ -4,7 +4,7 @@ import { FieldNotes, NoteSearch, ResearchNote } from "./FieldNotes"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import { getDietData, limitedGreens, plantSources, plantWarnings } from "@/data/diet"
+import { getDietData, limitedGreens, plantSources, plantWarningGroups } from "@/data/diet"
 import { getBehaviorData } from "@/data/behavior"
 import { getBiologyData } from "@/data/biology"
 import { useReveal } from "@/hooks/useReveal"
@@ -219,22 +219,27 @@ function DietPanel() {
         </div>
         <p className="mt-3 max-w-[72ch] text-body-sm text-muted-foreground">
           {isDe
-            ? "Prüfe Salatmischungen, Küchenreste und selbst gepflückte Kräuter vor dem Füttern. Diese Pflanzen können leicht dazwischenrutschen."
-            : "Check salad mixes, kitchen scraps and freshly picked greens before feeding. These plants are easy to overlook."}
+            ? "Prüfe Salatmischungen, Küchenreste und selbst gepflückte Kräuter vor dem Füttern. Achte auch auf Pflanzen in Reichweite deiner Bartagame. Die Liste zeigt Beispiele und ist nicht vollständig."
+            : "Check salad mixes, kitchen scraps and freshly picked greens before feeding. Check plants within reach of your dragon too. This list gives examples and is not exhaustive."}
         </p>
-        <dl className="mt-5 grid gap-x-9 sm:grid-cols-2 lg:grid-cols-3">
-          {plantWarnings.map(({ de, en }) => {
-            const [name, reason] = isDe ? de : en
-            return (
-              <div key={de[0]} className="border-t border-border py-5">
-                <dt className="font-serif text-heading-md text-foreground">
-                  <span className="mr-2 text-accent" aria-hidden="true">×</span>{name}
-                </dt>
-                <dd className="mt-2 text-body-sm leading-relaxed text-foreground/85">{reason}</dd>
-              </div>
-            )
-          })}
-        </dl>
+        {plantWarningGroups.map((group) => (
+          <div key={group.de} className="mt-8">
+            <h4 className="folio-kicker mb-3">{group[lang]}</h4>
+            <dl className="grid gap-x-9 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((item) => {
+                const [name, reason] = item[lang]
+                return (
+                  <div key={item.de[0]} className="min-w-0 border-t border-border py-5">
+                    <dt className="font-serif text-heading-md text-foreground [overflow-wrap:anywhere]">
+                      <span className="mr-2 text-accent" aria-hidden="true">×</span>{name}
+                    </dt>
+                    <dd className="mt-2 text-body-sm leading-relaxed text-foreground/85">{reason}</dd>
+                  </div>
+                )
+              })}
+            </dl>
+          </div>
+        ))}
         <div className="my-4 border-l-2 border-ochre pl-5">
           <p className="folio-kicker mb-2">{isDe ? "Nur selten anbieten" : "Offer sparingly"}</p>
           <h4 className="font-serif text-heading-md text-foreground">{limitedGreens[lang][0]}</h4>

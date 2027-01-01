@@ -134,6 +134,9 @@ const feedingScheduleData: Record<Language, FeedingRow[]> = {
 }
 
 export const plantSources = {
+  wildPlants: ["APES · Wild plants", "https://carebase.apes.org.uk/books/reptile-food-nutrition/page/wild-plants-and-flowers"],
+  indoorPlants: ["PetSmart · Terrarium plants", "https://www.petsmart.com/learning-center/reptile-care/terrarium-plant-guide-reptiles-amphibians"],
+  lookalikes: ["BfR · Verwechslungsgefahr", "https://www.bfr.bund.de/presseinformation/baerlauch-vorsicht-vor-verwechslungen/"],
   avoid: ["APES · CareBase", "https://carebase.apes.org.uk/books/reptile-food-nutrition/page/foods-to-never-feed"],
   onions: ["PetMD", "https://www.petmd.com/reptile/bearded-dragon-care-sheet"],
   greens: ["VCA Animal Hospitals", "https://vcahospitals.com/know-your-pet/bearded-dragons-feeding"],
@@ -145,7 +148,7 @@ type PlantWarning = {
   en: [name: string, reason: string]
 }
 
-export const plantWarnings: PlantWarning[] = [
+const kitchenWarnings: PlantWarning[] = [
   {
     source: 'onions',
     de: ['Zwiebeln und Frühlingszwiebeln', 'Auch die grünen Röhren gehören zur Zwiebel. Lass sie beim Schneiden von Salat weg und stelle die Portion für die Bartagame vor dem Mischen beiseite.'],
@@ -171,12 +174,111 @@ export const plantWarnings: PlantWarning[] = [
     de: ['Tomatengrün und rohe Kartoffeln', 'Blätter und Stängel von Tomaten und Kartoffeln können giftige Pflanzenstoffe enthalten. Sortiere auch grüne Kelchblätter, Kartoffelkeime und rohe Kartoffelschalen aus.'],
     en: ['Tomato foliage and raw potatoes', 'Tomato and potato leaves and stems can contain toxic compounds. Discard the green caps of tomatoes, potato sprouts and raw potato peelings too.'],
   },
+]
+
+export const plantWarningGroups: { de: string; en: string; items: PlantWarning[] }[] = [
+  { de: 'Küche und Gemüsebeet', en: 'Kitchen and vegetable patch', items: kitchenWarnings },
   {
-    source: 'avoid',
-    de: ['Hahnenfuß und andere giftige Wildpflanzen', 'Beim Sammeln von Löwenzahn kann gelb blühender Hahnenfuß (Butterblume) mit in den Korb geraten. Auch Fingerhut und Efeu aussortieren. Verfüttere nur Pflanzen, die du sicher bestimmen kannst.'],
-    en: ['Buttercups and other poisonous wild plants', 'Yellow buttercups can end up among freshly picked dandelions. Exclude foxglove and ivy too. Only offer plants you can confidently identify as safe.'],
+    de: "Wiese und Waldrand",
+    en: "Meadows and woodland edges",
+    items: [
+      {
+        source: 'wildPlants',
+        de: ["Hahnenfuß (Butterblume)", "Beim Pflücken von Löwenzahn können gelb blühende Hahnenfüße im Korb landen. Prüfe jede Pflanze einzeln, bevor du das Grün zerkleinerst."],
+        en: ["Buttercups", "Yellow buttercups can end up among freshly picked dandelions. Check each plant before chopping the greens."],
+      },
+      {
+        source: 'wildPlants',
+        de: ["Jakobskreuzkraut (Jakobs-Greiskraut)", "Die Pflanze enthält leberschädigende Stoffe. Auch junge Blattrosetten ohne die auffälligen gelben Blüten gehören nicht ins Futter."],
+        en: ["Common ragwort", "Ragwort contains compounds that can damage the liver. Avoid young leaf rosettes even before the distinctive yellow flowers appear."],
+      },
+      {
+        source: 'wildPlants',
+        de: ["Fingerhut", "Blätter und Blüten enthalten herzwirksame Giftstoffe. Gerade vor der Blüte kann die bodennahe Blattrosette zwischen anderen Wildkräutern leicht übersehen werden."],
+        en: ["Foxglove", "Leaves and flowers contain cardiac glycosides. The low rosette can be hard to spot among other plants before flowering."],
+      },
+      {
+        source: 'lookalikes',
+        de: ["Maiglöckchen und Herbstzeitlose", "Ihre Blätter werden im Frühjahr mit Bärlauch verwechselt. Keine der drei Pflanzen gehört als Grünfutter in die Schale."],
+        en: ["Lily of the valley and autumn crocus", "Their spring leaves can be mistaken for wild garlic. Keep all three out of the food bowl."],
+      },
+      {
+        source: 'wildPlants',
+        de: ["Efeu", "Efeu wächst auch als Bodendecker zwischen Wildkräutern. Weder Blätter noch Beeren anbieten. Entferne Ranken von gesammelten Kletterästen."],
+        en: ["English ivy", "Ivy can grow among ground vegetation. Exclude both leaves and berries and remove vines from collected climbing branches."],
+      },
+      {
+        source: 'wildPlants',
+        de: ["Lupinen und Duftwicken", "Die Schoten der Duftwicke sehen aus wie kleine Erbsenschoten. Anders als Zuckerschoten sind sie kein Futter. Auch Blüten und Samen von Zierlupinen weglassen."],
+        en: ["Lupins and sweet peas", "Ornamental sweet pea pods resemble small edible pea pods. Keep them separate from sugar snap peas. Exclude ornamental lupin flowers and seeds too."],
+      },
+    ],
+  },
+  {
+    de: "Garten, Balkon und Hecken",
+    en: "Gardens, balconies and hedges",
+    items: [
+      {
+        source: 'wildPlants',
+        de: ["Narzissen, Tulpen und Hasenglöckchen", "Sortiere auch einzelne Blütenblätter und grüne Triebe dieser Zwiebelpflanzen aus. Schnittblumenreste sind kein Ersatz für essbare Blüten."],
+        en: ["Daffodils, tulips and bluebells", "Exclude loose petals and green shoots from these bulbs. Leftover cut flowers are unsuitable substitutes for edible blossoms."],
+      },
+      {
+        source: 'indoorPlants',
+        de: ["Oleander", "Alle Pflanzenteile enthalten herzwirksame Giftstoffe. Halte auch abgefallene Blätter und abgeschnittene Zweige vom Futter und Terrarium fern."],
+        en: ["Oleander", "All parts contain cardiac glycosides. Keep fallen leaves and pruned branches away from food and the enclosure."],
+      },
+      {
+        source: 'wildPlants',
+        de: ["Rhododendron und Azaleen", "Die auffälligen Blüten eignen sich nicht als farbige Futterbeigabe. Prüfe unter den Sträuchern gesammelte Kräuter auf abgefallene Blüten und Blätter."],
+        en: ["Rhododendrons and azaleas", "Do not add the colourful blossoms to a salad. Check herbs collected beneath shrubs for fallen petals and leaves."],
+      },
+      {
+        source: 'wildPlants',
+        de: ["Eibe", "Schon einzelne Nadeln können im Grünfutter übersehen werden. Sammle nicht unmittelbar unter Eibenhecken und verwende keinen Heckenschnitt zur Einrichtung."],
+        en: ["Yew", "Individual needles are easily missed among greens. Avoid picking beneath yew hedges or using hedge clippings in an enclosure."],
+      },
+      {
+        source: 'wildPlants',
+        de: ["Goldregen", "Die hängenden Blütentrauben und die späteren Hülsen mit Samen sind giftig. Prüfe besonders Futter, das unter dem Baum gesammelt wurde."],
+        en: ["Laburnum (golden chain tree)", "The hanging flower clusters and the seed pods that follow are poisonous. Check greens picked beneath the tree carefully."],
+      },
+      {
+        source: 'wildPlants',
+        de: ["Liguster", "Liguster wird oft als Hecke gepflanzt. Halte Blätter und dunkle Beeren von der Futterschale fern, besonders nach dem Heckenschnitt."],
+        en: ["Privet", "Privet is widely grown as a hedge. Keep leaves and dark berries out of the food bowl, especially after trimming."],
+      },
+    ],
+  },
+  {
+    de: "Zimmerpflanzen und Terrariendekoration",
+    en: "Houseplants and enclosure décor",
+    items: [
+      {
+        source: 'indoorPlants',
+        de: ["Efeutute und Philodendron", "Beide enthalten Kalziumoxalat-Kristalle, die beim Anbeißen das Maul reizen können. Halte auch herabhängende Triebe außer Reichweite."],
+        en: ["Pothos and philodendron", "Both contain calcium oxalate crystals that can irritate the mouth when chewed. Keep trailing stems out of reach."],
+      },
+      {
+        source: 'indoorPlants',
+        de: ["Dieffenbachie", "Der Pflanzensaft kann schon bei Kontakt reizen. Verwende die Pflanze auch dann nicht im Terrarium, wenn deine Bartagame bisher kaum an Blättern knabbert."],
+        en: ["Dieffenbachia (dumb cane)", "The sap can irritate on contact. Keep this plant out of the enclosure even if your dragon rarely nibbles leaves."],
+      },
+      {
+        source: 'indoorPlants',
+        de: ["Einblatt (Spathiphyllum)", "Die Blätter enthalten reizende Kalziumoxalat-Kristalle. Wähle für erreichbare Bereiche nur Pflanzen, die das Tier gefahrlos anknabbern darf."],
+        en: ["Peace lily (Spathiphyllum)", "Its leaves contain irritating calcium oxalate crystals. Only use plants that are safe to nibble wherever the dragon can reach them."],
+      },
+      {
+        source: 'indoorPlants',
+        de: ["Wolfsmilchgewächse der Gattung Euphorbia", "Manche Arten sehen Kakteen ähnlich. Aus verletzten Trieben tritt stark reizender Milchsaft aus. Auch Weihnachtsstern und Christusdorn gehören zu dieser Gattung."],
+        en: ["Spurges (Euphorbia)", "Some resemble cacti. Damaged stems release irritating milky sap. Poinsettia and crown of thorns belong to this genus too."],
+      },
+    ],
   },
 ]
+
+export const plantWarnings = plantWarningGroups.flatMap(({ items }) => items)
 
 export const limitedGreens: PlantWarning = {
   source: 'greens',
