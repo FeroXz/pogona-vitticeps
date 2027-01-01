@@ -20,6 +20,8 @@
     --card-foreground: 26 26 26;  /* charcoal-900 */
     --glass: 255 255 255;         /* glass base */
     --glass-border: 232 228 221;  /* glass border */
+    --spinifex: 100 140 100;      /* spinifex-500 */
+    --ochre: 212 165 116;         /* ochre-500 */
   }
 
   .dark {
@@ -36,6 +38,8 @@
     --card-foreground: 250 245 240;
     --glass: 32 32 32;            /* dark glass base */
     --glass-border: 62 58 54;     /* dark glass border */
+    --spinifex: 70 160 70;        /* spinifex-400 */
+    --ochre: 220 180 130;         /* ochre-400 */
   }
 }
 
@@ -56,7 +60,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Selection */
   ::selection {
     @apply bg-terracotta-500/30 text-charcoal-900;
   }
@@ -65,12 +68,10 @@
     @apply bg-terracotta-400/40 text-charcoal-900;
   }
 
-  /* Focus visible */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 
-  /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -82,7 +83,6 @@
     }
   }
 
-  /* Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -103,9 +103,6 @@
 }
 
 @layer components {
-  /* ==========================================
-     TYPOGRAPHY UTILITIES
-     ========================================== */
   .txt-display-xl { @apply font-display text-display-xl; }
   .txt-display-lg { @apply font-display text-display-lg; }
   .txt-display-md { @apply font-display text-display-md; }
@@ -127,12 +124,16 @@
   /* Gradient text utilities */
   .gradient-text {
     @apply bg-gradient-to-r from-terracotta-500 via-ochre-500 to-terracotta-600 bg-clip-text text-transparent;
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
   }
   .dark .gradient-text {
     @apply from-terracotta-400 via-ochre-400 to-terracotta-500;
   }
   .gradient-text-warm {
     @apply bg-gradient-to-r from-ochre-500 via-terracotta-500 to-amber-500 bg-clip-text text-transparent;
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
   }
   .dark .gradient-text-warm {
     @apply from-ochre-400 via-terracotta-400 to-amber-400;
@@ -144,12 +145,50 @@
     @apply from-terracotta-50 via-terracotta-100 to-terracotta-200;
   }
 
-  /* Scientific name styling */
+  /* Shiny text - sweeping light effect */
+  .shiny-text {
+    @apply relative inline-block overflow-hidden;
+    background: linear-gradient(
+      110deg,
+      rgb(var(--foreground)) 0%,
+      rgb(var(--foreground)) 40%,
+      rgb(var(--accent)) 50%,
+      rgb(var(--foreground)) 60%,
+      rgb(var(--foreground)) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  .dark .shiny-text {
+    background: linear-gradient(
+      110deg,
+      rgb(var(--foreground)) 0%,
+      rgb(var(--foreground)) 40%,
+      rgb(var(--accent)) 50%,
+      rgb(var(--foreground)) 60%,
+      rgb(var(--foreground)) 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Masked heading - gradient reveal */
+  .masked-heading {
+    @apply relative inline-block;
+    background: linear-gradient(135deg, rgb(var(--accent)) 0%, rgb(var(--ochre)) 50%, rgb(var(--spinifex)) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-shift 6s ease infinite;
+  }
+
   .species-name {
     @apply font-display italic tracking-[0.02em];
   }
 
-  /* Prose */
   .prose-custom {
     @apply max-w-prose text-body text-[rgb(var(--foreground))] leading-[1.7];
   }
@@ -165,37 +204,19 @@
     @apply font-display text-heading-sm text-charcoal-900 dark:text-terracotta-50 mb-3 mt-8;
   }
 
-  .prose-custom p {
-    @apply mb-6;
-  }
-
-  .prose-custom ul {
-    @apply list-disc list-inside mb-6 space-y-2;
-  }
-
-  .prose-custom ol {
-    @apply list-decimal list-inside mb-6 space-y-2;
-  }
-
-  .prose-custom li {
-    @apply text-body;
-  }
-
-  .prose-custom strong {
-    @apply font-medium;
-  }
-
+  .prose-custom p { @apply mb-6; }
+  .prose-custom ul { @apply list-disc list-inside mb-6 space-y-2; }
+  .prose-custom ol { @apply list-decimal list-inside mb-6 space-y-2; }
+  .prose-custom li { @apply text-body; }
+  .prose-custom strong { @apply font-medium; }
   .prose-custom code {
     @apply font-mono text-data-sm bg-terracotta-50 dark:bg-terracotta-950 px-1.5 py-0.5 rounded-tight;
   }
-
   .prose-custom blockquote {
     @apply border-l-2 border-terracotta-500 pl-6 my-6 italic text-body text-[rgb(var(--muted-foreground))];
   }
 
-  /* ==========================================
-     GLASSMORPHISM & CARD SYSTEM
-     ========================================== */
+  /* Glassmorphism System */
   .glass {
     @apply bg-[rgb(var(--glass))]/80 backdrop-blur-xl border border-[rgb(var(--glass-border))]/50;
   }
@@ -210,6 +231,29 @@
     @apply bg-[rgb(var(--glass))]/90 backdrop-blur-2xl border border-[rgb(var(--glass-border))]/50;
   }
 
+  /* Liquid Glass - Apple-style */
+  .liquid-glass {
+    @apply bg-white/10 backdrop-blur-3xl border border-white/20 shadow-[0_4px_24px_-2px_rgba(0,0,0,0.1)];
+  }
+  .dark .liquid-glass {
+    @apply bg-white/5 backdrop-blur-3xl border border-white/10 shadow-[0_4px_24px_-2px_rgba(0,0,0,0.3)];
+  }
+
+  .liquid-glass-card {
+    @apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-2xl border border-white/20;
+    box-shadow: 
+      0 4px 24px -2px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.2),
+      inset 0 -1px 0 rgba(255,255,255,0.05);
+  }
+  .dark .liquid-glass-card {
+    @apply bg-gradient-to-br from-white/5 to-white/5 border-white/10;
+    box-shadow: 
+      0 4px 24px -2px rgba(0,0,0,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.1),
+      inset 0 -1px 0 rgba(255,255,255,0.02);
+  }
+
   .card {
     @apply bg-[rgb(var(--card))] text-[rgb(var(--card-foreground))] rounded-xl border border-[rgb(var(--border))]/50 shadow-sm transition-all duration-300 ease-out;
   }
@@ -222,7 +266,52 @@
     @apply bg-[rgb(var(--card))] text-[rgb(var(--card-foreground))] rounded-2xl border border-[rgb(var(--border))]/30 shadow-lg;
   }
 
-  /* Interactive underline */
+  /* Spotlight Card */
+  .spotlight-card {
+    @apply relative overflow-hidden rounded-2xl bg-[rgb(var(--card))] border border-[rgb(var(--border))]/50;
+    background-image: 
+      radial-gradient(ellipse 60% 40% at var(--mouse-x, 50%) var(--mouse-y, 50%), rgb(var(--accent)/0.15), transparent 70%),
+      linear-gradient(135deg, rgb(var(--card)) 0%, rgb(var(--muted)/50) 100%);
+  }
+  .dark .spotlight-card {
+    background-image: 
+      radial-gradient(ellipse 60% 40% at var(--mouse-x, 50%) var(--mouse-y, 50%), rgb(var(--accent)/0.2), transparent 70%),
+      linear-gradient(135deg, rgb(var(--card)) 0%, rgb(var(--muted)/30) 100%);
+  }
+
+  .spotlight-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(ellipse at var(--mouse-x, 50%) var(--mouse-y, 50%), rgb(var(--accent)/0.08), transparent 60%);
+  }
+  .spotlight-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Tilted Card */
+  .tilted-card {
+    @apply relative rounded-2xl transition-transform duration-300 ease-out;
+    transform-style: preserve-3d;
+  }
+
+  .tilted-card-inner {
+    @apply relative rounded-2xl bg-[rgb(var(--card))] border border-[rgb(var(--border))]/50 p-6;
+    transform: translateZ(20px);
+    transition: transform 0.3s ease-out;
+  }
+
+  .tilted-card-glare {
+    @apply absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 pointer-events-none;
+    background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+  }
+  .dark .tilted-card-glare {
+    background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%);
+  }
+  .tilted-card:hover .tilted-card-glare {
+    @apply opacity-100;
+    animation: shimmer 1s ease-out;
+  }
+
   .link-underline {
     @apply relative inline-block after:absolute after:bottom-[-3px] after:left-0 after:w-full after:h-[2px] after:bg-gradient-to-r after:from-terracotta-500 after:to-ochre-500 after:scale-x-0 after:origin-left after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100;
   }
@@ -230,18 +319,25 @@
     @apply after:from-terracotta-400 after:to-ochre-400;
   }
 
-  /* ==========================================
-     BUTTON SYSTEM
-     ========================================== */
+  /* Button System */
   .btn {
     @apply inline-flex items-center justify-center gap-2 font-sans text-label px-6 py-3 rounded-lg transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-primary {
-    @apply btn bg-gradient-to-r from-terracotta-500 to-terracotta-600 text-terracotta-50 hover:from-terracotta-600 hover:to-terracotta-700 hover:shadow-lg hover:shadow-terracotta-500/25 active:from-terracotta-700 active:to-terracotta-800 active:scale-[0.98] shadow-md shadow-terracotta-500/20;
+    @apply btn bg-gradient-to-r from-terracotta-500 to-terracotta-600 text-terracotta-50 hover:from-terracotta-600 hover:to-terracotta-700 hover:shadow-lg hover:shadow-terracotta-500/25 active:from-terracotta-700 active:to-terracotta-800 active:scale-[0.98] shadow-md shadow-terracotta-500/20 relative overflow-hidden;
   }
   .dark .btn-primary {
     @apply from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700;
+  }
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%);
+  }
+  .btn-primary:hover::before {
+    @apply opacity-100;
+    animation: shimmer 0.8s ease-out;
   }
 
   .btn-secondary {
@@ -265,9 +361,13 @@
     @apply border-[rgb(var(--border))] hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--accent-foreground))];
   }
 
-  /* ==========================================
-     INPUT SYSTEM
-     ========================================== */
+  /* Magnet Button */
+  .btn-magnet {
+    @apply btn relative overflow-hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Input System */
   .input {
     @apply w-full bg-[rgb(var(--background))] text-[rgb(var(--foreground))] border border-[rgb(var(--border))]/50 rounded-lg px-4 py-3 text-body placeholder:text-[rgb(var(--muted-foreground))] transition-all duration-200;
   }
@@ -276,9 +376,7 @@
     @apply border-ring shadow-[0_0_0_3px_rgba(var(--ring),0.15)] bg-[rgb(var(--background))];
   }
 
-  /* ==========================================
-     BADGE SYSTEM
-     ========================================== */
+  /* Badge System */
   .badge {
     @apply inline-flex items-center font-sans text-label-sm px-3 py-1 rounded-full border;
   }
@@ -308,9 +406,7 @@
     @apply badge bg-gradient-to-r from-terracotta-500 to-ochre-500 text-white border-transparent;
   }
 
-  /* ==========================================
-     ANIMATION UTILITIES
-     ========================================== */
+  /* Animation Utilities */
   .animate-fade-in {
     animation: fadeIn 0.6s ease-out forwards;
     opacity: 0;
@@ -400,10 +496,24 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* Floating animation */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  /* Gradient text animation */
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+  }
 }
 
 @layer utilities {
-  /* Container */
   .container-narrow {
     @apply max-w-[65ch] mx-auto px-4 sm:px-6 lg:px-8;
   }
@@ -412,13 +522,11 @@
     @apply max-w-[90ch] mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Grid */
   .grid-asymmetric {
     @apply grid gap-8 lg:gap-12;
     grid-template-columns: repeat(12, 1fr);
   }
 
-  /* Gradient backgrounds */
   .bg-gradient-mesh {
     background: 
       radial-gradient(ellipse 80% 50% at 50% -20%, rgb(var(--accent))/0.15, transparent),
@@ -432,12 +540,35 @@
       radial-gradient(ellipse 50% 30% at 0% 50%, rgb(var(--accent))/0.1, transparent);
   }
 
-  /* Text gradient helpers */
+  /* Aurora background */
+  .bg-aurora {
+    background: 
+      radial-gradient(ellipse 100% 80% at 20% 20%, rgb(var(--accent))/0.2, transparent 60%),
+      radial-gradient(ellipse 80% 60% at 80% 80%, rgb(var(--spinifex))/0.15, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 50%, rgb(var(--ochre))/0.1, transparent 40%);
+  }
+  .dark .bg-aurora {
+    background: 
+      radial-gradient(ellipse 100% 80% at 20% 20%, rgb(var(--accent))/0.3, transparent 60%),
+      radial-gradient(ellipse 80% 60% at 80% 80%, rgb(var(--spinifex))/0.2, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 50%, rgb(var(--ochre))/0.15, transparent 40%);
+  }
+
   .text-balance {
     text-wrap: balance;
   }
 
-  /* Print */
+  /* Perspective utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
   @media print {
     .no-print {
       display: none !important;
@@ -445,9 +576,7 @@
   }
 }
 
-/* ==========================================
-   KEYFRAMES
-   ========================================== */
+/* KEYFRAMES */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -528,10 +657,4 @@
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
-}
-
-/* Gradient animation for text */
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 3s ease infinite;
 }

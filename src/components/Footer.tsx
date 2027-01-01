@@ -56,17 +56,17 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5 stagger-children">
           {/* Brand */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="flex items-center gap-3 group">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-terracotta-500 to-ochre-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                <span className="text-white font-display text-xl">◈</span>
-              </div>
-              <div>
-                <span className="font-display text-heading-lg text-[rgb(var(--foreground))]">
-                  <i className="species-name gradient-text animate-gradient">Pogona vitticeps</i>
-                </span>
-                <p className="font-sans text-caption text-[rgb(var(--muted-foreground))]">Zentralbartagame</p>
-              </div>
+          <div className="flex items-center gap-3 group">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-terracotta-500 to-ochre-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_20px_-5px_rgba(var(--accent),0.4)]">
+              <span className="text-white font-display text-xl">◈</span>
             </div>
+            <div>
+              <span className="font-display text-heading-lg text-[rgb(var(--foreground))]">
+                <i className="species-name shiny-text">Pogona vitticeps</i>
+              </span>
+              <p className="font-sans text-caption text-[rgb(var(--muted-foreground))]">Zentralbartagame</p>
+            </div>
+          </div>
 
             <p className="txt-body text-[rgb(var(--muted-foreground))] max-w-[55ch] leading-relaxed">
               A digital field guide for the Central Bearded Dragon.

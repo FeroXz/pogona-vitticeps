@@ -49,12 +49,12 @@ export function Header() {
           {/* Logo */}
           <div className="flex items-center gap-4">
             <a href="/" className="flex items-center gap-3 group" aria-label="Pogona vitticeps - Home">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500 to-ochre-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500 to-ochre-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_20px_-5px_rgba(var(--accent),0.4)]">
                 <span className="text-white font-display text-xl">◈</span>
               </div>
               <div className="hidden lg:block text-left">
                 <span className="font-display text-heading-sm text-[rgb(var(--foreground))]">
-                  <i className="species-name gradient-text animate-gradient">Pogona vitticeps</i>
+                  <i className="species-name shiny-text">Pogona vitticeps</i>
                 </span>
                 <span className="block font-sans text-caption-sm text-[rgb(var(--muted-foreground))]">Zentralbartagame</span>
               </div>

@@ -15,6 +15,12 @@ interface Particle {
   opacity: number
   color: string
   hue: number
+  baseOpacity: number
+}
+
+interface MousePosition {
+  x: number
+  y: number
 }
 
 export function Hero() {
@@ -22,8 +28,10 @@ export function Hero() {
   const animationRef = useRef<number | undefined>(undefined)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [isVisible, setIsVisible] = useState(false)
+  const [mousePos, setMousePos] = useState<MousePosition>({ x: 0, y: 0 })
+  const [mouseInHero, setMouseInHero] = useState(false)
 
-  // Particle system
+  // Particle system with mouse interaction
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -48,16 +56,18 @@ export function Hero() {
 
     const initParticles = () => {
       particles.length = 0
-      const count = Math.min(80, Math.floor((canvas.offsetWidth * canvas.offsetHeight) / 15000))
+      const count = Math.min(100, Math.floor((canvas.offsetWidth * canvas.offsetHeight) / 12000))
       for (let i = 0; i < count; i++) {
         const color = colors[Math.floor(Math.random() * colors.length)]
+        const baseOpacity = Math.random() * 0.4 + 0.05
         particles.push({
           x: Math.random() * canvas.offsetWidth,
           y: Math.random() * canvas.offsetHeight,
-          size: Math.random() * 3 + 0.5,
-          speedX: (Math.random() - 0.5) * 0.4,
-          speedY: (Math.random() - 0.5) * 0.4,
-          opacity: Math.random() * 0.5 + 0.05,
+          size: Math.random() * 4 + 0.5,
+          speedX: (Math.random() - 0.5) * 0.3,
+          speedY: (Math.random() - 0.5) * 0.3,
+          opacity: baseOpacity,
+          baseOpacity,
           color: `hsl(${color.base}, ${color.sat}%, ${color.light}%)`,
           hue: color.base,
         })
@@ -71,24 +81,45 @@ export function Hero() {
       
       ctx.clearRect(0, 0, width, height)
 
-      // Draw subtle gradient background
+      // Draw aurora-like gradient background
       const gradient = ctx.createRadialGradient(
         width * 0.3, height * 0.2, 0,
-        width * 0.3, height * 0.2, Math.max(width, height) * 0.8
+        width * 0.3, height * 0.2, Math.max(width, height) * 0.9
       )
-      gradient.addColorStop(0, "rgba(196, 90, 59, 0.03)")
-      gradient.addColorStop(0.5, "rgba(212, 165, 116, 0.015)")
+      gradient.addColorStop(0, "rgba(196, 90, 59, 0.04)")
+      gradient.addColorStop(0.3, "rgba(212, 165, 116, 0.02)")
+      gradient.addColorStop(0.6, "rgba(100, 140, 100, 0.015)")
       gradient.addColorStop(1, "transparent")
       ctx.fillStyle = gradient
       ctx.fillRect(0, 0, width, height)
 
+      // Mouse attraction/repulsion
       particles.forEach((p) => {
-        // Apply subtle scroll parallax
-        const parallaxX = scrollProgress * 20 * (Math.random() - 0.5)
-        const parallaxY = scrollProgress * 15 * (Math.random() - 0.5)
-        
-        p.x += p.speedX + parallaxX * 0.01
-        p.y += p.speedY + parallaxY * 0.01
+        let dx = mousePos.x - p.x
+        let dy = mousePos.y - p.y
+        const dist = Math.sqrt(dx * dx + dy * dy)
+        const maxInfluence = 200
+
+        if (mouseInHero && dist < maxInfluence) {
+          const force = (1 - dist / maxInfluence) * 0.5
+          dx *= force
+          dy *= force
+          p.x += dx * 0.02
+          p.y += dy * 0.02
+          p.opacity = Math.min(p.baseOpacity * 2, 0.8)
+        } else {
+          p.opacity = p.baseOpacity
+        }
+
+        // Natural drift
+        p.x += p.speedX
+        p.y += p.speedY
+
+        // Subtle scroll parallax
+        const parallaxX = scrollProgress * 15 * (Math.random() - 0.5)
+        const parallaxY = scrollProgress * 10 * (Math.random() - 0.5)
+        p.x += parallaxX * 0.005
+        p.y += parallaxY * 0.005
 
         // Wrap around
         if (p.x < -50) p.x = width + 50
@@ -97,7 +128,7 @@ export function Hero() {
         if (p.y > height + 50) p.y = -50
 
         // Subtle size pulse
-        const pulseSize = p.size * (1 + Math.sin(Date.now() * 0.001 + p.hue) * 0.1)
+        const pulseSize = p.size * (1 + Math.sin(Date.now() * 0.0008 + p.hue) * 0.15)
 
         ctx.beginPath()
         ctx.arc(p.x, p.y, pulseSize, 0, Math.PI * 2)
@@ -113,22 +144,32 @@ export function Hero() {
         ctx.fill()
       })
 
-      // Connection lines with scroll influence
-      ctx.globalAlpha = 0.3
+      // Connection lines with mouse influence
+      ctx.globalAlpha = 0.25
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x
           const dy = particles[i].y - particles[j].y
           const dist = Math.sqrt(dx * dx + dy * dy)
-          const maxDist = 120 + scrollProgress * 50
+          const maxDist = 140 + scrollProgress * 60
+
+          // Highlight connections near mouse
+          let opacityMultiplier = 1
+          if (mouseInHero) {
+            const mouseDist1 = Math.sqrt((particles[i].x - mousePos.x) ** 2 + (particles[i].y - mousePos.y) ** 2)
+            const mouseDist2 = Math.sqrt((particles[j].x - mousePos.x) ** 2 + (particles[j].y - mousePos.y) ** 2)
+            if (mouseDist1 < 150 || mouseDist2 < 150) {
+              opacityMultiplier = 2.5
+            }
+          }
 
           if (dist < maxDist) {
-            const opacity = 0.15 * (1 - dist / maxDist) * (1 - scrollProgress * 0.3)
+            const opacity = 0.1 * (1 - dist / maxDist) * (1 - scrollProgress * 0.2) * opacityMultiplier
             ctx.beginPath()
             ctx.moveTo(particles[i].x, particles[i].y)
             ctx.lineTo(particles[j].x, particles[j].y)
             ctx.strokeStyle = `rgba(196, 90, 59, ${opacity})`
-            ctx.lineWidth = 0.5
+            ctx.lineWidth = dist < 60 ? 1 : 0.5
             ctx.stroke()
           }
         }
@@ -152,16 +193,34 @@ export function Hero() {
       }
     }
 
+    // Track mouse position
+    const handleMouseMove = (e: MouseEvent) => {
+      const canvas = canvasRef.current
+      if (canvas) {
+        const rect = canvas.getBoundingClientRect()
+        setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+        setMouseInHero(true)
+      }
+    }
+
+    const handleMouseLeave = () => {
+      setMouseInHero(false)
+    }
+
     window.addEventListener("resize", () => {
       resize()
       initParticles()
     })
     window.addEventListener("scroll", handleScroll, { passive: true })
+    window.addEventListener("mousemove", handleMouseMove, { passive: true })
+    window.addEventListener("mouseleave", handleMouseLeave)
 
     return () => {
       if (animationRef.current) cancelAnimationFrame(animationRef.current)
       window.removeEventListener("resize", resize)
       window.removeEventListener("scroll", handleScroll)
+      window.removeEventListener("mousemove", handleMouseMove)
+      window.removeEventListener("mouseleave", handleMouseLeave)
     }
   }, [])
 
@@ -193,45 +252,55 @@ export function Hero() {
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Animated canvas background */}
+      {/* Animated canvas background with particle system */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Ambient gradient overlay */}
+      {/* Aurora gradient overlay */}
       <div
-        className="absolute inset-0 pointer-events-none bg-gradient-mesh"
+        className="absolute inset-0 pointer-events-none bg-aurora animate-float"
         aria-hidden="true"
+        style={{ animationDuration: "20s" }}
       />
 
       {/* Subtle vignette */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.15) 100%)",
+          background: "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.12) 100%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Scanline overlay for texture */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.02]"
+        style={{
+          backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px)",
         }}
         aria-hidden="true"
       />
 
       <div className="relative z-10 container-wide py-20">
         <div className="max-w-[70ch]">
-          {/* Badge */}
+          {/* Badge with shiny text */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in-up" style={{ animationDelay: isVisible ? "0ms" : "200ms" }}>
-            <Sparkles className="h-4 w-4 text-terracotta-500 animate-pulse" />
-            <span className="font-sans text-label-sm text-[rgb(var(--foreground))]">
-              <span className="gradient-text animate-gradient">Pogona vitticeps</span>
+            <Sparkles className="h-4 w-4 text-terracotta-500 animate-pulse-glow" />
+            <span className="font-sans text-label-sm shiny-text">
+              Pogona vitticeps
             </span>
             <Separator orientation="vertical" className="h-5 bg-border/50 mx-2" />
             <span className="text-caption text-[rgb(var(--muted-foreground))]">Zentralbartagame</span>
           </div>
 
-          {/* Main headline with gradient text */}
+          {/* Main headline with masked heading effect */}
           <h1 className="txt-display-xl font-display font-medium tracking-tight mb-6 animate-fade-in-up" style={{ animationDelay: isVisible ? "100ms" : "300ms" }}>
-            <i className="species-name gradient-text animate-gradient">Pogona vitticeps</i>
+            <i className="species-name masked-heading">{'Pogona vitticeps'}</i>
             <br />
-            <span className="font-normal txt-display-lg text-[rgb(var(--foreground))]/90">Central Bearded Dragon</span>
+            <span className="font-normal txt-display-lg text-[rgb(var(--foreground))]/90 shiny-text">Central Bearded Dragon</span>
           </h1>
 
           {/* Subtitle */}
@@ -241,13 +310,14 @@ export function Hero() {
             Taxonomy, husbandry, nutrition, behavior, and conservation — authored with scientific rigor.
           </p>
 
-          {/* CTA Buttons */}
+          {/* CTA Buttons with magnet effect */}
           <div className="flex flex-col sm:flex-row items-center justify-start gap-4 animate-fade-in-up" style={{ animationDelay: isVisible ? "300ms" : "500ms" }}>
-            <Button size="lg" className="gap-3 group">
-              <span>Begin exploration</span>
-              <ChevronDown className="h-5 w-5 transition-transform group-hover:translate-y-1" />
+            <Button size="lg" className="btn-magnet gap-3 group relative overflow-hidden">
+              <span className="relative z-10">Begin exploration</span>
+              <ChevronDown className="h-5 w-5 transition-transform group-hover:translate-y-1 relative z-10" />
+              <div className="absolute inset-0 bg-gradient-to-r from-terracotta-500/20 to-ochre-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </Button>
-            <Button size="lg" variant="outline" className="bg-transparent">
+            <Button size="lg" variant="outline" className="bg-transparent btn-magnet">
               View taxonomy
             </Button>
           </div>
@@ -257,28 +327,30 @@ export function Hero() {
             {quickFacts.map((fact, index) => (
               <div
                 key={fact.label}
-                className="group flex items-center gap-3 p-4 rounded-xl glass card-hover transition-all duration-300 hover:scale-102 hover:border-terracotta-500/30"
+                className="group relative flex items-center gap-3 p-4 rounded-xl liquid-glass-card card-hover transition-all duration-500 hover:scale-102 hover:border-terracotta-500/40"
                 style={{ transitionDelay: `${50 + index * 50}ms` }}
               >
-                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/40 group-hover:to-ochre-500/40 transition-colors duration-300">
-                  <fact.icon className="h-5 w-5 text-terracotta-500 group-hover:text-terracotta-400 transition-colors" />
+                <div className="relative flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/40 group-hover:to-ochre-500/40 transition-colors duration-300 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-terracotta-500/10 to-ochre-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <fact.icon className="h-6 w-6 text-terracotta-500 group-hover:text-terracotta-400 transition-colors relative z-10" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-caption-sm text-[rgb(var(--muted-foreground))] uppercase tracking-wide">{fact.label}</p>
-                  <p className="font-sans text-label font-medium text-[rgb(var(--foreground))] truncate">{fact.value}</p>
+                  <p className="font-sans text-label font-medium text-[rgb(var(--foreground))] truncate shiny-text">{fact.value}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Scroll indicator with animation */}
+          {/* Scroll indicator with enhanced animation */}
           <button
             onClick={() => document.getElementById('taxonomy')?.scrollIntoView({ behavior: 'smooth' })}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[rgb(var(--muted-foreground))]/60 hover:text-[rgb(var(--foreground))] transition-colors animate-bounce"
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[rgb(var(--muted-foreground))]/60 hover:text-[rgb(var(--foreground))] transition-colors animate-bounce group"
             aria-label="Scroll to taxonomy"
           >
-            <ChevronDown className="h-8 w-8" />
+            <ChevronDown className="h-8 w-8 group-hover:scale-110 transition-transform duration-300" />
             <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-1 h-6 bg-gradient-to-t from-terracotta-500 to-transparent opacity-30 animate-pulse" />
+            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-px h-4 bg-gradient-to-b from-terracotta-500 to-transparent opacity-50" />
           </button>
         </div>
       </div>

@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import {
   TreePine, Bug, Sun, Zap, Heart, Brain, Shield, Leaf,
-  Clock, Sparkles, Bone, CircleAlert as CircleAlertIcon
+  Clock, Bone, CircleAlert as CircleAlertIcon,
+  Thermometer, MousePointer2, Wind,
+  RotateCcw, CornerUpRight, XCircle
 } from "lucide-react"
 import { plantFoods, animalFoods, supplements, feedingSchedule, toxicFoods } from "@/data/diet"
 import { behaviors, dailyCycle, stressSignals } from "@/data/behavior"
@@ -47,19 +47,23 @@ function TabPanel({ isActive, children, id }: { isActive: boolean; children: Rea
 const habitatContent = (
   <div className="space-y-8">
     <div className="grid md:grid-cols-2 gap-6 stagger-children">
-      <div className="glass-strong rounded-2xl p-6 card-hover reveal reveal-left">
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center">
+      <div className="liquid-glass-card p-6 card-hover reveal reveal-left" onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+        e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+      }}>
+        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500/30 to-ochre-500/30 flex items-center justify-center shadow-[0_0_20px_-5px_rgba(var(--accent),0.3)]">
             <TreePine className="h-5 w-5 text-terracotta-500" />
           </div>
           <div>
-            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Natural Habitat</h3>
+            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Natural Habitat</h3>
             <p className="text-caption text-[rgb(var(--muted-foreground))]">Geographic range and biome preferences</p>
           </div>
         </div>
         <div className="prose-custom space-y-4">
           <p>
-            <i className="species-name gradient-text">Pogona vitticeps</i> inhabits the arid and semi-arid regions of central Australia.
+            <i className="species-name shiny-text">Pogona vitticeps</i> inhabits the arid and semi-arid regions of central Australia.
             Its range extends across the Northern Territory, South Australia, Queensland, and New South Wales.
           </p>
           <p>
@@ -70,48 +74,49 @@ const habitatContent = (
         </div>
       </div>
 
-      <div className="glass-strong rounded-2xl p-6 card-hover reveal reveal-right">
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-spinifex-500/20 to-emerald-500/20 flex items-center justify-center">
+      <div className="liquid-glass-card p-6 card-hover reveal reveal-right" onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+        e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+      }}>
+        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-spinifex-500/30 to-emerald-500/30 flex items-center justify-center shadow-[0_0_20px_-5px_rgba(100,140,100,0.4)]">
             <Sun className="h-5 w-5 text-spinifex-500" />
           </div>
           <div>
-            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Climate &amp; Seasons</h3>
+            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Climate &amp; Seasons</h3>
             <p className="text-caption text-[rgb(var(--muted-foreground))]">Temperature ranges and seasonal cycles</p>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 mb-6 stagger-children">
-          <div className="p-4 rounded-xl glass card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-            <p className="font-sans text-caption-sm text-[rgb(var(--muted-foreground))] uppercase tracking-wide mb-2">Summer</p>
-            <p className="font-display text-heading-sm font-medium text-[rgb(var(--foreground))] gradient-text">35–45 °C</p>
-            <p className="font-sans text-caption text-[rgb(var(--muted-foreground))] mt-1">Day • 20–25 °C night</p>
-          </div>
-          <div className="p-4 rounded-xl glass card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-            <p className="font-sans text-caption-sm text-[rgb(var(--muted-foreground))] uppercase tracking-wide mb-2">Winter</p>
-            <p className="font-display text-heading-sm font-medium text-[rgb(var(--foreground))] gradient-text-warm">18–25 °C</p>
-            <p className="font-sans text-caption text-[rgb(var(--muted-foreground))] mt-1">Day • 5–15 °C night</p>
-          </div>
-        </div>
-        <div className="prose-custom stagger-children">
+        <div className="prose-custom space-y-4">
           <p>
-            During cooler months (May–August) the animals enter brumation — a period of reduced activity
-            and feeding. This seasonal rhythm is essential for long-term health and reproductive cycling.
+            Central Australia experiences extreme temperature fluctuations: summer daytime highs exceed 40 °C,
+            while winter nights can drop below freezing. The species is active year-round but reduces activity
+            during the hottest and coldest periods.
+          </p>
+          <p>
+            Rainfall is sparse and unpredictable (150–300 mm annually), concentrated in summer storms.
+            The animals obtain most moisture from food and metabolic water, supplemented by dew and occasional drinking.
           </p>
         </div>
       </div>
     </div>
 
-    <div className="glass-strong rounded-2xl p-6 card-hover stagger-children">
-      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ochre-500/20 to-amber-500/20 flex items-center justify-center">
-          <Leaf className="h-5 w-5 text-ochre-500" />
+    <div className="liquid-glass-card p-6 card-hover stagger-children" onMouseMove={(e) => {
+      const rect = e.currentTarget.getBoundingClientRect()
+      e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+      e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+    }}>
+      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ochre-500/30 to-amber-500/30 flex items-center justify-center shadow-[0_0_20px_-5px_rgba(var(--ochre),0.3)]">
+          <Wind className="h-5 w-5 text-ochre-500" />
         </div>
         <div>
-          <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Microhabitat Requirements</h3>
+          <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Microhabitat Preferences</h3>
           <p className="text-caption text-[rgb(var(--muted-foreground))]">Key environmental features for survival</p>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 stagger-children">
+      <div className="flex flex-wrap gap-3">
         <Badge variant="terracotta" className="px-4 py-2 text-label-sm group-hover:scale-105 transition-transform card-hover">Xeric adapted</Badge>
         <Badge variant="spinifex" className="px-4 py-2 text-label-sm group-hover:scale-105 transition-transform card-hover">Wind-protected refugia</Badge>
         <Badge variant="ochre" className="px-4 py-2 text-label-sm group-hover:scale-105 transition-transform card-hover">Solar-exposed basking</Badge>
@@ -125,50 +130,60 @@ const habitatContent = (
 
 const dietContent = (
   <div className="space-y-8">
-    <div className="glass-strong rounded-2xl p-6 card-hover stagger-children">
-      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center">
-          <Bug className="h-5 w-5 text-terracotta-500" />
+    <div className="liquid-glass-card p-6 card-hover stagger-children" onMouseMove={(e) => {
+      const rect = e.currentTarget.getBoundingClientRect()
+      e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+      e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+    }}>
+      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-terracotta-500/30 to-ochre-500/30 flex items-center justify-center shadow-[0_0_30px_-5px_rgba(var(--accent),0.3)]">
+          <Bug className="h-6 w-6 text-terracotta-500" />
         </div>
         <div>
-          <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Dietary Strategy: Opportunistic Omnivore</h3>
-          <p className="text-caption text-[rgb(var(--muted-foreground))]">Ontogenetic shift from insectivory to herbivory</p>
+          <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Diet Composition</h3>
+          <p className="text-caption text-[rgb(var(--muted-foreground))]">Omnivorous — shifting ratio with age</p>
         </div>
       </div>
-      <div className="prose-custom space-y-4 stagger-children">
-        <p>
-          Bearded dragons are opportunistic omnivores. In the wild their diet varies seasonally and ontogenetically.
-          Juveniles are ~80% insectivorous; adults shift to 70–80% plant matter. This ontogenetic shift
-          must be replicated in captivity for long-term health.
-        </p>
-      </div>
 
-      <div className="grid md:grid-cols-2 gap-6 stagger-children">
-        <div className="glass-strong rounded-2xl p-6 card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-          <h4 className="font-display text-heading-sm text-spinifex-700 dark:text-spinifex-300 mb-4 flex items-center gap-2">
-            <Leaf className="h-5 w-5" /> Plant Matter (Adult: 70–80%)
+      <div className="space-y-4">
+        <div>
+          <h4 className="font-display text-label font-medium text-terracotta-500 mb-3 flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center">
+              <Leaf className="h-4 w-4 text-terracotta-500" />
+            </div>
+            Plant Matter <span className="text-caption text-[rgb(var(--muted-foreground))]">(60–80% adult)</span>
           </h4>
-          <ul className="columns-2 md:columns-3 space-y-2 text-body-sm text-[rgb(var(--muted-foreground))] stagger-children">
-            {plantFoods.map((food) => (
-              <li key={food} className="flex items-center gap-2 group hover:text-spinifex-500 transition-colors">
-                <span className="text-spinifex-500">•</span> <span className="group-hover:text-spinifex-600 transition-colors">{food}</span>
+          <ul className="space-y-3 stagger-children">
+            {plantFoods.map((item, index) => (
+              <li key={item} className="group relative flex items-start gap-4 p-4 rounded-xl liquid-glass-card hover:border-terracotta-500/40 hover:translate-x-1 transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+                <div className="absolute inset-0 bg-gradient-to-r from-terracotta-500/5 to-ochre-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/40 group-hover:to-ochre-500/40 transition-colors duration-300 z-10">
+                  <Leaf className="h-5 w-5 text-terracotta-500" />
+                </div>
+                <div className="relative flex-1 z-10">
+                  <p className="font-display font-medium text-terracotta-500 group-hover:text-terracotta-400 transition-colors shiny-text">{item}</p>
+                </div>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="glass-strong rounded-2xl p-6 card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-          <h4 className="font-display text-heading-sm text-terracotta-700 dark:text-terracotta-300 mb-4 flex items-center gap-2">
-            <Bug className="h-5 w-5" /> Animal Matter (Adult: 20–30%)
+        <div>
+          <h4 className="font-display text-label font-medium text-ochre-500 mb-3 flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-ochre-500/20 to-amber-500/20 flex items-center justify-center">
+              <Bug className="h-4 w-4 text-ochre-500" />
+            </div>
+            Animal Matter <span className="text-caption text-[rgb(var(--muted-foreground))]">(20–40% adult)</span>
           </h4>
           <ul className="space-y-3 stagger-children">
-            {animalFoods.map((item) => (
-              <li key={item.name} className="flex items-start gap-3 p-3 rounded-xl glass card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-                <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gradient-to-br from-terracotta-500/15 to-ochre-500/15 flex items-center justify-center group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
-                  <Bug className="h-4 w-4 text-terracotta-500" />
+            {animalFoods.map((item, index) => (
+              <li key={item.name} className="group relative flex items-start gap-4 p-4 rounded-xl liquid-glass-card hover:border-ochre-500/40 hover:translate-x-1 transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+                <div className="absolute inset-0 bg-gradient-to-r from-ochre-500/5 to-amber-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-ochre-500/20 to-amber-500/20 flex items-center justify-center group-hover:from-ochre-500/40 group-hover:to-amber-500/40 transition-colors duration-300 z-10">
+                  <Bug className="h-5 w-5 text-ochre-500" />
                 </div>
-                <div className="flex-1">
-                  <p className="font-display font-medium text-terracotta-500 group-hover:text-terracotta-400 transition-colors">{item.name}</p>
+                <div className="relative flex-1 z-10">
+                  <p className="font-display font-medium text-ochre-500 group-hover:text-ochre-400 transition-colors shiny-text">{item.name}</p>
                   <p className="text-caption text-[rgb(var(--muted-foreground))] mt-0.5">{item.notes}</p>
                   {item.staple && <Badge variant="spinifex" className="mt-2 text-caption-sm">Staple</Badge>}
                 </div>
@@ -177,187 +192,162 @@ const dietContent = (
           </ul>
         </div>
       </div>
+
+      <Accordion type="single" collapsible className="w-full space-y-3 stagger-children mt-6">
+        <AccordionItem value="supplements">
+          <AccordionTrigger className="flex items-center gap-3 group hover:text-terracotta-500 transition-colors">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
+              <Zap className="h-5 w-5 text-terracotta-500" />
+            </div>
+            <span className="font-display text-label font-medium text-[rgb(var(--foreground))]">Supplementation Protocol</span>
+          </AccordionTrigger>
+          <AccordionContent className="prose-custom pt-2 stagger-children">
+            {supplements.map((item) => (
+              <p key={item.name} className="mb-4"><strong>{item.name}:</strong> {item.frequency} — {item.notes}</p>
+            ))}
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="schedule">
+          <AccordionTrigger className="flex items-center gap-3 group hover:text-terracotta-500 transition-colors">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
+              <Clock className="h-5 w-5 text-terracotta-500" />
+            </div>
+            <span className="font-display text-label font-medium text-[rgb(var(--foreground))]">Feeding Schedule by Age</span>
+          </AccordionTrigger>
+          <AccordionContent className="prose-custom pt-2 stagger-children">
+            {feedingSchedule.map((row) => (
+              <p key={row.age} className="mb-3"><strong>{row.age}:</strong> {row.frequency} — {row.ratio} — Prey: {row.preySize}</p>
+            ))}
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="toxic">
+          <AccordionTrigger className="flex items-center gap-3 group hover:text-terracotta-500 transition-colors">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
+              <CircleAlertIcon className="h-5 w-5 text-terracotta-500" />
+            </div>
+            <span className="font-display text-label font-medium text-[rgb(var(--foreground))]">Toxic &amp; Unsuitable Foods</span>
+          </AccordionTrigger>
+          <AccordionContent className="prose-custom pt-2 stagger-children">
+            <ul className="list-disc list-inside space-y-2">
+              {toxicFoods.map((item, index) => (
+                <li key={item} className="group relative p-3 rounded-xl liquid-glass-card hover:border-terracotta-500/40 hover:translate-x-[-2px] transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-terracotta-500/5 to-ochre-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="relative flex items-start gap-3 z-10">
+                    <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-terracotta-500/25 to-ochre-500/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <XCircle className="h-4 w-4 text-terracotta-500" />
+                    </div>
+                    <span className="font-sans text-body-sm text-[rgb(var(--foreground))] group-hover:text-terracotta-600 transition-colors shiny-text">{item}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </div>
-
-    <Accordion type="single" collapsible className="w-full space-y-3 stagger-children">
-      <AccordionItem value="supplements">
-        <AccordionTrigger className="flex items-center gap-3 group hover:text-terracotta-500 transition-colors">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
-            <Zap className="h-5 w-5 text-terracotta-500" />
-          </div>
-          <span className="font-display text-heading-sm">Supplementation &amp; Hydration</span>
-        </AccordionTrigger>
-        <AccordionContent className="prose-custom pt-2 stagger-children">
-          <div className="grid md:grid-cols-4 gap-4">
-            {supplements.map((s) => (
-              <div key={s.name} className="p-4 rounded-xl glass card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-                <h5 className="font-display text-label font-medium text-[rgb(var(--foreground))] mb-1">{s.name}</h5>
-                <p className="text-body-sm text-[rgb(var(--muted-foreground))]">{s.frequency}</p>
-                <p className="text-caption text-[rgb(var(--muted-foreground))] mt-1">{s.notes}</p>
-              </div>
-            ))}
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-
-      <AccordionItem value="schedule">
-        <AccordionTrigger className="flex items-center gap-3 group hover:text-terracotta-500 transition-colors">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
-            <Heart className="h-5 w-5 text-terracotta-500" />
-          </div>
-          <span className="font-display text-heading-sm">Feeding Schedule by Age</span>
-        </AccordionTrigger>
-        <AccordionContent className="pt-2 stagger-children">
-          <ScrollArea className="scrollbar-thin">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="pb-3 font-display text-label text-[rgb(var(--foreground))]">Age</th>
-                  <th className="pb-3 font-display text-label text-[rgb(var(--foreground))]">Frequency</th>
-                  <th className="pb-3 font-display text-label text-[rgb(var(--foreground))]">Insect : Plant</th>
-                  <th className="pb-3 font-display text-label text-[rgb(var(--foreground))]">Prey Size</th>
-                </tr>
-              </thead>
-              <tbody className="text-[rgb(var(--muted-foreground))] stagger-children">
-                {feedingSchedule.map((row) => (
-                  <tr key={row.age} className="border-b border-border/50 hover:bg-[rgb(var(--muted))]/30 transition-colors">
-                    <td className="py-3 font-display text-label font-medium text-[rgb(var(--foreground))]">{row.age}</td>
-                    <td className="py-3 font-sans text-body-sm">{row.frequency}</td>
-                    <td className="py-3 font-mono text-data gradient-text">{row.ratio}</td>
-                    <td className="py-3 font-mono text-data">{row.preySize}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </ScrollArea>
-        </AccordionContent>
-      </AccordionItem>
-
-      <AccordionItem value="toxic">
-        <AccordionTrigger className="flex items-center gap-3 group hover:text-terracotta-500 transition-colors">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
-            <Shield className="h-5 w-5 text-terracotta-500" />
-          </div>
-          <span className="font-display text-heading-sm">Toxic &amp; Unsuitable Foods</span>
-        </AccordionTrigger>
-        <AccordionContent className="prose-custom pt-2 stagger-children">
-          <ul className="columns-2 md:columns-3 space-y-2">
-            {toxicFoods.map((food) => (
-              <li key={food} className="flex items-center gap-2 p-2 rounded-lg glass hover:bg-terracotta-500/5 hover:text-terracotta-500 transition-all duration-200">
-                <span className="text-terracotta-500 font-mono">✗</span> <span className="group-hover:text-terracotta-600 transition-colors">{food}</span>
-              </li>
-            ))}
-          </ul>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
   </div>
 )
 
 const behaviorContent = (
   <div className="space-y-8">
-    <div className="grid md:grid-cols-2 gap-6 stagger-children">
-      <div className="glass-strong rounded-2xl p-6 card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center">
-            <Brain className="h-5 w-5 text-terracotta-500" />
-          </div>
-          <div>
-            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Social Signals &amp; Communication</h3>
-            <p className="text-caption text-[rgb(var(--muted-foreground))]">Visual displays and their meanings</p>
-          </div>
+    <div className="liquid-glass-card p-6 card-hover stagger-children" onMouseMove={(e) => {
+      const rect = e.currentTarget.getBoundingClientRect()
+      e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+      e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+    }}>
+      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-terracotta-500/30 to-ochre-500/30 flex items-center justify-center shadow-[0_0_30px_-5px_rgba(var(--accent),0.3)]">
+          <Brain className="h-6 w-6 text-terracotta-500" />
         </div>
-        <div className="space-y-4 stagger-children">
-          {behaviors.map((b, index) => (
-            <div
-              key={b.name}
-              className="group p-4 rounded-xl glass card-hover hover:border-terracotta-500/30 hover:scale-[1.01] transition-all duration-300"
-              style={{ transitionDelay: `${index * 50}ms` }}
-            >
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-terracotta-500/15 to-ochre-500/15 flex items-center justify-center group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
-                  <Zap className="h-6 w-6 text-terracotta-500" />
-                </div>
-                <div className="flex-1">
-                  <p className="font-display text-label font-medium text-[rgb(var(--foreground))] group-hover:text-terracotta-500 transition-colors">{b.name}</p>
-                  <p className="font-sans text-body-sm text-[rgb(var(--muted-foreground))] mt-1">{b.description}</p>
-                  <p className="font-sans text-caption-sm text-[rgb(var(--muted-foreground))] mt-2"><span className="font-medium">Trigger:</span> {b.trigger}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div>
+          <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Behavioral Repertoire</h3>
+          <p className="text-caption text-[rgb(var(--muted-foreground))]">Social signals, thermoregulation, and defense</p>
         </div>
       </div>
 
-      <div className="glass-strong rounded-2xl p-6 card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-spinifex-500/20 to-emerald-500/20 flex items-center justify-center">
-            <Sun className="h-5 w-5 text-spinifex-500" />
-          </div>
-          <div>
-            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Daily Activity Cycle</h3>
-            <p className="text-caption text-[rgb(var(--muted-foreground))]">Thermoregulation-driven behavioral patterns</p>
-          </div>
-        </div>
-        <div className="space-y-3 stagger-children">
-          {dailyCycle.map((phase, index) => (
-            <div
-              key={phase.phase}
-              className="group p-4 rounded-xl glass card-hover hover:border-terracotta-500/30 hover:translate-x-1 transition-all duration-300"
-              style={{ transitionDelay: `${index * 50}ms` }}
-            >
-              <div className="flex items-center gap-4">
-                <div className="flex-shrink-0 w-24">
-                  <p className="font-sans text-caption-sm text-[rgb(var(--muted-foreground))] uppercase tracking-wide">{phase.phase}</p>
-                  <p className="font-mono text-data-sm gradient-text animate-gradient">{phase.time}</p>
-                </div>
-                <Separator orientation="vertical" className="h-10 bg-border/30 group-hover:bg-terracotta-500/30 transition-colors" />
-                <div className="flex-1">
-                  <p className="font-display text-label font-medium text-[rgb(var(--foreground))]">{phase.behavior}</p>
-                  <p className="font-sans text-caption text-[rgb(var(--muted-foreground))] mt-0.5">Body temp: {phase.temp}</p>
-                </div>
-              </div>
+      <div className="space-y-3 stagger-children">
+        {behaviors.map((item, index) => (
+          <div key={item.name} className="group relative flex items-start gap-4 p-4 rounded-xl liquid-glass-card hover:border-terracotta-500/40 hover:translate-x-1 transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-terracotta-500/5 to-ochre-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="relative flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/40 group-hover:to-ochre-500/40 transition-colors duration-300 z-10">
+              <MousePointer2 className="h-6 w-6 text-terracotta-500" />
             </div>
-          ))}
-        </div>
+            <div className="relative flex-1 z-10">
+              <p className="font-display font-medium text-terracotta-500 group-hover:text-terracotta-400 transition-colors shiny-text">{item.name}</p>
+              <p className="text-caption text-[rgb(var(--muted-foreground))] mt-0.5">{item.description}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
 
-    <div className="glass-strong rounded-2xl p-6 card-hover stagger-children">
-      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center">
-          <CircleAlertIcon className="h-5 w-5 text-terracotta-500" />
+    <div className="grid md:grid-cols-2 gap-6 stagger-children">
+      <div className="liquid-glass-card p-6 card-hover" onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+        e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+      }}>
+        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ochre-500/30 to-amber-500/30 flex items-center justify-center shadow-[0_0_20px_-5px_rgba(var(--ochre),0.3)]">
+            <Sun className="h-5 w-5 text-ochre-500" />
+          </div>
+          <div>
+            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Daily Activity Cycle</h3>
+            <p className="text-caption text-[rgb(var(--muted-foreground))]">Circadian rhythm and thermoregulation</p>
+          </div>
         </div>
-        <div>
-          <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Stress Signals — Acute vs. Chronic</h3>
-          <p className="text-caption text-[rgb(var(--muted-foreground))]">Recognizing and preventing distress</p>
+        <div className="space-y-3 stagger-children">
+          {dailyCycle.map((item, index) => (
+            <div key={item.phase} className="group relative flex items-center gap-3 p-3 rounded-xl liquid-glass-card hover:border-ochre-500/40 hover:translate-x-1 transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+              <div className="absolute inset-0 bg-gradient-to-r from-ochre-500/5 to-amber-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="relative flex-shrink-0 w-24 text-right font-mono text-data text-terracotta-500 z-10">{item.time}</div>
+              <div className="relative flex-1 z-10">
+                <p className="font-display text-label font-medium text-[rgb(var(--foreground))] shiny-text">{item.behavior}</p>
+                <p className="text-caption text-[rgb(var(--muted-foreground))]">Temp: {item.temp}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-      <div className="grid md:grid-cols-2 gap-6 stagger-children">
-        <div className="p-4 rounded-xl bg-terracotta-50 dark:bg-terracotta-950/30 border border-terracotta-200 dark:border-terracotta-800 card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-          <h5 className="font-display text-label font-medium text-terracotta-700 dark:text-terracotta-300 mb-3 flex items-center gap-2">
-            <Zap className="h-5 w-5" /> Acute (Immediate)
-          </h5>
-          <ul className="space-y-2 stagger-children">
-            {stressSignals.acute.map((s, i) => (
-              <li key={s} className="flex items-center gap-2 text-body-sm text-[rgb(var(--muted-foreground))] group-hover:text-terracotta-500 transition-colors" style={{ transitionDelay: `${i * 50}ms` }}>
-                <span className="text-terracotta-500">•</span> {s}
-              </li>
-            ))}
-          </ul>
+
+      <div className="liquid-glass-card p-6 card-hover" onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+        e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+      }}>
+        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500/30 to-ochre-500/30 flex items-center justify-center shadow-[0_0_20px_-5px_rgba(var(--accent),0.3)]">
+            <CircleAlertIcon className="h-5 w-5 text-terracotta-500" />
+          </div>
+          <div>
+            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Stress Signals</h3>
+            <p className="text-caption text-[rgb(var(--muted-foreground))]">Recognize and address welfare concerns</p>
+          </div>
         </div>
-        <div className="p-4 rounded-xl bg-ochre-50 dark:bg-ochre-950/30 border border-ochre-200 dark:border-ochre-800 card-hover group hover:border-ochre-500/30 transition-all duration-300">
-          <h5 className="font-display text-label font-medium text-ochre-700 dark:text-ochre-300 mb-3 flex items-center gap-2">
-            <Clock className="h-5 w-5" /> Chronic (Sustained)
-          </h5>
-          <ul className="space-y-2 stagger-children">
-            {stressSignals.chronic.map((s, i) => (
-              <li key={s} className="flex items-center gap-2 text-body-sm text-[rgb(var(--muted-foreground))] group-hover:text-ochre-500 transition-colors" style={{ transitionDelay: `${i * 50}ms` }}>
-                <span className="text-ochre-500">•</span> {s}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="space-y-3 stagger-children">
+          {stressSignals.acute.map((item, index) => (
+            <li key={`acute-${item}`} className="group relative p-3 rounded-xl liquid-glass-card hover:border-terracotta-500/40 hover:translate-x-[-2px] transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+              <div className="absolute inset-0 bg-gradient-to-r from-terracotta-500/5 to-ochre-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="relative flex items-start gap-3 z-10">
+                <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-terracotta-500/25 to-ochre-500/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <CircleAlertIcon className="h-4 w-4 text-terracotta-500" />
+                </div>
+                <span className="font-sans text-body-sm text-[rgb(var(--foreground))] group-hover:text-terracotta-600 transition-colors shiny-text">{item} (acute)</span>
+              </div>
+            </li>
+          ))}
+          {stressSignals.chronic.map((item, index) => (
+            <li key={`chronic-${item}`} className="group relative p-3 rounded-xl liquid-glass-card hover:border-ochre-500/40 hover:translate-x-[-2px] transition-all duration-300" style={{ transitionDelay: `${(stressSignals.acute.length + index) * 50}ms` }}>
+              <div className="absolute inset-0 bg-gradient-to-r from-ochre-500/5 to-amber-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="relative flex items-start gap-3 z-10">
+                <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-ochre-500/25 to-amber-500/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <CircleAlertIcon className="h-4 w-4 text-ochre-500" />
+                </div>
+                <span className="font-sans text-body-sm text-[rgb(var(--foreground))] group-hover:text-ochre-600 transition-colors shiny-text">{item} (chronic)</span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </div>
@@ -365,94 +355,98 @@ const behaviorContent = (
 
 const biologyContent = (
   <div className="space-y-8">
+    <div className="liquid-glass-card p-6 card-hover stagger-children" onMouseMove={(e) => {
+      const rect = e.currentTarget.getBoundingClientRect()
+      e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+      e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+    }}>
+      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-terracotta-500/30 to-ochre-500/30 flex items-center justify-center shadow-[0_0_30px_-5px_rgba(var(--accent),0.3)]">
+          <Bone className="h-6 w-6 text-terracotta-500" />
+        </div>
+        <div>
+          <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Anatomy &amp; Physiology</h3>
+          <p className="text-caption text-[rgb(var(--muted-foreground))]">Adaptations for arid environments</p>
+        </div>
+      </div>
+
+      <div className="space-y-3 stagger-children">
+        {anatomy.map((item, index) => (
+          <div key={item.name} className="group relative flex items-start gap-4 p-4 rounded-xl liquid-glass-card hover:border-terracotta-500/40 hover:translate-x-1 transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-terracotta-500/5 to-ochre-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="relative flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center group-hover:from-terracotta-500/40 group-hover:to-ochre-500/40 transition-colors duration-300 z-10">
+              <Thermometer className="h-6 w-6 text-terracotta-500" />
+            </div>
+            <div className="relative flex-1 z-10">
+              <p className="font-display font-medium text-terracotta-500 group-hover:text-terracotta-400 transition-colors shiny-text">{item.name}</p>
+              <p className="text-caption text-[rgb(var(--muted-foreground))] mt-0.5">{item.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
     <div className="grid md:grid-cols-2 gap-6 stagger-children">
-      <div className="glass-strong rounded-2xl p-6 card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center">
-            <Bone className="h-5 w-5 text-terracotta-500" />
+      <div className="liquid-glass-card p-6 card-hover" onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+        e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+      }}>
+        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-spinifex-500/30 to-emerald-500/30 flex items-center justify-center shadow-[0_0_20px_-5px_rgba(100,140,100,0.3)]">
+            <RotateCcw className="h-5 w-5 text-spinifex-500" />
           </div>
           <div>
-            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Anatomy &amp; Specializations</h3>
-            <p className="text-caption text-[rgb(var(--muted-foreground))]">Unique morphological adaptations</p>
+            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Reproduction</h3>
+            <p className="text-caption text-[rgb(var(--muted-foreground))]">Breeding biology and lifecycle</p>
           </div>
         </div>
-        <div className="space-y-4 stagger-children">
-          {anatomy.map((a, i) => (
-            <div
-              key={a.name}
-              className="group p-4 rounded-xl glass card-hover hover:border-terracotta-500/30 hover:translate-x-1 transition-all duration-300"
-              style={{ transitionDelay: `${i * 50}ms` }}
-            >
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center font-display text-label font-medium text-terracotta-500 group-hover:from-terracotta-500/30 group-hover:to-ochre-500/30 transition-colors duration-300">
-                  {i + 1}
-                </div>
-                <div>
-                  <p className="font-display text-label font-medium text-[rgb(var(--foreground))] group-hover:text-terracotta-500 transition-colors">{a.name}</p>
-                  <p className="font-sans text-body-sm text-[rgb(var(--muted-foreground))] mt-1">{a.detail}</p>
-                </div>
+        <div className="space-y-3 stagger-children">
+          {reproduction.map((item, index) => (
+            <div key={item.label} className="group relative flex items-start gap-4 p-4 rounded-xl liquid-glass-card hover:border-spinifex-500/40 hover:translate-x-1 transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+              <div className="absolute inset-0 bg-gradient-to-r from-spinifex-500/5 to-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="relative flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-spinifex-500/20 to-emerald-500/20 flex items-center justify-center group-hover:from-spinifex-500/40 group-hover:to-emerald-500/40 transition-colors duration-300 z-10">
+                <CornerUpRight className="h-5 w-5 text-spinifex-500" />
+              </div>
+              <div className="relative flex-1 z-10">
+                <p className="font-display text-label font-medium text-spinifex-500 group-hover:text-spinifex-400 transition-colors shiny-text">{item.label}</p>
+                <p className="text-caption text-[rgb(var(--muted-foreground))] mt-0.5">{item.value}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="glass-strong rounded-2xl p-6 card-hover group hover:border-terracotta-500/30 transition-all duration-300">
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ochre-500/20 to-amber-500/20 flex items-center justify-center">
-            <Sparkles className="h-5 w-5 text-ochre-500" />
+      <div className="liquid-glass-card p-6 card-hover" onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--mouse-x', `${((e.clientX - rect.left) / rect.width) * 100}%`)
+        e.currentTarget.style.setProperty('--mouse-y', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+      }}>
+        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ochre-500/30 to-amber-500/30 flex items-center justify-center shadow-[0_0_20px_-5px_rgba(var(--ochre),0.3)]">
+            <Shield className="h-5 w-5 text-ochre-500" />
           </div>
           <div>
-            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Reproduction &amp; Development</h3>
-            <p className="text-caption text-[rgb(var(--muted-foreground))]">Life cycle and developmental milestones</p>
+            <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))] shiny-text">Common Health Issues</h3>
+            <p className="text-caption text-[rgb(var(--muted-foreground))]">Prevention and early recognition</p>
           </div>
         </div>
-        <div className="grid md:grid-cols-2 gap-4 stagger-children">
-          {reproduction.map((r, index) => (
-            <div
-              key={r.label}
-              className="group p-4 rounded-xl glass card-hover hover:border-terracotta-500/30 transition-all duration-300"
-              style={{ transitionDelay: `${index * 50}ms` }}
-            >
-              <p className="font-sans text-caption-sm text-[rgb(var(--muted-foreground))] uppercase tracking-wide mb-1">{r.label}</p>
-              <p className="font-display text-label font-medium text-[rgb(var(--foreground))] gradient-text">{r.value}</p>
+        <div className="space-y-3 stagger-children">
+          {healthIssues.map((item, index) => (
+            <div key={item.name} className="group relative flex items-start gap-4 p-4 rounded-xl liquid-glass-card hover:border-ochre-500/40 hover:translate-x-1 transition-all duration-300" style={{ transitionDelay: `${index * 50}ms` }}>
+              <div className="absolute inset-0 bg-gradient-to-r from-ochre-500/5 to-amber-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="relative flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-ochre-500/20 to-amber-500/20 flex items-center justify-center group-hover:from-ochre-500/40 group-hover:to-amber-500/40 transition-colors duration-300 z-10">
+                <Heart className="h-5 w-5 text-ochre-500" />
+              </div>
+              <div className="relative flex-1 z-10">
+                <p className="font-display text-label font-medium text-ochre-500 group-hover:text-ochre-400 transition-colors shiny-text">{item.name}</p>
+                <p className="text-caption text-[rgb(var(--muted-foreground))] mt-0.5">Cause: {item.cause}</p>
+                <p className="text-caption text-[rgb(var(--muted-foreground))] mt-0.5">Signs: {item.signs}</p>
+                <p className="font-sans text-caption-sm text-spinifex-600 dark:text-spinifex-400 mt-1">→ {item.prevention}</p>
+              </div>
             </div>
           ))}
         </div>
-        <div className="prose-custom mt-4 stagger-children">
-          <p>
-            Sex determination is temperature-dependent (TSD): <span className="gradient-text">26–30 °C produces males</span>, <span className="gradient-text-warm">31–33 °C produces females</span>.
-            Hatchlings measure 8–10 cm SVL and are immediately independent.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div className="glass-strong rounded-2xl p-6 card-hover stagger-children">
-      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/30">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500/20 to-ochre-500/20 flex items-center justify-center">
-          <Shield className="h-5 w-5 text-terracotta-500" />
-        </div>
-        <div>
-          <h3 className="txt-heading-lg font-display font-medium text-[rgb(var(--foreground))]">Common Health Issues</h3>
-          <p className="text-caption text-[rgb(var(--muted-foreground))]">Prevention-focused husbandry guide</p>
-        </div>
-      </div>
-      <div className="grid md:grid-cols-3 gap-4 stagger-children">
-        {healthIssues.map((issue, index) => (
-          <div
-            key={issue.name}
-            className="group p-4 rounded-xl glass card-hover hover:border-terracotta-500/30 hover:translate-y-[-2px] hover:shadow-xl transition-all duration-300"
-            style={{ transitionDelay: `${index * 50}ms` }}
-          >
-            <h5 className="font-display text-label font-medium text-[rgb(var(--foreground))] mb-3">{issue.name}</h5>
-            <div className="space-y-2 text-caption text-[rgb(var(--muted-foreground))]">
-              <p><span className="font-medium text-terracotta-500">Cause:</span> {issue.cause}</p>
-              <p><span className="font-medium">Signs:</span> {issue.signs}</p>
-              <p className="text-terracotta-500"><span className="font-medium">Prevention:</span> {issue.prevention}</p>
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   </div>
@@ -486,10 +480,10 @@ export function InfoSections() {
         <div className="max-w-3xl mx-auto text-center mb-16 reveal reveal-up">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
             <span className="font-sans text-label-sm text-[rgb(var(--foreground))]">
-              <span className="gradient-text animate-gradient">Biology</span>
+              <span className="shiny-text">Biology</span>
             </span>
           </div>
-          <h2 className="txt-display-md font-display font-medium tracking-tight text-[rgb(var(--foreground))] mb-4">
+          <h2 className="txt-display-md font-display font-medium tracking-tight text-[rgb(var(--foreground))] mb-4 shiny-text">
             Biology &amp; Natural History
           </h2>
           <p className="txt-body-lg text-[rgb(var(--muted-foreground))] max-w-prose mx-auto">
@@ -497,9 +491,9 @@ export function InfoSections() {
           </p>
         </div>
 
-        {/* Tabs */}
+        {/* Tabs with liquid glass styling */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-4 mb-10 glass rounded-xl p-1">
+          <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-4 mb-10 liquid-glass-card p-1">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.id}
