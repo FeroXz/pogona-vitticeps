@@ -1,129 +1,109 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { Separator } from "@/components/ui/separator"
-import {
-  Globe, Shield, TrendingUp, AlertTriangle, Users,
-  Award, BookOpen, CheckCircle, Target, Search,
-  LifeBuoy
-} from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { conservationStatus, threats, researchProjects, howToHelp, purchasingChecklist } from "@/data/conservation"
 import { useReveal } from "@/hooks/useReveal"
 
+const iucnCategories = [
+  { code: "LC", label: "Least Concern", active: true },
+  { code: "NT", label: "Near Threatened", active: false },
+  { code: "VU", label: "Vulnerable", active: false },
+  { code: "EN", label: "Endangered", active: false },
+  { code: "CR", label: "Critically Endangered", active: false },
+  { code: "EW", label: "Extinct in Wild", active: false },
+  { code: "EX", label: "Extinct", active: false },
+] as const
+
 const stabilizingFactors = [
   "Vast distribution across central Australia",
-  "High ecological plasticity (multiple biotopes)",
-  "High reproductive output (multiple clutches/year)",
+  "High ecological plasticity across multiple biotopes",
+  "High reproductive output (multiple clutches annually)",
   "No major habitat loss at range core",
-  "Present in numerous protected areas",
-  "Captive population reduces wild collection pressure",
+  "Present in numerous protected national parks",
+  "Established captive population minimizes wild collection",
 ] as const
 
 export function ConservationStatus() {
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
-  const [riskProgress, setRiskProgress] = useState(0)
-
-  useEffect(() => {
-    if (!isVisible) return
-    const timer = window.setTimeout(() => setRiskProgress(15), 250)
-    return () => window.clearTimeout(timer)
-  }, [isVisible])
 
   return (
     <section
       id="conservation"
       ref={sectionRef}
-      className={`py-20 sm:py-24 scroll-mt-20 reveal ${isVisible ? "active" : ""}`}
+      className={`editorial-section scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
     >
-      <div className="container-wide">
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-5">
-            <span className="font-sans text-label-sm font-medium gradient-text">Conservation</span>
+      <div className="editorial-container">
+        <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-16">
+          <div className="lg:col-span-7">
+            <p className="folio-kicker mb-3">04 · Conservation</p>
+            <h2 className="font-serif text-display-md text-foreground font-normal">
+              Status &amp; Responsible Keeping
+            </h2>
           </div>
-          <h2 className="txt-display-md font-display font-semibold tracking-tight text-foreground mb-4">
-            Conservation &amp; Responsible Keeping
-          </h2>
-          <p className="txt-body-lg text-muted-foreground max-w-prose mx-auto">
-            Status, legal framework, and how keepers contribute to species preservation.
+          <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
+            Global protection status, legal frameworks, and practical ethics for
+            captive breeding and acquisition.
           </p>
-        </div>
+        </header>
 
-        <div className="card-elevated p-5 sm:p-8 mb-8">
-          <div className="flex items-center gap-3.5 mb-6 pb-5 border-b border-border/60">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-spinifex-500/15 to-emerald-500/15 flex items-center justify-center shrink-0">
-              <Globe className="h-6 w-6 text-spinifex-600 dark:text-spinifex-400" aria-hidden="true" />
+        {/* IUCN Feature Spread */}
+        <div className="editorial-panel p-6 sm:p-10 mb-14">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 flex items-baseline gap-5">
+              <span className="font-serif text-[4.5rem] sm:text-[5.5rem] leading-none tracking-[-0.04em] text-forest font-normal">
+                {conservationStatus.iucn.category}
+              </span>
+              <div>
+                <p className="folio-kicker mb-1">IUCN Red List</p>
+                <p className="font-serif text-display-sm text-foreground leading-tight">
+                  {conservationStatus.iucn.label}
+                </p>
+                <p className="font-mono text-[11px] text-muted-foreground mt-2 tabular">
+                  Assessed {conservationStatus.iucn.year} · Trend: {conservationStatus.iucn.trend}
+                </p>
+              </div>
             </div>
+
+            <div className="lg:col-span-7">
+              <p className="text-body text-muted-foreground mb-6 max-w-[52ch]">
+                {conservationStatus.iucn.criteria}.
+              </p>
+
+              {/* Stepped IUCN Scale */}
+              <div
+                className="grid grid-cols-7 gap-1.5"
+                role="img"
+                aria-label="IUCN Red List scale showing Least Concern (LC) as current status"
+              >
+                {iucnCategories.map((cat) => (
+                  <div key={cat.code} className="text-center">
+                    <div
+                      className={`h-2.5 rounded-tight mb-2 ${
+                        cat.active ? "bg-forest" : "bg-surface-warm border border-border"
+                      }`}
+                    />
+                    <span
+                      className={`font-mono text-[11px] ${
+                        cat.active ? "text-forest font-medium" : "text-muted-foreground"
+                      }`}
+                    >
+                      {cat.code}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-border grid md:grid-cols-2 gap-10">
             <div>
-              <h3 className="txt-heading-xl font-display font-semibold text-foreground">
-                IUCN Red List Assessment
+              <h3 className="folio-kicker pb-3 border-b border-forest/35 text-forest mb-4">
+                Stabilizing Factors
               </h3>
-              <p className="text-caption text-muted-foreground">
-                Global conservation status evaluation
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="flex-1">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-gradient-to-r from-spinifex-600 to-spinifex-700 text-white mb-4 shadow-sm">
-                <span className="font-mono text-label font-bold">{conservationStatus.iucn.category}</span>
-                <span className="font-display font-medium">{conservationStatus.iucn.label}</span>
-              </div>
-              <div className="space-y-1.5 text-body-sm text-muted-foreground">
-                <p>
-                  Last assessed:{" "}
-                  <span className="font-display font-semibold text-foreground">
-                    {conservationStatus.iucn.year}
-                  </span>
-                </p>
-                <p>
-                  Population trend:{" "}
-                  <span className="font-display font-semibold text-spinifex-600 dark:text-spinifex-400">
-                    {conservationStatus.iucn.trend}
-                  </span>
-                </p>
-                <p>{conservationStatus.iucn.criteria}</p>
-              </div>
-            </div>
-
-            <div className="w-full md:w-72 shrink-0">
-              <div className="h-3 bg-muted rounded-full overflow-hidden relative">
-                <div
-                  className="h-full bg-gradient-to-r from-spinifex-500 via-ochre-500 to-terracotta-500 rounded-full transition-all duration-1000 ease-out"
-                  style={{ width: `${riskProgress}%` }}
-                />
-              </div>
-              <div className="flex justify-between mt-2 text-caption-sm font-mono text-muted-foreground">
-                <span className="font-semibold text-spinifex-600 dark:text-spinifex-400">LC</span>
-                <span>NT</span>
-                <span>VU</span>
-                <span>EN</span>
-                <span>CR</span>
-                <span>EX</span>
-              </div>
-              <p className="font-sans text-caption text-muted-foreground text-center mt-1.5">
-                Extinction risk: Low (Least Concern)
-              </p>
-            </div>
-          </div>
-
-          <Separator className="my-8" />
-
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <div className="flex items-center gap-2.5 mb-4">
-                <TrendingUp className="h-5 w-5 text-spinifex-600 dark:text-spinifex-400" aria-hidden="true" />
-                <h4 className="font-display text-heading-sm font-semibold text-foreground">
-                  Stabilizing Factors
-                </h4>
-              </div>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5 text-body-sm text-foreground/90">
                 {stabilizingFactors.map((factor) => (
-                  <li
-                    key={factor}
-                    className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/35 border border-border/50 text-body-sm text-foreground"
-                  >
-                    <CheckCircle className="h-4 w-4 text-spinifex-600 dark:text-spinifex-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <li key={factor} className="flex items-baseline gap-2.5">
+                    <span className="text-forest font-mono text-xs shrink-0" aria-hidden="true">+</span>
                     <span>{factor}</span>
                   </li>
                 ))}
@@ -131,106 +111,66 @@ export function ConservationStatus() {
             </div>
 
             <div>
-              <div className="flex items-center gap-2.5 mb-4">
-                <AlertTriangle className="h-5 w-5 text-ochre-600 dark:text-ochre-400" aria-hidden="true" />
-                <h4 className="font-display text-heading-sm font-semibold text-foreground">
-                  Emerging Pressures
-                </h4>
-              </div>
-              <ul className="space-y-2">
+              <h3 className="folio-kicker pb-3 border-b border-ochre/35 text-ochre mb-4">
+                Emerging Pressures
+              </h3>
+              <dl className="divide-y divide-border/70">
                 {threats.map((t) => (
-                  <li
-                    key={t.threat}
-                    className="flex items-start gap-3 p-3 rounded-xl bg-muted/35 border border-border/50"
-                  >
-                    <span className="font-mono text-caption-sm font-semibold px-2 py-0.5 rounded bg-ochre-500/15 text-ochre-800 dark:text-ochre-300 shrink-0 mt-0.5">
-                      {t.severity}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-display text-label font-semibold text-foreground">{t.threat}</p>
-                      <p className="font-sans text-caption text-muted-foreground">{t.detail}</p>
+                  <div key={t.threat} className="py-2.5 flex items-baseline justify-between gap-4">
+                    <div>
+                      <dt className="font-serif text-heading-sm text-foreground">{t.threat}</dt>
+                      <dd className="text-caption text-muted-foreground">{t.detail}</dd>
                     </div>
-                  </li>
+                    <Badge
+                      variant={t.severity === "Medium" ? "ochre" : "default"}
+                      className="shrink-0"
+                    >
+                      {t.severity}
+                    </Badge>
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </div>
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6 mb-8 items-start">
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-border/60">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-terracotta-500/15 to-ochre-500/15 flex items-center justify-center shrink-0">
-                <Shield className="h-5 w-5 text-terracotta-500" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                  Legal Protection
-                </h3>
-                <p className="text-caption text-muted-foreground">
-                  International and national frameworks
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-3">
+        {/* Legal + Purchasing */}
+        <div className="grid lg:grid-cols-12 gap-12 pb-14 border-b border-border">
+          <div className="lg:col-span-5">
+            <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
+              Legal Protection
+            </h3>
+            <dl className="divide-y divide-border/80">
               {[
-                { label: "IUCN", value: conservationStatus.iucn.category, icon: BookOpen },
-                { label: "CITES", value: conservationStatus.cites, icon: Award },
-                { label: "EU Wildlife Trade", value: conservationStatus.eu, icon: Shield },
-                { label: "Germany (BArtSchV)", value: conservationStatus.german, icon: Shield },
+                { label: "IUCN Category", value: conservationStatus.iucn.category },
+                { label: "CITES", value: conservationStatus.cites },
+                { label: "EU Wildlife Trade", value: conservationStatus.eu },
+                { label: "Germany (BArtSchV)", value: conservationStatus.german },
               ].map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-center gap-3.5 p-3.5 rounded-xl bg-muted/35 border border-border/50"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-terracotta-500/12 to-ochre-500/12 flex items-center justify-center shrink-0">
-                    <item.icon className="h-4 w-4 text-terracotta-500" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-sans text-caption-sm text-muted-foreground uppercase tracking-wide">
-                      {item.label}
-                    </p>
-                    <p className="font-display text-label font-semibold text-foreground">
-                      {item.value}
-                    </p>
-                  </div>
+                <div key={item.label} className="py-4">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                    {item.label}
+                  </dt>
+                  <dd className="font-serif text-[1.1rem] text-foreground mt-1">
+                    {item.value}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
 
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-border/60">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-spinifex-500/15 to-emerald-500/15 flex items-center justify-center shrink-0">
-                <Users className="h-5 w-5 text-spinifex-600 dark:text-spinifex-400" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                  Captive Breeding &amp; Purchasing
-                </h3>
-                <p className="text-caption text-muted-foreground">
-                  Responsible sourcing checklist
-                </p>
-              </div>
-            </div>
-
-            <p className="text-body-sm text-muted-foreground mb-5">
-              <i className="species-name gradient-text font-medium">Pogona vitticeps</i> is among the most widely kept reptiles globally.
-              The pet trade is supplied almost entirely by captive breeding — wild collection is illegal in Australia.
+          <div className="lg:col-span-7 lg:border-l lg:border-border lg:pl-10">
+            <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-4">
+              Purchasing Checklist (Captive-Bred Only)
+            </h3>
+            <p className="text-body-sm text-muted-foreground mb-5 max-w-[60ch]">
+              The international pet trade is supplied almost exclusively by captive breeding;
+              wild collection is prohibited in Australia.
             </p>
-
-            <h4 className="font-display text-label font-semibold text-spinifex-700 dark:text-spinifex-400 mb-3 flex items-center gap-2">
-              <Target className="h-4 w-4" aria-hidden="true" />
-              <span>Purchasing Checklist</span>
-            </h4>
-            <ul className="space-y-2">
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-body-sm text-foreground/90">
               {purchasingChecklist.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 p-2.5 rounded-xl bg-muted/35 border border-border/50 text-body-sm text-foreground"
-                >
-                  <CheckCircle className="h-4 w-4 text-spinifex-600 dark:text-spinifex-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <li key={item} className="flex items-baseline gap-2.5 border-b border-border/60 pb-2.5">
+                  <span className="text-forest font-mono text-xs shrink-0" aria-hidden="true">✓</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -238,61 +178,40 @@ export function ConservationStatus() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6 items-start">
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-border/60">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-ochre-500/15 to-amber-500/15 flex items-center justify-center shrink-0">
-                <Search className="h-5 w-5 text-ochre-600 dark:text-ochre-400" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                  Active Research Projects
-                </h3>
-                <p className="text-caption text-muted-foreground">Current scientific investigations</p>
-              </div>
-            </div>
-
-            <div className="space-y-3">
+        {/* Research + How to Help */}
+        <div className="pt-14 grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-6">
+            <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
+              Active Research Projects
+            </h3>
+            <div className="divide-y divide-border/80">
               {researchProjects.map((proj) => (
-                <div
-                  key={proj.title}
-                  className="p-4 rounded-xl bg-muted/35 border border-border/50 hover:border-ochre-500/35 transition-colors"
-                >
-                  <p className="font-display text-label font-semibold text-foreground">{proj.title}</p>
-                  <p className="font-sans text-caption text-terracotta-600 dark:text-terracotta-400 mt-0.5">
+                <article key={proj.title} className="py-5">
+                  <h4 className="font-serif text-heading-md text-foreground">{proj.title}</h4>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent mt-1">
                     {proj.institution}
                   </p>
-                  <p className="font-sans text-caption text-muted-foreground mt-1">
+                  <p className="text-body-sm text-muted-foreground mt-1.5">
                     Focus: {proj.focus}
                   </p>
-                </div>
+                </article>
               ))}
             </div>
           </div>
 
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-border/60">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-terracotta-500/15 to-ochre-500/15 flex items-center justify-center shrink-0">
-                <LifeBuoy className="h-5 w-5 text-terracotta-500" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                  How Keepers Can Help
-                </h3>
-                <p className="text-caption text-muted-foreground">Actionable conservation contributions</p>
-              </div>
-            </div>
-
-            <ol className="space-y-2.5">
+          <div className="lg:col-span-6 lg:border-l lg:border-border lg:pl-10">
+            <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
+              How Keepers Can Help
+            </h3>
+            <ol className="divide-y divide-border/80">
               {howToHelp.map((action, i) => (
-                <li
-                  key={action}
-                  className="flex items-start gap-3 p-3.5 rounded-xl bg-muted/35 border border-border/50"
-                >
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-terracotta-500/15 to-ochre-500/15 flex items-center justify-center font-display text-label-sm font-semibold text-terracotta-600 dark:text-terracotta-400">
+                <li key={action} className="py-4 flex items-baseline gap-5">
+                  <span className="font-serif text-[1.4rem] leading-none text-accent tabular w-7 shrink-0">
                     {i + 1}
                   </span>
-                  <p className="font-sans text-body-sm text-foreground mt-0.5">{action}</p>
+                  <span className="text-body-sm text-foreground/90 leading-relaxed">
+                    {action}
+                  </span>
                 </li>
               ))}
             </ol>

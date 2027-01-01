@@ -1,30 +1,21 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
-import { Globe, Thermometer, Flame, Snowflake, Leaf, Scale, Clock, Shield, Sun, Ruler } from "lucide-react"
 import { taxonomy, quickFacts, temperatureZones } from "@/data/taxonomy"
 import { useReveal } from "@/hooks/useReveal"
 
-const rankIcons = {
-  Kingdom: Globe,
-  Phylum: Leaf,
-  Class: Shield,
-  Order: Scale,
-  Family: Flame,
-  Genus: Snowflake,
-  Species: Flame,
-} as const
+const THERMAL_MIN = 15
+const THERMAL_MAX = 48
 
-const factIcons = {
-  Distribution: Globe,
-  Habitat: Leaf,
-  "Adult size": Ruler,
-  Weight: Scale,
-  Lifespan: Clock,
-  Activity: Sun,
-  Conservation: Shield,
-} as const
+function pct(temp: number) {
+  return ((temp - THERMAL_MIN) / (THERMAL_MAX - THERMAL_MIN)) * 100
+}
+
+const thermalBands = [
+  { label: "Night drop", range: "18–22 °C", from: 18, to: 22, color: "bg-forest/65" },
+  { label: "Cool zone", range: "24–28 °C", from: 24, to: 28, color: "bg-forest/40" },
+  { label: "Warm air", range: "35–38 °C", from: 35, to: 38, color: "bg-ochre/75" },
+  { label: "Basking", range: "40–45 °C", from: 40, to: 45, color: "bg-accent" },
+] as const
 
 export function TaxonomyCard() {
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
@@ -33,153 +24,139 @@ export function TaxonomyCard() {
     <section
       id="taxonomy"
       ref={sectionRef}
-      className={`py-20 sm:py-24 scroll-mt-20 reveal ${isVisible ? "active" : ""}`}
+      className={`editorial-section scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
     >
-      <div className="container-wide">
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-5">
-            <span className="font-sans text-label-sm font-medium gradient-text">Taxonomy</span>
+      <div className="editorial-container">
+        <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-14">
+          <div className="lg:col-span-7">
+            <p className="folio-kicker mb-3">01 · Systematics</p>
+            <h2 className="font-serif text-display-md text-foreground font-normal">
+              Taxonomy &amp; Thermal Profile
+            </h2>
           </div>
-          <h2 className="txt-display-md font-display font-semibold tracking-tight text-foreground mb-4">
-            Taxonomy &amp; Systematics
-          </h2>
-          <p className="txt-body-lg text-muted-foreground max-w-prose mx-auto">
-            Complete taxonomic classification and key biological parameters.
+          <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
+            Formal classification within Agamidae alongside the core thermal gradient
+            required for physiological homeostasis in captivity.
           </p>
-        </div>
+        </header>
 
-        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-8 items-start">
-          <div className="space-y-6">
-            <div className="card-surface p-5 sm:p-7 card-hover">
-              <div className="flex items-center gap-3.5 mb-6 pb-4 border-b border-border/60">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-terracotta-500/15 to-ochre-500/15 flex items-center justify-center shrink-0">
-                  <span className="text-2xl font-display text-terracotta-500 leading-none">◈</span>
-                </div>
-                <div>
-                  <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                    Taxonomic Hierarchy
-                  </h3>
-                  <p className="text-caption text-muted-foreground">
-                    7 taxonomic ranks from Kingdom to Species
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                {taxonomy.map((item, index) => {
-                  const Icon = rankIcons[item.rank as keyof typeof rankIcons] || Globe
-                  const isSpecies = index === taxonomy.length - 1
-                  return (
-                    <div
-                      key={item.rank}
-                      className={`group flex items-center justify-between gap-3 py-3.5 px-3.5 sm:px-4 rounded-xl transition-all duration-200 ${
-                        isSpecies
-                          ? "bg-gradient-to-r from-terracotta-500/12 to-ochre-500/12 border border-terracotta-500/30"
-                          : "bg-muted/35 border border-border/50 hover:bg-muted/60 hover:border-border"
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* Taxonomic Ledger */}
+          <div className="lg:col-span-7">
+            <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
+              Taxonomic Hierarchy
+            </h3>
+            <dl className="divide-y divide-border/80">
+              {taxonomy.map((item, idx) => {
+                const isSpecies = idx === taxonomy.length - 1
+                return (
+                  <div
+                    key={item.rank}
+                    className={`flex items-baseline justify-between gap-4 py-4 ${
+                      isSpecies ? "bg-surface-warm/70 -mx-3 px-3 rounded-tight border-b-0 mt-1" : ""
+                    }`}
+                  >
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground w-24 shrink-0">
+                      {item.rank}
+                    </dt>
+                    <dd
+                      className={`flex-1 font-serif text-[1.2rem] ${
+                        isSpecies ? "italic text-accent font-medium" : "text-foreground"
                       }`}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-terracotta-500/12 to-ochre-500/12 flex items-center justify-center shrink-0">
-                          <Icon className="h-4 w-4 text-terracotta-500 dark:text-terracotta-400" aria-hidden="true" />
-                        </div>
-                        <span className="font-sans text-caption-sm font-medium text-muted-foreground w-16 sm:w-20 uppercase tracking-wide shrink-0">
-                          {item.rank}
-                        </span>
-                        <Separator orientation="vertical" className="h-6 hidden sm:block" />
-                        <span
-                          className={`font-display text-body font-medium truncate ${
-                            isSpecies ? "gradient-text" : "text-foreground"
-                          }`}
-                        >
-                          {isSpecies ? <i className="species-name">{item.value}</i> : item.value}
-                        </span>
-                      </div>
-                      <Badge
-                        variant={isSpecies ? "spinifex" : "terracotta"}
-                        className="text-caption-sm shrink-0"
-                      >
-                        {isSpecies ? "Species" : "Rank"}
-                      </Badge>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
+                      {item.value}
+                    </dd>
+                    <span className="font-mono text-[11px] text-muted-foreground tabular shrink-0">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                )
+              })}
+            </dl>
 
-            <div className="card-surface p-5 sm:p-7 card-hover">
-              <div className="flex items-center gap-3.5 mb-6 pb-4 border-b border-border/60">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-ochre-500/15 to-amber-500/15 flex items-center justify-center shrink-0">
-                  <Thermometer className="h-5 w-5 text-ochre-600 dark:text-ochre-400" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                    Temperature Zones
-                  </h3>
-                  <p className="text-caption text-muted-foreground">
-                    Critical thermal gradient for healthy husbandry
-                  </p>
-                </div>
+            {/* Thermal Gradient Visualization */}
+            <div className="mt-12 pt-8 border-t border-border">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+                <h3 className="folio-kicker">Thermal Gradient Scale (°C)</h3>
+                <span className="font-mono text-[11px] text-muted-foreground tabular">
+                  15 °C — 48 °C
+                </span>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3">
-                {temperatureZones.map((zone) => (
+              <div className="relative h-8 w-full bg-surface-warm rounded-tight border border-border overflow-hidden">
+                {thermalBands.map((band) => (
                   <div
-                    key={zone.zone}
-                    className="group relative overflow-hidden p-4 rounded-xl bg-gradient-to-br from-terracotta-500/5 to-ochre-500/8 border border-border/60 hover:border-terracotta-500/40 transition-all duration-200"
+                    key={band.label}
+                    className={`absolute top-0 bottom-0 ${band.color}`}
+                    style={{
+                      left: `${pct(band.from)}%`,
+                      width: `${pct(band.to) - pct(band.from)}%`,
+                    }}
+                    title={`${band.label}: ${band.range}`}
+                  />
+                ))}
+              </div>
+
+              <div className="relative h-5 mt-1.5 font-mono text-[10px] text-muted-foreground tabular">
+                {[15, 20, 25, 30, 35, 40, 45].map((tick) => (
+                  <span
+                    key={tick}
+                    className="absolute -translate-x-1/2"
+                    style={{ left: `${pct(tick)}%` }}
                   >
-                    <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-terracotta-500 to-ochre-500 group-hover:w-full transition-all duration-page ease-out" />
-                    <div className="flex items-baseline justify-between gap-2 mb-1">
-                      <span className="font-display text-label font-semibold text-foreground">
+                    {tick}°
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-border/70">
+                {temperatureZones.map((zone, i) => (
+                  <div key={zone.zone}>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span
+                        className={`inline-block w-2.5 h-2.5 rounded-tight shrink-0 ${
+                          i === 0
+                            ? "bg-accent"
+                            : i === 1
+                            ? "bg-ochre/75"
+                            : i === 2
+                            ? "bg-forest/40"
+                            : "bg-forest/65"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="font-sans text-caption font-medium text-foreground">
                         {zone.zone}
                       </span>
-                      <span className="font-mono text-data font-semibold gradient-text shrink-0">
-                        {zone.temp}
-                      </span>
                     </div>
-                    <p className="font-sans text-caption text-muted-foreground">{zone.note}</p>
+                    <p className="font-mono text-data-sm text-foreground tabular">{zone.temp}</p>
+                    <p className="font-sans text-caption text-muted-foreground mt-0.5 leading-snug">
+                      {zone.note}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <div className="flex items-center gap-3.5 mb-6 pb-4 border-b border-border/60">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-spinifex-500/15 to-emerald-500/15 flex items-center justify-center shrink-0">
-                <Globe className="h-5 w-5 text-spinifex-600 dark:text-spinifex-400" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                  Quick Facts
-                </h3>
-                <p className="text-caption text-muted-foreground">Essential biological parameters</p>
-              </div>
-            </div>
-
-            <div className="space-y-2.5">
-              {quickFacts.map((fact) => {
-                const Icon = factIcons[fact.label as keyof typeof factIcons] || Globe
-                return (
-                  <div
-                    key={fact.label}
-                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-muted/35 border border-border/50 hover:bg-muted/60 hover:border-spinifex-500/30 transition-colors duration-200"
-                  >
-                    <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-gradient-to-br from-spinifex-500/12 to-emerald-500/12 flex items-center justify-center">
-                      <Icon className="h-4 w-4 text-spinifex-600 dark:text-spinifex-400" aria-hidden="true" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-sans text-caption-sm text-muted-foreground uppercase tracking-wide">
-                        {fact.label}
-                      </p>
-                      <p className="font-display text-label font-medium text-foreground mt-0.5">
-                        {fact.value}
-                      </p>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
+          {/* Quick Facts Column */}
+          <aside className="lg:col-span-5 lg:border-l lg:border-border lg:pl-10">
+            <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
+              Species Profile
+            </h3>
+            <dl className="divide-y divide-border/80">
+              {quickFacts.map((fact) => (
+                <div key={fact.label} className="py-4">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground mb-1">
+                    {fact.label}
+                  </dt>
+                  <dd className="font-serif text-[1.1rem] text-foreground leading-snug">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
       </div>
     </section>

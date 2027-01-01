@@ -11,11 +11,11 @@ function Badge({ className, variant = "default", ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "badge",
         {
-          "badge-terracotta": variant === "terracotta",
-          "badge-spinifex": variant === "spinifex",
-          "badge-ochre": variant === "ochre",
+          "tag-terracotta": variant === "terracotta",
+          "tag-forest": variant === "spinifex",
+          "tag-ochre": variant === "ochre",
+          "tag-neutral": variant === "default",
         },
         className
       )}

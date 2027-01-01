@@ -1,8 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { GitBranch, Mail, Heart, Sparkles, Leaf, Sun, Moon, ExternalLink } from "lucide-react"
-import { Separator } from "@/components/ui/separator"
+import { Sun, Moon, ArrowUpRight } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { useReveal } from "@/hooks/useReveal"
 
@@ -10,31 +8,32 @@ interface FooterProps {
   onNavigate: (href: string) => void
 }
 
-const navLinks = [
-  { label: "Taxonomy", href: "#taxonomy" },
-  { label: "Habitat", href: "#habitat" },
-  { label: "Diet", href: "#diet" },
-  { label: "Behavior", href: "#behavior" },
-  { label: "Biology", href: "#biology" },
-  { label: "Care", href: "#care" },
-  { label: "Conservation", href: "#conservation" },
+const CURRENT_YEAR = new Date().getFullYear()
+
+const contentsLinks = [
+  { num: "01", label: "Taxonomy & Thermal Profile", href: "#taxonomy" },
+  { num: "02", label: "Natural Habitat", href: "#habitat" },
+  { num: "02", label: "Diet & Nutrition", href: "#diet" },
+  { num: "02", label: "Behavior & Signals", href: "#behavior" },
+  { num: "02", label: "Anatomy & Health", href: "#biology" },
+  { num: "03", label: "Husbandry Specifications", href: "#care" },
+  { num: "04", label: "Conservation & Ethics", href: "#conservation" },
 ] as const
 
-const resources = [
+const references = [
   { label: "DGHT AG Bartagamen", href: "https://www.dght.de" },
   { label: "IUCN Red List", href: "https://www.iucnredlist.org" },
   { label: "CITES Species Database", href: "https://cites.org" },
-  { label: "Reptile Vet Directory (ARAV)", href: "https://www.arav.org" },
+  { label: "ARAV Reptile Vet Directory", href: "https://www.arav.org" },
+  { label: "Source Repository (GitHub)", href: "https://github.com/FeroXz/pogona-vitticeps" },
 ] as const
 
-const legalItems = [
-  "Meldevorschrift: Haltung anzeigen",
-  "Herkunftsnachweis aufbewahren (CB)",
-  "Sachkunde je nach Bundesland",
-  "Reptilienkundiger Tierarzt suchen",
+const legalNotes = [
+  "Meldevorschrift: Haltung beim Landesamt anzeigen",
+  "Herkunftsnachweis (CB) dauerhaft aufbewahren",
+  "Sachkundenachweis je nach Bundesland prüfen",
+  "Reptilienkundigen Tierarzt vor Anschaffung finden",
 ] as const
-
-const CURRENT_YEAR = new Date().getFullYear()
 
 export function Footer({ onNavigate }: FooterProps) {
   const { setTheme, resolvedTheme } = useTheme()
@@ -43,67 +42,29 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       ref={ref}
-      className={`border-t border-border/60 bg-gradient-to-t from-muted/60 to-transparent reveal ${isVisible ? "active" : ""}`}
+      className={`border-t border-border bg-surface-warm/60 reveal ${isVisible ? "active" : ""}`}
       role="contentinfo"
     >
-      <div className="container-wide py-16 lg:py-20">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-terracotta-500 to-ochre-500 flex items-center justify-center shadow-sm">
-                <span className="text-white font-display text-xl leading-none">◈</span>
-              </div>
-              <div>
-                <span className="block font-display text-heading-lg text-foreground">
-                  <i className="species-name gradient-text">Pogona vitticeps</i>
-                </span>
-                <p className="font-sans text-caption text-muted-foreground">Zentralbartagame</p>
-              </div>
-            </div>
-
-            <p className="txt-body-sm text-muted-foreground max-w-[46ch] leading-relaxed">
-              A digital field guide for the Central Bearded Dragon. Built with the rigor of
-              herpetological science and the care of dedicated keepers.
+      <div className="editorial-container py-16 sm:py-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4 space-y-4">
+            <p className="folio-kicker">Colophon</p>
+            <h2 className="font-serif text-display-sm text-foreground leading-tight">
+              <em className="italic font-normal text-accent">Pogona vitticeps</em>
+              <span className="block text-heading-md font-sans font-normal text-muted-foreground mt-1">
+                Zentralbartagame · Digital Field Guide
+              </span>
+            </h2>
+            <p className="text-body-sm text-muted-foreground max-w-[38ch] leading-relaxed">
+              Compiled as a calm, printable reference for keepers and naturalists.
+              Set in Newsreader, Geist, and JetBrains Mono on warm off-white paper.
             </p>
-
-            <div className="flex items-center gap-2.5 pt-1">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-xl bg-muted/50 border border-border/60 hover:bg-muted hover:border-terracotta-500/40"
-                asChild
-              >
-                <a
-                  href="https://github.com/FeroXz/pogona-vitticeps"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub repository"
-                >
-                  <GitBranch className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-xl bg-muted/50 border border-border/60 hover:bg-muted hover:border-terracotta-500/40"
-                asChild
-              >
-                <a href="mailto:hello@pogona-vitticeps.example" aria-label="Contact via email">
-                  <Mail className="h-4 w-4 text-terracotta-500" aria-hidden="true" />
-                </a>
-              </Button>
-            </div>
-
-            <div className="flex items-center gap-2 text-caption text-muted-foreground">
-              <Heart className="h-3.5 w-3.5 text-terracotta-500" aria-hidden="true" />
-              <span>Built with scientific rigor &amp; care</span>
-            </div>
           </div>
 
-          <nav className="space-y-3" aria-label="Footer navigation">
-            <h4 className="font-display text-heading-sm text-foreground">Navigation</h4>
-            <ul className="space-y-1.5">
-              {navLinks.map((item) => (
+          <nav className="lg:col-span-3 space-y-4" aria-label="Guide contents">
+            <h3 className="folio-kicker">Contents</h3>
+            <ul className="space-y-2">
+              {contentsLinks.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
@@ -111,76 +72,74 @@ export function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault()
                       onNavigate(item.href)
                     }}
-                    className="inline-flex items-center text-body-sm text-muted-foreground hover:text-terracotta-600 dark:hover:text-terracotta-400 transition-colors py-1"
+                    className="group flex items-baseline gap-3 text-body-sm text-foreground/85 hover:text-accent transition-colors"
                   >
-                    {item.label}
+                    <span className="font-mono text-[11px] text-muted-foreground tabular">
+                      {item.num}
+                    </span>
+                    <span>{item.label}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav className="space-y-3" aria-label="External resources">
-            <h4 className="font-display text-heading-sm text-foreground">Resources</h4>
-            <ul className="space-y-1.5">
-              {resources.map((item) => (
+          <nav className="lg:col-span-2 space-y-4" aria-label="External references">
+            <h3 className="folio-kicker">References</h3>
+            <ul className="space-y-2">
+              {references.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-body-sm text-muted-foreground hover:text-terracotta-600 dark:hover:text-terracotta-400 transition-colors py-1"
+                    className="inline-flex items-center gap-1 text-body-sm text-foreground/85 hover:text-accent transition-colors"
                   >
                     <span>{item.label}</span>
-                    <ExternalLink className="h-3 w-3 opacity-60 shrink-0" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="space-y-3">
-            <h4 className="font-display text-heading-sm text-foreground">Legal (DE)</h4>
-            <ul className="space-y-2.5">
-              {legalItems.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-body-sm text-muted-foreground">
-                  <Leaf className="h-4 w-4 text-terracotta-500 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{item}</span>
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="folio-kicker">Legal Notes (DE)</h3>
+            <ul className="space-y-2 text-body-sm text-muted-foreground">
+              {legalNotes.map((note) => (
+                <li key={note} className="leading-snug">
+                  — {note}
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <Separator className="my-10" />
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-caption text-muted-foreground text-center md:text-left">
-            © {CURRENT_YEAR} <span className="species-name">Pogona vitticeps</span> Field Guide.
-            <span className="hidden sm:inline"> Crafted for herpetoculture.</span>
+        <div className="mt-14 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground tabular">
+            © {CURRENT_YEAR} Pogona vitticeps Field Guide
           </p>
 
-          <div className="flex items-center gap-2.5">
-            <span className="text-caption text-muted-foreground">Theme</span>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="group relative rounded-xl bg-muted/50 border border-border/60 hover:bg-muted hover:border-terracotta-500/40"
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              aria-pressed={resolvedTheme === "dark"}
-            >
-              {resolvedTheme === "dark" ? (
-                <Sun className="h-4 w-4 text-terracotta-400 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
-              ) : (
-                <Moon className="h-4 w-4 text-terracotta-600 transition-transform duration-300 group-hover:-rotate-12" aria-hidden="true" />
-              )}
-            </Button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {resolvedTheme === "dark" ? (
+              <>
+                <Sun className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>Paper Mode</span>
+              </>
+            ) : (
+              <>
+                <Moon className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>Night Notebook</span>
+              </>
+            )}
+          </button>
 
-          <p className="text-caption-sm text-muted-foreground/80 text-center md:text-right flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-terracotta-500 shrink-0" aria-hidden="true" />
-            <span>Not veterinary advice · Consult a reptile veterinarian</span>
+          <p className="text-caption text-muted-foreground">
+            Not veterinary advice — consult a qualified reptile veterinarian.
           </p>
         </div>
       </div>

@@ -2,10 +2,7 @@
 
 import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
-import {
-  Home, Droplets, Lightbulb, Leaf, Shield,
-  CheckCircle, XCircle, Wrench, Sparkles, Layers,
-} from "lucide-react"
+import { Check, X } from "lucide-react"
 import { enclosureSpecs, lightingSpecs, substrateOptions, furniture, dosAndDonts, legalDE } from "@/data/care"
 import { useReveal } from "@/hooks/useReveal"
 
@@ -16,13 +13,11 @@ interface SpecRow {
   note?: string
 }
 
-const careCategories: Array<{
+const careColumns: Array<{
   key: string
+  index: string
   label: string
   subtitle: string
-  icon: typeof Home
-  gradient: string
-  iconColor: string
   specs: SpecRow[]
   detailsId: string
   detailsTitle: string
@@ -30,38 +25,32 @@ const careCategories: Array<{
 }> = [
   {
     key: "enclosure",
+    index: "A",
     label: "Enclosure",
-    subtitle: "Space, structure, and security",
-    icon: Home,
-    gradient: "from-terracotta-500/15 to-ochre-500/15",
-    iconColor: "text-terracotta-500",
+    subtitle: "Dimensions, structure, and ventilation",
     specs: enclosureSpecs.map((item) => ({
       title: item.label,
       value: item.value,
       note: item.note,
     })),
     detailsId: "enclosure-details",
-    detailsTitle: "Detailed setup specifications",
+    detailsTitle: "Setup notes",
     detailsContent: (
-      <div className="prose-custom space-y-2 text-body-sm">
-        <p><strong>Rear wall:</strong> 3D background (cork, foam-cement) for climbing enrichment.</p>
-        <p><strong>Substrate:</strong> Sand-loam (70/30) or Excavator clay, 10–15 cm depth for burrowing.</p>
-        <p><strong>Basking platform:</strong> Flat stone (slate/flagstone) directly under heat lamp — surface 40–45 °C.</p>
-        <p><strong>UVB perch:</strong> Branch/cork tube at manufacturer-specified UVB distance (typically 30–40 cm).</p>
-        <p><strong>Hides:</strong> Minimum two (warm + cool), cork tubes or caves.</p>
-        <p><strong>Humid hide:</strong> Plastic container with damp sphagnum moss, entrance hole.</p>
-        <p><strong>Water:</strong> Shallow ceramic bowl, changed daily.</p>
-        <p><strong>Feeding:</strong> Low-profile dish for greens; insects offered via tongs.</p>
+      <div className="space-y-2 text-body-sm">
+        <p><strong className="text-foreground">Rear wall:</strong> 3D background (cork, foam-cement) for climbing enrichment.</p>
+        <p><strong className="text-foreground">Substrate:</strong> Sand-loam (70/30) or Excavator clay, 10–15 cm depth for burrowing.</p>
+        <p><strong className="text-foreground">Basking platform:</strong> Flat stone (slate/flagstone) under heat lamp — surface 40–45 °C.</p>
+        <p><strong className="text-foreground">UVB perch:</strong> Branch or cork tube at manufacturer-specified distance (30–40 cm).</p>
+        <p><strong className="text-foreground">Hides:</strong> Minimum two (warm and cool), plus a humid hide with damp sphagnum.</p>
+        <p><strong className="text-foreground">Water &amp; feeding:</strong> Shallow ceramic bowl changed daily; low dish for greens.</p>
       </div>
     ),
   },
   {
     key: "lighting",
+    index: "B",
     label: "Lighting & Heating",
-    subtitle: "UVB, heat, and photoperiod",
-    icon: Lightbulb,
-    gradient: "from-ochre-500/15 to-amber-500/15",
-    iconColor: "text-ochre-600 dark:text-ochre-400",
+    subtitle: "UVB output, heat, and photoperiod",
     specs: lightingSpecs.map((item) => ({
       title: item.component,
       value: item.spec,
@@ -74,53 +63,37 @@ const careCategories: Array<{
       note: item.note || item.purpose || undefined,
     })),
     detailsId: "lighting-details",
-    detailsTitle: "Technical specifications",
+    detailsTitle: "Technical notes",
     detailsContent: (
-      <div className="prose-custom space-y-2 text-body-sm">
-        <p><strong>UVB:</strong> T5 HO (High Output) tubes only. Compact/coil UVB is insufficient.</p>
-        <p><strong>Brands:</strong> Arcadia ProT5 12% Desert, ZooMed ReptiSun 10.0 T5 HO.</p>
-        <p><strong>Replacement:</strong> Every 12 months — UVB output degrades invisibly.</p>
-        <p><strong>Heat source:</strong> Halogen flood (PAR38, 50–75 W) for visible light and IR-A warmth.</p>
-        <p><strong>Control:</strong> Dimming thermostat for basking lamp; digital timer for photoperiod.</p>
-        <p><strong>Measurement:</strong> IR thermometer for surface temps; digital probe for air temps.</p>
-        <p><strong>Night heat:</strong> Ceramic heat emitter only if ambient drops below 18 °C.</p>
+      <div className="space-y-2 text-body-sm">
+        <p><strong className="text-foreground">UVB:</strong> T5 HO tubes only — compact/coil bulbs provide insufficient output.</p>
+        <p><strong className="text-foreground">Recommended:</strong> Arcadia ProT5 12% Desert or ZooMed ReptiSun 10.0 T5 HO.</p>
+        <p><strong className="text-foreground">Replacement:</strong> Every 12 months — UV output degrades invisibly.</p>
+        <p><strong className="text-foreground">Control:</strong> Dimming thermostat for basking lamp; digital timer for photoperiod.</p>
+        <p><strong className="text-foreground">Measurement:</strong> IR thermometer for surface temps; probe for air temps.</p>
       </div>
     ),
   },
   {
     key: "humidity",
+    index: "C",
     label: "Humidity & Hygiene",
-    subtitle: "Moisture, shedding, and hygiene",
-    icon: Droplets,
-    gradient: "from-spinifex-500/15 to-emerald-500/15",
-    iconColor: "text-spinifex-600 dark:text-spinifex-400",
+    subtitle: "Moisture, shedding, and maintenance",
     specs: [
       { title: "Day RH", value: "30–40%", note: "Cross-ventilation prevents stagnation" },
-      { title: "Night RH", value: "50–60%", note: "Natural rise as temperatures drop" },
-      { title: "Humid Hide", value: "Always available", note: "Damp sphagnum moss for clean shedding" },
+      { title: "Night RH", value: "50–60%", note: "Natural rise as temperatures cool" },
+      { title: "Humid hide", value: "Always available", note: "Damp sphagnum moss for clean shedding" },
       { title: "Soaking", value: "1–2× weekly, lukewarm", note: "Supports hydration and shedding" },
     ],
-    detailsId: "hygiene",
+    detailsId: "hygiene-details",
     detailsTitle: "Hygiene schedule",
     detailsContent: (
-      <ul className="space-y-2.5 text-body-sm">
-        <li className="flex items-start gap-2">
-          <CheckCircle className="h-4 w-4 text-spinifex-500 shrink-0 mt-0.5" aria-hidden="true" />
-          <span><strong className="text-foreground">Daily:</strong> Remove feces, change water, remove uneaten food</span>
-        </li>
-        <li className="flex items-start gap-2">
-          <CheckCircle className="h-4 w-4 text-spinifex-500 shrink-0 mt-0.5" aria-hidden="true" />
-          <span><strong className="text-foreground">Weekly:</strong> Clean water bowl, wipe glass, check humid hide moisture</span>
-        </li>
-        <li className="flex items-start gap-2">
-          <CheckCircle className="h-4 w-4 text-spinifex-500 shrink-0 mt-0.5" aria-hidden="true" />
-          <span><strong className="text-foreground">Monthly:</strong> Spot-clean substrate, inspect decor, verify temperatures</span>
-        </li>
-        <li className="flex items-start gap-2">
-          <CheckCircle className="h-4 w-4 text-spinifex-500 shrink-0 mt-0.5" aria-hidden="true" />
-          <span><strong className="text-foreground">Annually:</strong> Full substrate replacement, UVB tube swap, enclosure disinfection</span>
-        </li>
-      </ul>
+      <dl className="space-y-2 text-body-sm">
+        <div><dt className="inline font-semibold text-foreground">Daily: </dt><dd className="inline">Remove feces, refresh water, clear uneaten greens.</dd></div>
+        <div><dt className="inline font-semibold text-foreground">Weekly: </dt><dd className="inline">Clean water bowl, wipe glass, re-moisten humid hide.</dd></div>
+        <div><dt className="inline font-semibold text-foreground">Monthly: </dt><dd className="inline">Spot-clean substrate, inspect decor, verify thermal gradient.</dd></div>
+        <div><dt className="inline font-semibold text-foreground">Annually: </dt><dd className="inline">Full substrate swap, replace T5 UVB tube, disinfect enclosure.</dd></div>
+      </dl>
     ),
   },
 ]
@@ -132,186 +105,163 @@ export function CareGuide() {
     <section
       id="care"
       ref={sectionRef}
-      className={`py-20 sm:py-24 scroll-mt-20 reveal ${isVisible ? "active" : ""}`}
+      className={`editorial-section scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
     >
-      <div className="container-wide">
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-5">
-            <span className="font-sans text-label-sm font-medium gradient-text">Husbandry</span>
+      <div className="editorial-container">
+        <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-16">
+          <div className="lg:col-span-7">
+            <p className="folio-kicker mb-3">03 · Husbandry</p>
+            <h2 className="font-serif text-display-md text-foreground font-normal">
+              Captive Care Specifications
+            </h2>
           </div>
-          <h2 className="txt-display-md font-display font-semibold tracking-tight text-foreground mb-4">
-            Husbandry Guide
-          </h2>
-          <p className="txt-body-lg text-muted-foreground max-w-prose mx-auto">
-            Evidence-based parameters for maintaining{" "}
-            <i className="species-name gradient-text font-medium">Pogona vitticeps</i> in captivity.
+          <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
+            Evidence-based environmental parameters for maintaining{" "}
+            <em className="species-italic text-foreground">Pogona vitticeps</em> in long-term health.
           </p>
-        </div>
+        </header>
 
-        <div className="grid lg:grid-cols-3 gap-6 mb-8 items-start">
-          {careCategories.map((category) => (
-            <div key={category.key} className="card-surface p-5 sm:p-6 card-hover flex flex-col">
-              <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-border/60">
-                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${category.gradient} flex items-center justify-center shrink-0`}>
-                  <category.icon className={`h-5 w-5 ${category.iconColor}`} aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                    {category.label}
-                  </h3>
-                  <p className="text-caption text-muted-foreground">{category.subtitle}</p>
-                </div>
+        {/* 3-Column Open Specification Sheets */}
+        <div className="grid lg:grid-cols-3 gap-10 lg:gap-0 lg:divide-x lg:divide-border pb-14 border-b border-border">
+          {careColumns.map((col, idx) => (
+            <div
+              key={col.key}
+              className={`flex flex-col ${
+                idx === 0 ? "lg:pr-8" : idx === 1 ? "lg:px-8" : "lg:pl-8"
+              }`}
+            >
+              <div className="pb-4 border-b border-foreground/20 mb-2">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent mb-1">
+                  Spec {col.index}
+                </p>
+                <h3 className="font-serif text-heading-lg text-foreground">{col.label}</h3>
+                <p className="text-caption text-muted-foreground mt-0.5">{col.subtitle}</p>
               </div>
 
-              <div className="space-y-3 flex-1">
-                {category.specs.map((spec) => (
-                  <div
-                    key={spec.title}
-                    className="p-3.5 rounded-xl bg-muted/35 border border-border/50 hover:border-terracotta-500/30 transition-colors"
-                  >
-                    <p className="font-sans text-caption-sm text-muted-foreground uppercase tracking-wide mb-0.5">
+              <dl className="divide-y divide-border/70 flex-1">
+                {col.specs.map((spec) => (
+                  <div key={spec.title} className="py-4">
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                       {spec.title}
-                    </p>
-                    <p className="font-display text-label font-semibold text-foreground">
+                    </dt>
+                    <dd className="font-serif text-[1.1rem] text-foreground mt-0.5 leading-snug">
                       {spec.value}
-                    </p>
+                    </dd>
                     {spec.meta && spec.meta.length > 0 && (
-                      <div className="mt-1.5 space-y-0.5">
+                      <div className="mt-1 space-y-0.5 text-caption text-muted-foreground">
                         {spec.meta.map((line) => (
-                          <p key={line} className="font-sans text-caption text-muted-foreground">
-                            {line}
-                          </p>
+                          <p key={line}>{line}</p>
                         ))}
                       </div>
                     )}
                     {spec.note && (
-                      <p className="font-sans text-caption-sm text-terracotta-600 dark:text-terracotta-400 mt-1">
-                        {spec.note}
-                      </p>
+                      <p className="mt-1 text-caption text-accent/90">{spec.note}</p>
                     )}
                   </div>
                 ))}
-              </div>
+              </dl>
 
-              <Accordion type="single" collapsible className="w-full mt-4">
-                <AccordionItem value={category.detailsId}>
-                  <AccordionTrigger className="py-3 text-label-sm">
-                    <Sparkles className="h-4 w-4 text-terracotta-500 shrink-0" aria-hidden="true" />
-                    <span>{category.detailsTitle}</span>
+              <Accordion type="single" collapsible className="mt-2">
+                <AccordionItem value={col.detailsId}>
+                  <AccordionTrigger className="py-3 text-heading-sm font-sans font-medium">
+                    {col.detailsTitle}
                   </AccordionTrigger>
-                  <AccordionContent>{category.detailsContent}</AccordionContent>
+                  <AccordionContent>{col.detailsContent}</AccordionContent>
                 </AccordionItem>
               </Accordion>
             </div>
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6 mb-8">
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-border/60">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-spinifex-500/15 to-emerald-500/15 flex items-center justify-center shrink-0">
-                <Layers className="h-5 w-5 text-spinifex-600 dark:text-spinifex-400" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                  Substrate Selection
-                </h3>
-                <p className="text-caption text-muted-foreground">
-                  Foundation for natural burrowing behavior and health
-                </p>
-              </div>
-            </div>
-            <div className="space-y-2.5">
-              {substrateOptions.map((opt) => (
-                <div
-                  key={opt.name}
-                  className={`flex items-start gap-3 p-3.5 rounded-xl border transition-colors ${
-                    opt.recommended
-                      ? "bg-spinifex-500/8 border-spinifex-500/25"
-                      : "bg-terracotta-500/8 border-terracotta-500/25"
-                  }`}
-                >
-                  {opt.recommended ? (
-                    <CheckCircle className="h-5 w-5 text-spinifex-600 dark:text-spinifex-400 shrink-0 mt-0.5" aria-hidden="true" />
-                  ) : (
-                    <XCircle className="h-5 w-5 text-terracotta-600 dark:text-terracotta-400 shrink-0 mt-0.5" aria-hidden="true" />
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display text-label font-semibold text-foreground">{opt.name}</span>
-                      <Badge variant={opt.recommended ? "spinifex" : "terracotta"} className="text-caption-sm">
+        {/* Substrate Selection Table */}
+        <div className="py-14 border-b border-border">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
+            <h3 className="font-serif text-display-sm text-foreground font-normal">
+              Substrate Comparison
+            </h3>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+              Diggable depth: 10–15 cm
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-foreground/20 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+                  <th className="py-3 pr-5 font-normal">Substrate</th>
+                  <th className="py-3 pr-5 font-normal">Verdict</th>
+                  <th className="py-3 font-normal">Notes</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70 text-body-sm">
+                {substrateOptions.map((opt) => (
+                  <tr key={opt.name}>
+                    <td className="py-3.5 pr-5 font-serif text-[1.05rem] text-foreground whitespace-nowrap">
+                      {opt.name}
+                    </td>
+                    <td className="py-3.5 pr-5 whitespace-nowrap">
+                      <Badge variant={opt.recommended ? "spinifex" : "terracotta"}>
                         {opt.recommended ? "Recommended" : "Avoid"}
                       </Badge>
-                    </div>
-                    <p className="font-sans text-caption text-muted-foreground mt-0.5">{opt.notes}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-border/60">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-ochre-500/15 to-amber-500/15 flex items-center justify-center shrink-0">
-                <Wrench className="h-5 w-5 text-ochre-600 dark:text-ochre-400" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                  Furniture Checklist
-                </h3>
-                <p className="text-caption text-muted-foreground">
-                  Essential enclosure elements for welfare
-                </p>
-              </div>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {furniture.map((item) => (
-                <div
-                  key={item.item}
-                  className="p-3.5 rounded-xl bg-muted/35 border border-border/50 hover:border-ochre-500/35 transition-colors"
-                >
-                  <p className="font-display text-label font-semibold text-foreground">{item.item}</p>
-                  <p className="font-sans text-caption text-muted-foreground mt-0.5">{item.spec}</p>
-                  <p className="font-sans text-caption-sm text-terracotta-600 dark:text-terracotta-400 mt-1">
-                    → {item.purpose}
-                  </p>
-                </div>
-              ))}
-            </div>
+                    </td>
+                    <td className="py-3.5 text-muted-foreground">{opt.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <h4 className="flex items-center gap-2.5 text-spinifex-700 dark:text-spinifex-400 font-display text-heading-md font-semibold mb-5">
-              <CheckCircle className="h-5 w-5" aria-hidden="true" />
-              <span>Do</span>
-            </h4>
-            <ul className="space-y-2.5">
+        {/* Furniture Checklist */}
+        <div className="py-14 border-b border-border">
+          <h3 className="font-serif text-display-sm text-foreground font-normal mb-6">
+            Furniture &amp; Enrichment Checklist
+          </h3>
+          <dl className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+            {furniture.map((item, idx) => (
+              <div key={item.item} className="border-t border-border pt-4">
+                <span className="font-mono text-[11px] text-muted-foreground tabular">
+                  0{idx + 1}
+                </span>
+                <dt className="font-serif text-heading-md text-foreground mt-1">
+                  {item.item}
+                </dt>
+                <dd className="text-caption text-muted-foreground mt-1 leading-snug">
+                  {item.spec}
+                </dd>
+                <dd className="text-caption text-forest font-medium mt-1.5">
+                  → {item.purpose}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* Do / Don't Ledger */}
+        <div className="py-14 grid md:grid-cols-2 gap-12">
+          <div>
+            <h3 className="flex items-center gap-2 font-serif text-heading-lg text-forest pb-3 border-b-2 border-forest/40 mb-4">
+              <Check className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Essential Practices</span>
+            </h3>
+            <ul className="divide-y divide-border/70 text-body-sm">
               {dosAndDonts.do.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 p-3 rounded-xl bg-muted/35 border border-border/50 text-body-sm text-foreground"
-                >
-                  <CheckCircle className="h-4 w-4 text-spinifex-600 dark:text-spinifex-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <li key={item} className="py-3 flex items-baseline gap-3 text-foreground/90">
+                  <span className="text-forest font-mono text-xs shrink-0" aria-hidden="true">+</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="card-surface p-5 sm:p-7 card-hover">
-            <h4 className="flex items-center gap-2.5 text-terracotta-700 dark:text-terracotta-400 font-display text-heading-md font-semibold mb-5">
-              <XCircle className="h-5 w-5" aria-hidden="true" />
-              <span>Don&apos;t</span>
-            </h4>
-            <ul className="space-y-2.5">
+          <div>
+            <h3 className="flex items-center gap-2 font-serif text-heading-lg text-accent pb-3 border-b-2 border-accent/40 mb-4">
+              <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Common Pitfalls</span>
+            </h3>
+            <ul className="divide-y divide-border/70 text-body-sm">
               {dosAndDonts.dont.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 p-3 rounded-xl bg-muted/35 border border-border/50 text-body-sm text-foreground"
-                >
-                  <XCircle className="h-4 w-4 text-terracotta-600 dark:text-terracotta-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <li key={item} className="py-3 flex items-baseline gap-3 text-foreground/90">
+                  <span className="text-accent font-mono text-xs shrink-0" aria-hidden="true">−</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -319,25 +269,16 @@ export function CareGuide() {
           </div>
         </div>
 
-        <div className="card-surface p-5 sm:p-7 card-hover">
-          <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-border/60">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-terracotta-500/15 to-ochre-500/15 flex items-center justify-center shrink-0">
-              <Shield className="h-5 w-5 text-terracotta-500" aria-hidden="true" />
-            </div>
-            <div>
-              <h3 className="txt-heading-lg font-display font-semibold text-foreground">
-                Legal Requirements (Germany)
-              </h3>
-              <p className="text-caption text-muted-foreground">Compliance checklist for keepers</p>
-            </div>
-          </div>
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+        {/* Legal DE Band */}
+        <div className="bg-surface-warm/70 border border-border rounded-lg p-6 sm:p-8">
+          <p className="folio-kicker mb-2">Legal Requirements · Germany</p>
+          <h3 className="font-serif text-heading-lg text-foreground mb-5">
+            Compliance Checklist for Keepers
+          </h3>
+          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 text-body-sm text-foreground/90">
             {legalDE.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-2.5 p-3.5 rounded-xl bg-muted/35 border border-border/50 text-body-sm text-foreground"
-              >
-                <Leaf className="h-4 w-4 text-terracotta-500 shrink-0 mt-0.5" aria-hidden="true" />
+              <li key={item} className="flex items-baseline gap-2.5">
+                <span className="font-mono text-[11px] text-accent shrink-0" aria-hidden="true">§</span>
                 <span>{item}</span>
               </li>
             ))}

@@ -1,17 +1,15 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
 import { Sun, Moon, Menu, X } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 
 const navItems = [
   { label: "Taxonomy", href: "#taxonomy" },
-  { label: "Habitat", href: "#habitat" },
+  { label: "Natural History", href: "#habitat" },
   { label: "Diet", href: "#diet" },
   { label: "Behavior", href: "#behavior" },
-  { label: "Biology", href: "#biology" },
-  { label: "Care", href: "#care" },
+  { label: "Husbandry", href: "#care" },
   { label: "Conservation", href: "#conservation" },
 ] as const
 
@@ -25,7 +23,7 @@ export function Header({ onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
+    const handleScroll = () => setScrolled(window.scrollY > 12)
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
@@ -39,90 +37,90 @@ export function Header({ onNavigate }: HeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-[200] w-full transition-all duration-300 ease-out ${
+      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? "bg-background/90 backdrop-blur-xl border-b border-border/60 shadow-sm"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-background/95 backdrop-blur-sm border-b border-border"
+          : "bg-background border-b border-border/60"
       }`}
       aria-label="Main navigation"
     >
-      <div className="container-wide">
-        <div className="flex items-center justify-between gap-4 h-16 lg:h-18">
+      <div className="editorial-container">
+        <div className="flex items-center justify-between gap-6 h-16">
           <a
             href="#hero"
             onClick={(e) => handleLinkClick(e, "#hero")}
-            className="flex items-center gap-3 group shrink-0"
-            aria-label="Pogona vitticeps - Back to top"
+            className="flex items-baseline gap-2.5 group shrink-0"
+            aria-label="Pogona vitticeps — Back to top"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500 to-ochre-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
-              <span className="text-white font-display text-lg leading-none">◈</span>
-            </div>
-            <div className="text-left">
-              <span className="block font-display text-heading-sm leading-tight text-foreground">
-                <i className="species-name gradient-text">Pogona vitticeps</i>
-              </span>
-              <span className="block font-sans text-caption-sm leading-tight text-muted-foreground">
-                Zentralbartagame
-              </span>
-            </div>
+            <span className="species-italic text-[1.2rem] text-foreground tracking-[-0.01em] group-hover:text-accent transition-colors">
+              Pogona vitticeps
+            </span>
+            <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              Field Guide
+            </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary sections">
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary sections">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href)}
-                className="relative px-3.5 py-2 text-label-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-lg transition-colors duration-200"
+                className="font-sans text-label-sm text-muted-foreground hover:text-foreground transition-colors duration-150 py-1 relative after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-accent after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-200"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="group relative rounded-xl bg-muted/40 border border-border/50 hover:bg-muted/80 hover:border-terracotta-500/30"
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={resolvedTheme === "dark" ? "Switch to light paper theme" : "Switch to dark notebook theme"}
               aria-pressed={resolvedTheme === "dark"}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-tight text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
             >
               {resolvedTheme === "dark" ? (
-                <Sun className="h-5 w-5 text-terracotta-400 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
+                <Sun className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
               ) : (
-                <Moon className="h-5 w-5 text-terracotta-600 transition-transform duration-300 group-hover:-rotate-12" aria-hidden="true" />
+                <Moon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
               )}
-            </Button>
+            </button>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="lg:hidden rounded-xl bg-muted/40 border border-border/50 hover:bg-muted/80"
+            <button
+              type="button"
               onClick={() => setMobileOpen((open) => !open)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-tight text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
+              {mobileOpen ? (
+                <X className="h-[18px] w-[18px]" strokeWidth={1.5} />
+              ) : (
+                <Menu className="h-[18px] w-[18px]" strokeWidth={1.5} />
+              )}
+            </button>
           </div>
         </div>
 
         {mobileOpen && (
           <nav
-            className="lg:hidden border-t border-border/60 py-3 animate-fade-in"
+            className="lg:hidden border-t border-border py-4 animate-fade-in"
             aria-label="Mobile navigation"
           >
-            <div className="grid grid-cols-2 gap-1.5">
-              {navItems.map((item) => (
+            <div className="flex flex-col divide-y divide-border/60">
+              {navItems.map((item, idx) => (
                 <a
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleLinkClick(e, item.href)}
-                  className="px-4 py-2.5 text-label-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/70 rounded-xl transition-colors duration-200"
+                  className="flex items-baseline justify-between py-3 text-body-sm text-foreground hover:text-accent transition-colors"
                 >
-                  {item.label}
+                  <span className="font-serif text-heading-md">{item.label}</span>
+                  <span className="font-mono text-[11px] text-muted-foreground tabular">
+                    0{idx + 1}
+                  </span>
                 </a>
               ))}
             </div>

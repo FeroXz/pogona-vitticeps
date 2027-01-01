@@ -48,9 +48,15 @@ function App() {
 
   return (
     <ThemeProvider defaultTheme="system" storageKey="pogona-theme">
-      <div className="min-h-screen bg-background text-foreground font-sans antialiased">
+      <div className="paper-grain min-h-screen bg-background text-foreground font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:rounded-card focus:bg-accent focus:text-accent-foreground focus:font-sans focus:text-label"
+        >
+          Skip to main content
+        </a>
         <Header onNavigate={navigateToSection} />
-        <main>
+        <main id="main-content">
           <Hero onNavigate={navigateToSection} />
           <TaxonomyCard />
           <InfoSections activeTab={activeInfoTab} onTabChange={setActiveInfoTab} />
