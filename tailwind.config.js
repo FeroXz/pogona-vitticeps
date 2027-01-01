@@ -82,22 +82,22 @@ export default {
           400: '#E0DCD7',
           500: '#D0CBC4',
         },
-        // Semantic colors
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
+        // Semantic colors (stored as RGB triplets in CSS variables)
+        background: 'rgb(var(--background) / <alpha-value>)',
+        foreground: 'rgb(var(--foreground) / <alpha-value>)',
         muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
+          DEFAULT: 'rgb(var(--muted) / <alpha-value>)',
+          foreground: 'rgb(var(--muted-foreground) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accent-foreground)',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          foreground: 'rgb(var(--accent-foreground) / <alpha-value>)',
         },
-        border: 'var(--border)',
-        ring: 'var(--ring)',
+        border: 'rgb(var(--border) / <alpha-value>)',
+        ring: 'rgb(var(--ring) / <alpha-value>)',
         card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
+          DEFAULT: 'rgb(var(--card) / <alpha-value>)',
+          foreground: 'rgb(var(--card-foreground) / <alpha-value>)',
         },
       },
       fontFamily: {
@@ -142,6 +142,7 @@ export default {
         '12': '3rem',     // 48px
         '14': '3.5rem',   // 56px
         '16': '4rem',     // 64px
+        '18': '4.5rem',   // 72px
         '20': '5rem',     // 80px
         '24': '6rem',     // 96px
         '28': '7rem',     // 112px
@@ -164,7 +165,21 @@ export default {
         'raised': '0 12px 24px -8px rgba(26,26,26,0.12)',
         'overlay': '0 20px 40px -12px rgba(26,26,26,0.15)',
         'inner': 'inset 0 2px 4px -1px rgba(26,26,26,0.05)',
-        'focus': '0 0 0 2px var(--ring)',
+        'focus': '0 0 0 2px rgb(var(--ring))',
+      },
+      keyframes: {
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' },
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
       },
       transitionDuration: {
         'micro': '120ms',

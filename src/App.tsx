@@ -1,28 +1,63 @@
+import { useCallback, useEffect, useState } from "react"
 import { Header } from "@/components/Header"
 import { Hero } from "@/components/Hero"
 import { TaxonomyCard } from "@/components/TaxonomyCard"
-import { InfoSections } from "@/components/InfoSections"
+import { InfoSections, type InfoTabId } from "@/components/InfoSections"
 import { CareGuide } from "@/components/CareGuide"
 import { ConservationStatus } from "@/components/ConservationStatus"
 import { Footer } from "@/components/Footer"
 import { ThemeProvider } from "@/components/theme-provider"
 
+const INFO_TABS: readonly InfoTabId[] = ["habitat", "diet", "behavior", "biology"]
+
+function isInfoTab(value: string): value is InfoTabId {
+  return (INFO_TABS as readonly string[]).includes(value)
+}
+
 function App() {
+  const [activeInfoTab, setActiveInfoTab] = useState<InfoTabId>("habitat")
+
+  const navigateToSection = useCallback((href: string) => {
+    const id = href.replace(/^#/, "")
+    if (isInfoTab(id)) {
+      setActiveInfoTab(id)
+      window.history.replaceState(null, "", `#${id}`)
+      requestAnimationFrame(() => {
+        document.getElementById("biology")?.scrollIntoView({ behavior: "smooth" })
+      })
+      return
+    }
+    window.history.replaceState(null, "", `#${id}`)
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+  }, [])
+
+  useEffect(() => {
+    const handleHash = () => {
+      const id = window.location.hash.replace(/^#/, "")
+      if (isInfoTab(id)) {
+        setActiveInfoTab(id)
+        requestAnimationFrame(() => {
+          document.getElementById("biology")?.scrollIntoView({ behavior: "smooth" })
+        })
+      }
+    }
+    handleHash()
+    window.addEventListener("hashchange", handleHash)
+    return () => window.removeEventListener("hashchange", handleHash)
+  }, [])
+
   return (
-    <ThemeProvider
-      defaultTheme="system"
-      storageKey="pogona-theme"
-    >
-      <div className="min-h-screen bg-[rgb(var(--background))] font-sans antialiased">
-        <Header />
+    <ThemeProvider defaultTheme="system" storageKey="pogona-theme">
+      <div className="min-h-screen bg-background text-foreground font-sans antialiased">
+        <Header onNavigate={navigateToSection} />
         <main>
-          <Hero />
+          <Hero onNavigate={navigateToSection} />
           <TaxonomyCard />
-          <InfoSections />
+          <InfoSections activeTab={activeInfoTab} onTabChange={setActiveInfoTab} />
           <CareGuide />
           <ConservationStatus />
         </main>
-        <Footer />
+        <Footer onNavigate={navigateToSection} />
       </div>
     </ThemeProvider>
   )

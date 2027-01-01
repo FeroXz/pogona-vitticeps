@@ -16,8 +16,8 @@ export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  threshold = 0.1,
-  rootMargin = "0px 0px -50px 0px",
+  threshold = 0,
+  rootMargin = "0px 0px -24px 0px",
   once = true,
   direction = "up",
 }: ScrollRevealProps) {
@@ -28,9 +28,14 @@ export function ScrollReveal({
     const element = ref.current
     if (!element) return
 
+    if (element.getBoundingClientRect().top < window.innerHeight * 1.05 || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           setTimeout(() => setIsVisible(true), delay)
           if (once) observer.unobserve(element)
         } else if (!once) {
@@ -86,13 +91,19 @@ export function StaggerContainer({
     const element = ref.current
     if (!element) return
 
+    if (element.getBoundingClientRect().top < window.innerHeight * 1.05 || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           setTimeout(() => setIsVisible(true), delay)
+          observer.unobserve(element)
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      { threshold: 0, rootMargin: "0px 0px -24px 0px" }
     )
 
     observer.observe(element)

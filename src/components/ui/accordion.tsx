@@ -13,7 +13,7 @@ const AccordionItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AccordionPrimitive.Item
     ref={ref}
-    className={cn("border-border overflow-hidden", className)}
+    className={cn("border border-border/60 rounded-xl bg-muted/20 overflow-hidden", className)}
     {...props}
   />
 ))
@@ -27,16 +27,16 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex flex-1 items-center justify-between py-4 font-sans text-label",
-        "hover:text-[rgb(var(--accent))] transition-colors duration-micro",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "flex flex-1 items-center justify-between px-4 py-3.5 text-left font-sans text-label font-medium text-foreground",
+        "hover:bg-muted/50 hover:text-accent transition-colors duration-micro",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
         "[&[data-state=open]>svg]:rotate-180",
         className
       )}
       {...props}
     >
-      {children}
-      <ChevronDown className="h-4 w-4 text-[rgb(var(--muted-foreground))] transition-transform duration-micro shrink-0 ml-4" />
+      <span className="flex items-center gap-3 min-w-0">{children}</span>
+      <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 shrink-0 ml-3" />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 ))
@@ -45,18 +45,18 @@ AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName
 const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
->(({ className, ...props }, ref) => (
+>(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
     className={cn(
-      "overflow-hidden text-body text-[rgb(var(--muted-foreground))]",
+      "overflow-hidden text-body-sm text-muted-foreground",
       "data-[state=closed]:animate-accordion-up",
       "data-[state=open]:animate-accordion-down",
       className
     )}
     {...props}
   >
-    <div className="pb-4 pt-0">{props.children}</div>
+    <div className="px-4 pb-4 pt-1">{children}</div>
   </AccordionPrimitive.Content>
 ))
 AccordionContent.displayName = AccordionPrimitive.Content.displayName

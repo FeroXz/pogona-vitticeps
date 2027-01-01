@@ -22,12 +22,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             "btn-primary": variant === "primary",
             "btn-secondary": variant === "secondary",
             "btn-ghost": variant === "ghost",
+            "btn-outline": variant === "outline",
           },
           {
             "px-3 py-1.5 text-label-sm": size === "sm",
             "px-5 py-2.5 text-label": size === "md",
             "px-6 py-3 text-label": size === "lg",
-            "p-2": size === "icon",
+            "h-10 w-10 p-0": size === "icon",
           },
           className
         )}

@@ -19,70 +19,64 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
+function getSystemTheme(): "light" | "dark" {
+  if (typeof window === "undefined") return "light"
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+}
+
+function applyTheme(t: "light" | "dark") {
+  const root = document.documentElement
+  root.classList.remove("light", "dark")
+  root.classList.add(t)
+  root.style.colorScheme = t
+}
+
 export function ThemeProvider({
   children,
   defaultTheme = "system",
   storageKey = "pogona-theme",
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(defaultTheme)
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light")
-  const [mounted, setMounted] = useState(false)
-
-  const getSystemTheme = useCallback((): "light" | "dark" => {
-    if (typeof window === "undefined") return "light"
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-  }, [])
-
-  const resolveTheme = useCallback((t: Theme): "light" | "dark" => {
-    if (t === "system") return getSystemTheme()
-    return t
-  }, [getSystemTheme])
-
-  const applyTheme = useCallback((t: "light" | "dark") => {
-    const root = document.documentElement
-    root.classList.remove("light", "dark")
-    root.classList.add(t)
-    root.style.colorScheme = t
-  }, [])
-
-  useEffect(() => {
-    setMounted(true)
-    const stored = localStorage.getItem(storageKey) as Theme | null
-    if (stored) {
-      setTheme(stored)
-    }
-  }, [storageKey])
-
-  useEffect(() => {
-    if (!mounted) return
-    const resolved = resolveTheme(theme)
-    setResolvedTheme(resolved)
-    applyTheme(resolved)
-    localStorage.setItem(storageKey, theme)
-  }, [theme, mounted, resolveTheme, applyTheme, storageKey])
-
-  useEffect(() => {
-    if (!mounted) return
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
-    const handleChange = () => {
-      if (theme === "system") {
-        const resolved = getSystemTheme()
-        setResolvedTheme(resolved)
-        applyTheme(resolved)
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === "undefined") return defaultTheme
+    try {
+      const stored = window.localStorage.getItem(storageKey)
+      if (stored === "light" || stored === "dark" || stored === "system") {
+        return stored
       }
+    } catch {
+      // Ignore storage access errors
     }
+    return defaultTheme
+  })
+
+  const [systemTheme, setSystemTheme] = useState<"light" | "dark">(getSystemTheme)
+  const resolvedTheme: "light" | "dark" = theme === "system" ? systemTheme : theme
+
+  const setTheme = useCallback(
+    (next: Theme) => {
+      setThemeState(next)
+      try {
+        window.localStorage.setItem(storageKey, next)
+      } catch {
+        // Ignore storage access errors
+      }
+    },
+    [storageKey]
+  )
+
+  useEffect(() => {
+    applyTheme(resolvedTheme)
+  }, [resolvedTheme])
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
+    const handleChange = () => setSystemTheme(mediaQuery.matches ? "dark" : "light")
     mediaQuery.addEventListener("change", handleChange)
     return () => mediaQuery.removeEventListener("change", handleChange)
-  }, [theme, mounted, getSystemTheme, applyTheme])
-
-  const value = {
-    theme,
-    setTheme,
-    resolvedTheme,
-  }
+  }, [])
 
   return (
-    <ThemeContext.Provider value={value}>
+    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
       {children}
     </ThemeContext.Provider>
   )
