@@ -1,6 +1,7 @@
 "use client"
 
 import { FieldNotes } from "./FieldNotes"
+import { HumidityCycle } from "./HumidityCycle"
 
 import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
@@ -182,6 +183,8 @@ export function CareGuide() {
             </div>
           ))}
         </div>
+
+        <HumidityCycle />
 
         {/* Substrate Selection Table */}
         <div className="py-14 border-b border-border">

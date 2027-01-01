@@ -3,6 +3,7 @@
 import { getConservationData } from "@/data/conservation"
 import { useReveal } from "@/hooks/useReveal"
 import { useLanguage } from "@/i18n/language-provider"
+import { ThreatSeverityChart } from "./ThreatSeverityChart"
 
 export function ConservationStatus() {
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
@@ -173,6 +174,8 @@ export function ConservationStatus() {
             </div>
           </div>
         </div>
+
+        <ThreatSeverityChart />
 
         {/* Legal + Purchasing */}
         <div className="grid lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
