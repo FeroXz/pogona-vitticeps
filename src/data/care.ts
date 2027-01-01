@@ -31,20 +31,20 @@ export interface FurnitureItem {
 
 const enclosureSpecsData: Record<Language, EnclosureSpec[]> = {
   de: [
-    { label: 'Minimum (1 Tier)', value: '150 × 80 × 80 cm (L×B×H)', note: 'Absolutes Mindestmaß' },
+    { label: 'Planungsbeispiel (1 Tier)', value: '150 × 80 × 80 cm (L×B×H)', note: 'Mehr nutzbare Fläche einplanen, wo möglich' },
     { label: 'Empfohlen (1 Tier)', value: '180 × 80 × 100 cm', note: 'Ermöglicht stabilen Temperaturgradienten' },
-    { label: 'Gruppe (1.2)', value: '≥ 200 × 100 × 100 cm', note: 'Mehrere getrennte Sonnenplätze nötig' },
+    { label: 'Sozialverhalten', value: 'Einzelhaltung', note: 'Verhindert Konkurrenz um Wärme, Futter und Rückzugsorte' },
     { label: 'Substrathöhe', value: '10–15 cm', note: 'Zum Graben und Höhlenbau' },
     { label: 'Belüftung', value: 'Querlüftung (Front + Deckel)', note: 'Beugt Atemwegsinfekten vor' },
-    { label: 'Grundfläche', value: 'Minimum 1,2 m² für 1 Tier', note: 'Längs- und Quermaße beachten' },
+    { label: 'Grundfläche', value: '1,2 m² bei 150 × 80 cm', note: 'Längs- und Quermaße beachten' },
   ],
   en: [
-    { label: 'Minimum (1 adult)', value: '150 × 80 × 80 cm (L×W×H)', note: 'Absolute minimum' },
+    { label: 'Example (1 adult)', value: '150 × 80 × 80 cm (L×W×H)', note: 'Allow more usable space where possible' },
     { label: 'Recommended (1 adult)', value: '180 × 80 × 100 cm', note: 'Allows proper gradient' },
-    { label: 'Pair / Trio (1.2)', value: '≥ 200 × 100 × 100 cm', note: 'Multiple basking zones' },
+    { label: 'Social needs', value: 'House individually', note: 'Avoid competition for heat, food and hides' },
     { label: 'Substrate depth', value: '10–15 cm', note: 'For digging/burrowing' },
     { label: 'Ventilation', value: 'Cross-flow (mesh front + top)', note: 'Prevents respiratory issues' },
-    { label: 'Floor area', value: 'Minimum 1.2 m² for 1 adult', note: 'Consider both dimensions' },
+    { label: 'Floor area', value: '1.2 m² at 150 × 80 cm', note: 'Consider both dimensions' },
   ],
 }
 
@@ -53,8 +53,8 @@ const lightingSpecsData: Record<Language, LightingSpec[]> = {
     {
       component: 'UVB (T5 HO)',
       spec: 'Arcadia ProT5 12 % Desert oder ZooMed 10.0',
-      distance: '30–40 cm zum Sonnenplatz',
-      replacement: 'Alle 12 Monate (UVB lässt unsichtbar nach)',
+      distance: 'Abstand zum Rücken nach Herstellerangabe',
+      replacement: 'Nach Messung und Herstellerangaben',
       control: '',
       schedule: '',
       purpose: '',
@@ -95,8 +95,8 @@ const lightingSpecsData: Record<Language, LightingSpec[]> = {
     {
       component: 'UVB (T5 HO)',
       spec: 'Arcadia 12% Desert or ZooMed 10.0 T5 HO',
-      distance: '30–40 cm to basking',
-      replacement: '12 months (UVB drops invisibly)',
+      distance: 'Follow lamp guidance at back height',
+      replacement: 'Follow measurements and lamp instructions',
       control: '',
       schedule: '',
       purpose: '',
@@ -186,17 +186,17 @@ const furnitureData: Record<Language, FurnitureItem[]> = {
 const dosAndDontsData: Record<Language, { do: string[]; dont: string[] }> = {
   de: {
     do: [
-      '12-%-T5-HO-UVB-Röhre einsetzen und jährlich wechseln',
+      'UVB-Leistung auf Höhe des Tieres kontrollieren',
       'Sonnenplatz auf 40–45 °C Oberflächentemperatur einregeln',
       'Kühle Zone bei 24–28 °C sicherstellen',
       'Adulte Tiere mit 70–80 % abwechslungsreichem Grünfutter füttern',
       'Futterinsekten 24 h vorher hochwertig anfüttern',
-      'Kalzium zu jeder Fütterung, D3 1–2× pro Woche geben',
+      'Kalzium und Vitamin D₃ auf Futter und UVB abstimmen',
       'Feuchtbox anbieten und regelmäßig kontrollieren',
       'Neuzugänge mindestens 60 Tage unter Quarantäne stellen',
       'Jährliche Kotprobe / Tierarzt-Check durchführen',
       'UVB-Abstand regelmäßig prüfen und einhalten',
-      'Sonnenterrasse mit auslauframpe anbieten',
+      'Sonnenterrasse mit Abstiegsrampe anbieten',
     ],
     dont: [
       'Kompakt-/Spiral-UVB-Lampen nutzen (zu geringe Leistung)',
@@ -214,13 +214,13 @@ const dosAndDontsData: Record<Language, { do: string[]; dont: string[] }> = {
   },
   en: {
     do: [
-      'Provide 12% T5 HO UVB — replace annually',
+      'Check UVB output at animal height',
       'Create 40–45 °C basking surface (IR gun)',
       'Maintain 24–28 °C cool-side gradient',
       'Feed 70–80% varied greens (adult)',
       'Gut-load insects 24h before feeding',
-      'Dust calcium every feed, D3 1–2×/wk',
-      'Offer humid hide + weekly soaks',
+      'Match calcium and vitamin D₃ to diet and UVB',
+      'Check the humid hide regularly',
       'Quarantine new arrivals 60 days',
       'Annual fecal PCR + vet check',
       'Check and maintain UVB distance regularly',
@@ -244,24 +244,18 @@ const dosAndDontsData: Record<Language, { do: string[]; dont: string[] }> = {
 
 const legalDEData: Record<Language, string[]> = {
   de: [
-    'Meldevorschrift: Haltung beim zuständigen Landesamt anzeigen (je nach Bundesland)',
-    'Herkunftsnachweis: Kaufbeleg mit Züchterangaben dauerhaft aufbewahren (CB)',
-    'Sachkunde: In manchen Bundesländern erforderlich (z. B. NRW, Bayern prüfen)',
-    'Tierarzt: Reptilienkundigen Fachtierarzt VOR der Anschaffung suchen',
-    'Urlaubsvertretung: Tägliche Versorgung sicherstellen (kein „Wochenende allein“)',
-    'Artenschutz: Nicht unter Artenschutz (Anhang D EU), aber lokale Regeln beachten',
-    'Verkauf/Kauf: Nur von registrierten Züchtern (CB), keine Wildfänge',
-    'Transport: Sicherer Behälter mit Belüftung & Temperaturpuffer',
+    '§ 2 TierSchG beachten und die nötigen Kenntnisse vor der Anschaffung erwerben.',
+    'Herkunft dokumentieren und Übergabebeleg aufbewahren. Bei Unklarheiten die zuständige Behörde fragen.',
+    'Eine reptilienkundige Praxis und eine erreichbare Notfallklinik heraussuchen.',
+    'Urlaubsvertretung einweisen und den Ausfall von Licht oder Heizung durchspielen.',
+    'Für den Transport eine ausbruchsichere, belüftete Box vorbereiten.',
   ],
   en: [
-    'Registration: Report keeping to the local authority (check state rules in Germany)',
-    'Proof of origin: Keep captive-bred (CB) breeder receipt permanently',
-    'Competence certificate: Required in certain German federal states',
-    'Veterinarian: Locate a reptile specialist BEFORE acquiring the animal',
-    'Holiday care: Arrange daily supervision (never leave unattended over a weekend)',
-    'Species protection: Not under EU Appendix D, but follow local rules',
-    'Sales/Buying: Only from registered breeders (CB), no wild-caught',
-    'Transport: Secure container with ventilation & temperature buffering',
+    'Review section 2 of the German Animal Welfare Act and acquire the necessary knowledge before purchase.',
+    'Document origin and keep transfer records. Check uncertainties with the relevant authority.',
+    'Identify a reptile vet and a reachable emergency clinic.',
+    'Brief a holiday carer and plan for lighting or heating failures.',
+    'Prepare an escape-proof, ventilated carrier for transport.',
   ],
 }
 

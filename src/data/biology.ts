@@ -21,7 +21,7 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
   de: [
     {
       name: 'Bart (Kehlsack)',
-      detail: 'Dehnbare Kehlhaut mit kegelförmigen Stachelschuppen. Stark durchblutet für rasche Dunkelfärbung. Dient Kommunikation, Thermoregulation und Abschreckung.',
+      detail: 'Dehnbare Kehlhaut mit kegelförmigen Stachelschuppen. Durch Aufstellen und Dunkelfärben wirkt der Kopf größer. Das Signal ist bei Revierkonflikten und zur Abwehr zu beobachten.',
     },
     {
       name: 'Parietalorgan („Scheitelauge“)',
@@ -41,21 +41,21 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
     },
     {
       name: 'Haut & Häutung',
-      detail: 'Verhornte Schuppenhaut. Jungtiere häuten sich alle 2–4 Wochen am Stück, Adulte abschnittsweise. Eine Feuchtbox unterstützt die problemlose Häutung.',
+      detail: 'Die oberste Hautschicht löst sich oft abschnittsweise. Kontrolliere besonders Zehen und Schwanzspitze auf einschnürende Reste. Lose Haut nicht abziehen.',
     },
     {
       name: 'Augenlider',
-      detail: 'Bewegliche Augenlider mit durchsichtiger Schutzkappe (Spectacle). Feuchtigkeit hält die Augen feucht; beim Häufen können sich Reste bilden.',
+      detail: 'Bewegliche Lider schützen das Auge. Bleibt ein Auge tagsüber geschlossen oder zeigt sich eine Schwellung, sollte eine Praxis die Ursache abklären.',
     },
     {
-      name: 'Ohrdrüse',
-      detail: 'Oberflächliche Ohröffnungen ohne Augenlider. Hinweis auf gute Luftfeuchtigkeit achten – zu trocken führt zu Schuppenbildung.',
+      name: 'Trommelfell',
+      detail: 'Hinter jedem Auge liegt eine seitliche Öffnung, in der das Trommelfell sichtbar ist. Äußere Ohrmuscheln fehlen.',
     },
   ],
   en: [
     {
       name: 'Beard (gular pouch)',
-      detail: 'Expandable throat flap with conical spines. Vascularized for rapid color change. Functions in signaling, thermoregulation, and prey intimidation.',
+      detail: 'Expandable throat flap with conical spines. Flaring and darkening the beard makes the head appear larger during territorial encounters and defensive displays.',
     },
     {
       name: 'Parietal eye',
@@ -75,15 +75,15 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
     },
     {
       name: 'Skin & shedding',
-      detail: 'Keratinized scales. Juveniles shed whole-body every 2–4 weeks; adults shed in patches. Humidity critical for clean shed.',
+      detail: 'Skin often sheds in patches. Check toes and the tail tip for tight rings of retained skin. Never pull off loose skin.',
     },
     {
       name: 'Eyelids',
-      detail: 'Movable eyelids with transparent spectacle. Retains moisture; shed remnants can adhere during ecdysis.',
+      detail: 'Movable lids protect the eye. Persistent closure during the day or swelling warrants veterinary assessment.',
     },
     {
-      name: 'Ear canal',
-      detail: 'Open ear slits without lids. Low humidity causes canal scaling; avoid deep substrate near head.',
+      name: 'Eardrum',
+      detail: 'An opening behind each eye reveals the tympanic membrane. Dragons lack external ear flaps.',
     },
   ],
 }
@@ -94,20 +94,20 @@ const reproductionData: Record<Language, LabelValue[]> = {
     { label: 'Paarungszeit', value: 'Frühjahr (Sep–Dez in Australien)' },
     { label: 'Gelegegröße', value: '15–30 Eier (bis zu 3 Gelege/Saison)' },
     { label: 'Inkubation', value: '55–75 Tage bei 28–31 °C' },
-    { label: 'Temperaturabhängiges Geschlecht', value: 'Männchen bei 26–30 °C, Weibchen bei 31–33 °C' },
-    { label: 'Schlüpflingsgröße', value: '8–10 cm KRL, 2–3 g' },
+    { label: 'Geschlechtschromosomen', value: 'Meist ZZ bei Männchen und ZW bei Weibchen' },
+    { label: 'Schlüpflingsgröße', value: 'Etwa 8–10 cm einschließlich Schwanz' },
     { label: 'Nestbau', value: 'Selbst gegrabene Mulden im Sand' },
-    { label: 'Besondere Merkmale', value: 'TSD-Muster bestimmt Geschlecht; Weibchen leichter, Männchen stärker' },
+    { label: 'Temperatureinfluss', value: 'Hohe Bruttemperaturen können bei ZZ-Embryonen zur Entwicklung von Weibchen führen.' },
   ],
   en: [
     { label: 'Sexual maturity', value: '12–18 months (SVL ~20 cm)' },
     { label: 'Breeding season', value: 'Spring (Sep–Dec in Australia)' },
     { label: 'Clutch size', value: '15–30 eggs (up to 3 clutches/season)' },
     { label: 'Incubation', value: '55–75 days at 28–31 °C' },
-    { label: 'TSD pattern', value: 'Male at 26–30 °C, female at 31–33 °C' },
-    { label: 'Hatchling size', value: '8–10 cm SVL, 2–3 g' },
+    { label: 'Sex chromosomes', value: 'Typically ZZ in males and ZW in females' },
+    { label: 'Hatchling size', value: 'Around 8–10 cm including the tail' },
     { label: 'Nesting behavior', value: 'Self-dug sand depressions' },
-    { label: 'Key feature', value: 'TSD pattern determines sex; females lighter, males sturdier' },
+    { label: 'Temperature effect', value: 'High incubation temperatures can cause ZZ embryos to develop as females.' },
   ],
 }
 
@@ -117,7 +117,7 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       name: 'Stoffwechselknochenerkrankung (MBD)',
       cause: 'Kalzium-/UVB-Mangel',
       signs: 'Weicher Kiefer, Zittern, Wirbelsäulenverkrümmung, Spontanfrakturen',
-      prevention: 'T5 12 % UVB, Kalzium zu jeder Fütterung, D3 1–2×/Woche',
+      prevention: 'UVB-Versorgung prüfen und Kalzium auf die Ernährung abstimmen',
     },
     {
       name: 'Verstopfung (Impaktion)',
@@ -159,7 +159,7 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       name: 'Gelbliche Pilzkrankheit (Yellow fungus disease)',
       cause: 'Pilzinfektion (Fusarium spp.), offene Wunden, Stress',
       signs: 'Gelblich-braune Beläge, schuppenartiges Abheben, tiefe Läsionen',
-      prevention: 'Saubere Terrarienhygiene, Wunden desinfizieren, Antimykotika bei Auftreten',
+      prevention: 'Bei Hautveränderungen zeitnah untersuchen lassen. Geräte zwischen Tieren getrennt halten.',
     },
   ],
   en: [
@@ -167,7 +167,7 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       name: 'Metabolic Bone Disease (MBD)',
       cause: 'Ca/UVB deficiency',
       signs: 'Soft jaw, tremors, spinal kinks, pathologic fractures',
-      prevention: 'T5 12% UVB, calcium dusting, D3 1–2×/wk',
+      prevention: 'Check UVB exposure and match calcium supplementation to the diet',
     },
     {
       name: 'Impaction',
@@ -209,7 +209,7 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       name: 'Yellow fungus disease',
       cause: 'Fungal infection (Fusarium spp.), open wounds, stress',
       signs: 'Yellow-brown plaques, scaling exfoliation, deep sores',
-      prevention: 'Strict terrarium hygiene, disinfect wounds, antifungals if present',
+      prevention: 'Have skin lesions assessed promptly and keep equipment separate between animals.',
     },
   ],
 }

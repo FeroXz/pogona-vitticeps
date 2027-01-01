@@ -18,8 +18,8 @@ const conservationStatusData: Record<
       criteria: 'Sehr großes Verbreitungsgebiet, geschätzt hohe Populationsgröße, keine gravierenden Gesamtbedrohungen',
     },
     cites: 'Nicht gelistet',
-    eu: 'Anhang D (Überwachung)',
-    german: 'BArtSchV: Besonders geschützt (lokale Meldepflicht prüfen)',
+    eu: 'Aktuellen Status vor Einfuhr prüfen',
+    german: 'Bei Einzelfragen die Naturschutzbehörde kontaktieren',
   },
   en: {
     iucn: {
@@ -30,8 +30,8 @@ const conservationStatusData: Record<
       criteria: 'Wide distribution, presumed large population, no major threats',
     },
     cites: 'Not listed',
-    eu: 'Annex D (monitoring)',
-    german: 'BArtSchV: Specially protected (check local registration)',
+    eu: 'Check current rules before import',
+    german: 'Check specific cases with the nature conservation authority',
   },
 }
 
@@ -57,63 +57,14 @@ const threatsData: Record<Language, Array<{ threat: string; severity: string; de
   ],
 }
 
-const researchProjectsData: Record<
-  Language,
-  Array<{ title: string; institution: string; focus: string }>
-> = {
+const researchProjectsData = {
   de: [
-    {
-      title: 'Thermobiologie unter Klimaszenarien',
-      institution: 'University of Melbourne / Canberra',
-      focus: 'Thermoregulatorisches Verhalten bei 40–45 °C Extremen',
-    },
-    {
-      title: 'Populationsgenomik',
-      institution: 'Australian National University',
-      focus: 'Genfluss zwischen isolierten Teilpopulationen',
-    },
-    {
-      title: 'Citizen-Science-Verbreitungskarten',
-      institution: 'iNaturalist / FrogID',
-      focus: 'Meldungen aus der Bevölkerung und Arealgrenzen',
-    },
-    {
-      title: 'Schutzmaßnahmen im Straßenverkehr',
-      institution: 'Staatliche Verkehrsbehörden',
-      focus: 'Unterführungen und Beschilderung an Sonnenplätzen',
-    },
-    {
-      title: 'UVB- und Vitamin-D-Forschung',
-      institution: 'University of Sydney / Taronga Zoo',
-      focus: 'Syntheseweg und optimale Lampenabstände für Nachzuchten',
-    },
-    {
-      title: 'Mikrobiomstudien',
-      institution: 'Macquarie University',
-      focus: 'Darmflora wilder vs. gezüchteter Tiere',
-    },
+    { title: 'Geschlechtsentwicklung im Freiland', institution: 'Holleley et al. · Nature (2015)', url: 'https://www.nature.com/articles/nature14574', focus: 'Bei wild lebenden Bartagamen fanden die Forschenden Weibchen mit ZZ-Chromosomen. Die Studie zeigt, wie genetische Faktoren und Bruttemperatur zusammenwirken.' },
+    { title: 'Tarnung und Wärmeregulation', institution: 'Smith et al. · The American Naturalist (2016)', url: 'https://doi.org/10.1086/688765', focus: 'Der Vergleich von Hautfarbe, Untergrund und Temperatur im Freiland zeigt, wie die Tiere auf wechselnde Bedingungen reagieren. Die Rückenfarbe allein ist kein zuverlässiges Thermometer.' },
   ],
   en: [
-    {
-      title: 'Thermal biology under climate scenarios',
-      institution: 'University of Melbourne / Canberra',
-      focus: 'Behavioral thermoregulation at 40–45 °C extremes',
-    },
-    {
-      title: 'Population genomics',
-      institution: 'Australian National University',
-      focus: 'Gene flow between isolated populations',
-    },
-    {
-      title: 'Citizen science distribution mapping',
-      institution: 'iNaturalist / FrogID',
-      focus: 'Community sightings, range edges',
-    },
-    {
-      title: 'Road ecology mitigation',
-      institution: 'State transport departments',
-      focus: 'Underpasses, signage at basking hotspots',
-    },
+    { title: 'Sex development in the wild', institution: 'Holleley et al. · Nature (2015)', url: 'https://www.nature.com/articles/nature14574', focus: 'Researchers identified females with ZZ chromosomes in wild populations. The study examines how genetic factors interact with incubation temperature.' },
+    { title: 'Camouflage and thermoregulation', institution: 'Smith et al. · The American Naturalist (2016)', url: 'https://doi.org/10.1086/688765', focus: 'Comparing colour, background and temperature in the field reveals how dragons respond to changing conditions. Back colour alone is an unreliable thermometer.' },
   ],
 }
 
@@ -144,26 +95,26 @@ const purchasingChecklistData: Record<Language, string[]> = {
   de: [
     'CB (Nachzucht) — niemals WC (Wildfang) oder CH (Farmzucht)',
     'Züchter zeigt Elterntiere und Haltungsbedingungen',
-    'Gesundheitsgarantie (7–14 Tage) und Tierarztreferenz',
+    'Vorbefunde und bisherige Behandlungen erfragen',
     'Fütterungs- und Supplementierungsprotokoll liegt vor',
-    'Jungtiere über 20 g Gewicht und > 10 cm KRL',
+    'Jungtiere fressen selbstständig und zeigen eine dokumentierte Gewichtsentwicklung',
     'Klare Augen, saubere Kloake, wache Haltung, keine Hautreste',
     'Keine Milben (unter Schuppen, an Kloake und Augen prüfen)',
     'Schriftlicher Kaufvertrag mit Züchterdaten',
-    'Gelegegröße und Geschlechtsbestimmung verifizieren (KRL, Temperaturbedingungung)',
-    'Augen, Kloake und Haut auf Flecken/Reste im Kaufvertrag prüfen',
+    'Nachfragen, wie sicher die Geschlechtsbestimmung ist und wer sie vorgenommen hat',
+    'Vorab klären, wie die Übergabe und der Heimtransport ablaufen',
   ],
   en: [
     'CB (captive bred) — never WC (wild caught) or CH (captive hatched)',
     'Breeder allows viewing parents + enclosure',
-    'Health guarantee (7–14 days) + vet reference',
+    'Request health records and treatment history',
     'Feeding records + supplement schedule provided',
-    'Weight > 20 g, SVL > 10 cm for juveniles',
+    'Juveniles feed independently and have a recorded weight history',
     'Clear eyes, clean vent, alert posture, no retained shed',
     'No mites (check under scales, vent, eyes)',
     'Written contract with breeder details',
-    'Verify clutch size and sex determination (SVL, TSD)',
-    'Confirm eyes, vent and skin condition in contract',
+    'Ask who assessed the sex of the animal and how certain they are',
+    'Plan the handover and journey home',
   ],
 }
 

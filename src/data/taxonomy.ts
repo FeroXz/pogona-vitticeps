@@ -41,20 +41,20 @@ const quickFactsData: Record<Language, FactItem[]> = {
   de: [
     { label: 'Verbreitung', value: 'Zentralaustralien' },
     { label: 'Lebensraum', value: 'Trockenwälder, Buschland, Wüstenränder' },
-    { label: 'Endgröße', value: '40–60 cm (KRL 20–25 cm)' },
+    { label: 'Endgröße', value: '40–60 cm (Kopf-Rumpf-Länge 20–25 cm)' },
     { label: 'Gewicht', value: '350–600 g' },
     { label: 'Lebenserwartung', value: '10–15 Jahre (Haltung)' },
     { label: 'Aktivität', value: 'Tagaktiv' },
-    { label: 'Schutzstatus', value: 'IUCN LC · Nicht CITES · EU-Anhang D' },
+    { label: 'Schutzstatus', value: 'IUCN LC · Nicht CITES' },
   ],
   en: [
     { label: 'Distribution', value: 'Central Australia' },
     { label: 'Habitat', value: 'Arid woodlands, scrubland, desert margins' },
-    { label: 'Adult size', value: '40–60 cm (SVL 20–25 cm)' },
+    { label: 'Adult size', value: '40–60 cm (snout to vent 20–25 cm)' },
     { label: 'Weight', value: '350–600 g' },
     { label: 'Lifespan', value: '10–15 years (captivity)' },
     { label: 'Activity', value: 'Diurnal' },
-    { label: 'Conservation', value: 'IUCN LC · CITES not listed · EU Annex D' },
+    { label: 'Conservation', value: 'IUCN LC · CITES not listed' },
   ],
 }
 
@@ -63,13 +63,13 @@ const temperatureZonesData: Record<Language, TempZone[]> = {
     { zone: 'Sonnenplatz', temp: '40–45 °C', note: 'Mit IR-Thermometer messen' },
     { zone: 'Warme Zone', temp: '35–38 °C', note: 'Lufttemperatur unter Spot' },
     { zone: 'Kühle Zone', temp: '24–28 °C', note: 'Gegenüberliegende Seite' },
-    { zone: 'Nachtabsenkung', temp: '18–22 °C', note: 'Keine Heizung nötig' },
+    { zone: 'Nachtabsenkung', temp: '18–22 °C', note: 'Tiefstwert vor dem Einschalten prüfen' },
   ],
   en: [
     { zone: 'Basking surface', temp: '40–45 °C', note: 'Measured with IR thermometer' },
     { zone: 'Warm air', temp: '35–38 °C', note: 'Under basking lamp' },
     { zone: 'Cool air', temp: '24–28 °C', note: 'Opposite end' },
-    { zone: 'Night drop', temp: '18–22 °C', note: 'No heating required' },
+    { zone: 'Night drop', temp: '18–22 °C', note: 'Check the minimum before lights come on' },
   ],
 }
 

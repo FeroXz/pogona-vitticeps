@@ -202,8 +202,8 @@ export function ConservationStatus() {
             </h3>
             <p className="text-body-sm text-[#b5b0a6] mb-5 max-w-[60ch]">
               {isDe
-                ? "Der internationale Heimtiermarkt wird nahezu ausschließlich durch Nachzuchten gedeckt; Wildentnahmen in Australien sind verboten."
-                : "The international pet trade is supplied almost exclusively by captive breeding; wild collection is prohibited in Australia."}
+                ? "Bevorzuge Tiere mit nachvollziehbarer Herkunft. Frage auch bei Auffangstationen nach und lass dir Fütterung, Gesundheitsgeschichte und bisherige Haltung erklären."
+                : "Choose animals with a documented origin. Consider rescues and ask about diet, medical history and previous housing."}
             </p>
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-body-sm text-[#e6e1d7]">
               {purchasingChecklist.map((item) => (
@@ -220,12 +220,12 @@ export function ConservationStatus() {
         <div className="pt-14 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-6">
             <h3 className="font-mono text-meta uppercase tracking-[0.14em] text-[#a8a49c] pb-3 border-b border-white/20 mb-0">
-              {isDe ? "Aktive Forschungsprojekte" : "Active Research Projects"}
+              {isDe ? "Studien zur Bartagame" : "Published research"}
             </h3>
             <div className="divide-y divide-white/10">
               {researchProjects.map((proj) => (
                 <article key={proj.title} className="py-5">
-                  <h4 className="font-serif text-heading-md text-[#faf9f5]">{proj.title}</h4>
+                  <h4 className="font-serif text-heading-md text-[#faf9f5]"><a className="underline underline-offset-4" href={proj.url}>{proj.title}</a></h4>
                   <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#cc785c] mt-1">
                     {proj.institution}
                   </p>

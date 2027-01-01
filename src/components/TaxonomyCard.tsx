@@ -41,8 +41,8 @@ export function TaxonomyCard() {
           </div>
           <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
             {isDe
-              ? "Wissenschaftliche Einordnung innerhalb der Agamen sowie der zentrale Temperaturgradient für eine stabile Physiologie in der Haltung."
-              : "Formal classification within Agamidae alongside the core thermal gradient required for physiological homeostasis in captivity."}
+              ? "Pogona bezeichnet die Gattung der Bartagamen. Zusammen mit dem Artnamen vitticeps lässt sich die Zentralbartagame von anderen Arten wie der Zwergbartagame (Pogona henrylawsoni) unterscheiden."
+              : "Pogona is the genus of bearded dragons. The full name Pogona vitticeps distinguishes the central bearded dragon from relatives such as the smaller Pogona henrylawsoni."}
           </p>
         </header>
 
@@ -66,7 +66,7 @@ export function TaxonomyCard() {
                       {item.rank}
                     </dt>
                     <dd
-                      className={`flex-1 font-serif text-[1.2rem] ${
+                      className={`flex-1 min-w-0 [overflow-wrap:anywhere] font-serif text-[1.2rem] ${
                         isSpecies ? "italic text-accent font-medium" : "text-foreground"
                       }`}
                     >
@@ -84,13 +84,18 @@ export function TaxonomyCard() {
             <div className="mt-12 pt-8 border-t border-border">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
                 <h3 className="folio-kicker">
-                  {isDe ? "Temperaturgradient-Skala (°C)" : "Thermal Gradient Scale (°C)"}
+                  {isDe ? "Temperaturbereiche im Terrarium" : "Thermal Gradient Scale (°C)"}
                 </h3>
                 <span className="font-mono text-[11px] text-muted-foreground tabular">
                   15 °C — 48 °C
                 </span>
               </div>
 
+              <p className="mb-5 text-body-sm leading-relaxed text-muted-foreground">
+                {isDe
+                  ? "Eine Bartagame steuert ihre Körpertemperatur, indem sie den Platz wechselt. Am Sonnenplatz zählt die Oberfläche, auf der sie liegt. In der kühlen Zone misst du die Luft in Körperhöhe. Beide Bereiche müssen gleichzeitig erreichbar sein. Die Nachtwerte gelten erst nach dem Abschalten der Beleuchtung."
+                  : "A dragon regulates body temperature by moving between locations. Measure the surface it rests on at the basking site and the air at body height on the cool side. Both areas must be accessible at the same time. Night readings apply after lights out."}
+              </p>
               <div className="relative h-8 w-full bg-surface rounded-tight border border-border overflow-hidden">
                 {thermalBands.map((band) => (
                   <div

@@ -1,5 +1,6 @@
 "use client"
 
+import { FieldNotes, NoteSearch } from "./FieldNotes"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
@@ -25,12 +26,8 @@ const dietShift = [
 ] as const
 
 const microhabitatsDe = [
-  "Xeric adapted",
-  "Wind-protected refugia",
-  "Solar-exposed basking",
-  "Rock crevices & burrows",
-  "Termite mounds",
-  "Fallen timber",
+  "Trockene Lichtungen", "Windgeschützte Verstecke", "Sonnige Aussichtspunkte",
+  "Felsspalten und Erdhöhlen", "Termitenhügel", "Totholz",
 ]
 
 const microhabitatsEn = [
@@ -43,10 +40,10 @@ const microhabitatsEn = [
 ]
 
 const tabsDe = [
-  { id: "habitat", label: "Habitat" },
-  { id: "diet", label: "Diet & Nutrition" },
-  { id: "behavior", label: "Behavior" },
-  { id: "biology", label: "Anatomy & Health" },
+  { id: "habitat", label: "Lebensraum" },
+  { id: "diet", label: "Ernährung" },
+  { id: "behavior", label: "Verhalten" },
+  { id: "biology", label: "Gesundheit" },
 ]
 
 const tabsEn = [
@@ -67,7 +64,7 @@ function HabitatPanel() {
           <img
             src={habitatPlate}
             alt={isDe
-              ? "Minimalistische Wasserfarben-und-Tusche-Illustration von zentraler australischer Trockenlandschaft mit rotem Terracotta-Boden, Spinifex, Sandsteinfelsen und Malleus-Bäumen"
+              ? "Minimalistische Wasserfarben-und-Tusche-Illustration von zentraler australischer Trockenlandschaft mit rotem Terracotta-Boden, Spinifex, Sandsteinfelsen und Mallee-Eukalypten"
               : "Minimalist watercolor-and-ink illustration of central Australian arid scrubland with red terracotta earth, spinifex grass, sandstone rock outcrop, and mallee eucalyptus"}
             className="w-full h-auto max-h-[420px] object-cover object-center plate-surface"
             loading="lazy"
@@ -76,11 +73,11 @@ function HabitatPanel() {
         </div>
         <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-4 border-t border-border/70 pt-2.5">
           <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-            Plate II
+            {isDe ? "Tafel II" : "Plate II"}
           </span>
           <span className="font-sans text-caption text-muted-foreground italic">
             {isDe
-              ? "Semi-aride Mallee-Sträucherwald & Sandstein-Sonnenplatz — charakteristischer Biotop des zentralen Australien"
+              ? "Mallee-Buschland mit einem Sonnenplatz auf Sandstein im australischen Inland"
               : "Semi-arid mallee scrubland & sandstone basking outcrop — characteristic biotope of central Australia"}
           </span>
         </figcaption>
@@ -93,12 +90,12 @@ function HabitatPanel() {
           </h3>
           <p className="text-body text-foreground/85 leading-[1.7] max-w-[60ch]">
             <em className="species-italic text-foreground">Pogona vitticeps</em> {isDe
-              ? "bewohnt das aride und semi-aride Inland des zentralen Australien, erstreckend sich über den Northern Territory, South Australia, Queensland, und New South Wales."
+              ? "lebt im trockenen und halbtrockenen Binnenland Australiens. Ihr Verbreitungsgebiet umfasst unter anderem Teile von Queensland, New South Wales, South Australia und dem Northern Territory."
               : "inhabits the arid and semi-arid interior of central Australia, ranging across the Northern Territory, South Australia, Queensland, and New South Wales."}
           </p>
           <p className="text-body text-muted-foreground leading-[1.7] max-w-[60ch]">
             {isDe
-              ? "Vorzugs-Biotopen umfassen offene Trockenwälder, Mallee-Sträucherwald, Spinifex-Grasland und Wüstenränder mit verstreuten Bäumen und Felsformationen. Primär terrestrisch, klettern Individuen gerne Äste, Zäune und Termitenhügel, um sich zu sonnen und ihr Territorium zu überblicken."
+              ? "In lichten Wäldern, Buschland und Graslandschaften wechseln offene Bodenflächen mit Sträuchern und Totholz. Bartagamen jagen am Boden und klettern auf Äste und Zaunpfähle, von denen sie die Umgebung überblicken."
               : "Preferred biotopes include open dry woodlands, mallee scrubland, spinifex grassland, and desert margins with scattered trees and rocky outcrops. Primarily terrestrial, individuals readily climb branches, fence posts, and termite mounds to bask and survey their territory."}
           </p>
         </article>
@@ -109,19 +106,19 @@ function HabitatPanel() {
           </h3>
           <p className="text-body text-foreground/85 leading-[1.7] max-w-[60ch]">
             {isDe
-              ? "Zentralaustralien erlebt scharfe thermische Extreme: Sommertagestemperaturen überschreiten 40 °C, wohingegen Wintertemperaturen häufig unter den Gefrierpunkt fallen. Aktivität ist ganzjährig, verlangsamt sich jedoch deutlich bei extremer Hitze und Kälte."
-              : "Central Australia experiences sharp thermal extremes: summer daytime highs exceed 40 °C, whereas winter nights frequently fall below freezing. Activity continues year-round, slowing sharply during peak heat and cold snaps."}
+              ? "Am Morgen wärmt sich das wechselwarme Tier in der Sonne auf. In der Mittagshitze kann es sich in den Schatten zurückziehen. Wie viel Wärme es aufnimmt, hängt auch von Wind, Körperhaltung und Untergrund ab."
+              : "An ectothermic dragon warms up in morning sunlight and can retreat into shade during the midday heat. Wind, posture and the surface beneath it all affect how quickly it warms."}
           </p>
           <p className="text-body text-muted-foreground leading-[1.7] max-w-[60ch]">
             {isDe
-              ? "Jahrniederschlag ist spärlich und unvorhersehbar (150–300 mm), konzentriert in kurzen Sommerniederschlägen. Die meisten Flüssigkeitszufuhr stammt aus Pflanzenwasser und metabolischem Wasser, ergänzt durch Morgentau und gelegentlich stehendes Wasser."
-              : "Annual rainfall is sparse and unpredictable (150–300 mm), concentrated in brief summer storms. Most hydration comes from plant moisture and metabolic water, supplemented by morning dew and occasional standing water."}
+              ? "Nach Regen verändert sich das Nahrungsangebot, wenn frische Pflanzen austreiben und Insekten aktiv werden. In kühlen Phasen verbringen die Tiere mehr Zeit im Schutz von Verstecken. Im Terrarium sollte jederzeit frisches Trinkwasser bereitstehen."
+              : "Rain changes food availability as new plants emerge and insects become active. In cooler periods dragons spend more time under cover. Captive dragons should always have access to fresh drinking water."}
           </p>
         </article>
       </div>
 
       <div className="pt-8 border-t border-border">
-        <h3 className="folio-kicker mb-4">{isDe ? "Microhabitat Preferences" : "Microhabitat Preferences"}</h3>
+        <h3 className="folio-kicker mb-4">{isDe ? "Typische Aufenthaltsorte" : "Microhabitat Preferences"}</h3>
         <div className="flex flex-wrap gap-2.5">
           {(isDe ? microhabitatsDe : microhabitatsEn).map((label) => (
             <Badge key={label} variant="default">
@@ -145,12 +142,12 @@ function DietPanel() {
         <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
           <div>
             <h3 className="font-serif text-display-sm text-foreground font-normal">
-              {isDe ? "Ontogenetisches Fütterungsverhältnis" : "Ontogenetic Diet Shift"}
+              {isDe ? "Wie sich die Ernährung mit dem Alter verändert" : "Ontogenetic Diet Shift"}
             </h3>
             <p className="text-body-sm text-muted-foreground mt-1">
               {isDe
-                ? "Das Verhältnis von Insekten zu Pflanzen wandert von Jungtieren zu Erwachsenen."
-                : "Ratio of animal to plant matter transitions steadily from juvenile to adult."}
+                ? "Die Balken illustrieren den Wandel vom insektenreichen Jungtierfutter zur pflanzenbetonten Kost. Die Prozentwerte sind Beispiele, keine festen Rationen."
+                : "Young dragons eat more insects. Adults generally eat more greens. Percentages illustrate this shift and are not prescribed rations."}
             </p>
           </div>
           <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
@@ -171,17 +168,17 @@ function DietPanel() {
               key={row.stage}
               className="grid sm:grid-cols-[140px_1fr_100px] items-center gap-2 sm:gap-5"
             >
-              <span className="font-mono text-data-sm text-foreground">{row.stage}</span>
+              <span className="font-mono text-data-sm text-foreground">{isDe ? row.stage.replace("months", "Monate").replace("Adult (18+ mo)", "Ausgewachsen") : row.stage}</span>
               <div className="flex h-6 w-full rounded-tight overflow-hidden border border-border/60 bg-surface-warm">
                 <div
                   className="bg-accent h-full transition-all duration-500"
                   style={{ width: `${row.insect}%` }}
-                  aria-label={`${row.insect}% insects`}
+                  aria-hidden="true"
                 />
                 <div
                   className="bg-forest h-full transition-all duration-500"
                   style={{ width: `${row.plant}%` }}
-                  aria-label={`${row.plant}% plants`}
+                  aria-hidden="true"
                 />
               </div>
               <span className="font-mono text-[11px] text-muted-foreground sm:text-right tabular">
@@ -198,7 +195,7 @@ function DietPanel() {
           <h3 className="font-serif text-heading-lg text-foreground">
             {isDe ? "Empfohlene Pflanzennahrung" : "Recommended Plant Matter"}
           </h3>
-          <Badge variant="spinifex">{isDe ? "60–80% des Erwachsenen-Futter" : "60–80% adult diet"}</Badge>
+          <Badge variant="spinifex">{isDe ? "Blattgrün als Basis" : "Leafy greens first"}</Badge>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5">
           {plantFoods.map((item) => (
@@ -217,9 +214,9 @@ function DietPanel() {
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-foreground/20 mb-2">
           <h3 className="font-serif text-heading-lg text-foreground">
-            {isDe ? "Fütterungsinsekten" : "Feeder Insects"}
+            {isDe ? "Futterinsekten" : "Feeder Insects"}
           </h3>
-          <Badge variant="ochre">{isDe ? "20–40% des Erwachsenen-Futter" : "20–40% adult diet"}</Badge>
+          <Badge variant="ochre">{isDe ? "Arten abwechseln" : "Rotate species"}</Badge>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -252,7 +249,7 @@ function DietPanel() {
       {/* Reference Accordions */}
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="supplements">
-          <AccordionTrigger>{isDe ? "Supplementationsprotokoll" : "Supplementation Protocol"}</AccordionTrigger>
+          <AccordionTrigger>{isDe ? "Kalzium und Vitamine" : "Supplementation Protocol"}</AccordionTrigger>
           <AccordionContent>
             <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-4">
               {supplements.map((item) => (
@@ -276,18 +273,18 @@ function DietPanel() {
                 <thead>
                   <tr className="border-b border-border font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                     <th className="py-2 pr-4 font-normal">{isDe ? "Alter" : "Age"}</th>
-                    <th className="py-2 pr-4 font-normal">{isDe ? "Häufigkeit" : "Frequency"}</th>
-                    <th className="py-2 pr-4 font-normal">{isDe ? "Verhältnis" : "Ratio"}</th>
-                    <th className="py-2 font-normal text-right">{isDe ? "Beutegröße" : "Prey size"}</th>
+                    <th className="py-2 pr-4 font-normal">{isDe ? "Futterangebot" : "Food offered"}</th>
+                    <th className="py-2 pr-4 font-normal">{isDe ? "Schwerpunkt" : "Focus"}</th>
+                    <th className="py-2 font-normal text-right">{isDe ? "Beobachtung" : "Monitor"}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60 text-body-sm">
                   {feedingSchedule.map((row) => (
                     <tr key={row.age}>
-                      <td className="py-3 pr-4 font-serif text-foreground whitespace-nowrap">{row.age}</td>
-                      <td className="py-3 pr-4 font-mono text-data-sm text-accent whitespace-nowrap tabular">{row.frequency}</td>
-                      <td className="py-3 pr-4 text-muted-foreground whitespace-nowrap">{row.ratio}</td>
-                      <td className="py-3 font-mono text-data-sm text-muted-foreground text-right whitespace-nowrap tabular">{row.preySize}</td>
+                      <td className="py-3 pr-4 font-serif text-foreground ">{row.age}</td>
+                      <td className="py-3 pr-4 font-mono text-data-sm text-accent  tabular">{row.offer}</td>
+                      <td className="py-3 pr-4 text-muted-foreground ">{row.focus}</td>
+                      <td className="py-3 font-mono text-data-sm text-muted-foreground text-right  tabular">{row.monitor}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -353,7 +350,7 @@ function BehaviorPanel() {
       <div className="grid lg:grid-cols-12 gap-12 pt-4">
         <div className="lg:col-span-7">
           <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
-            {isDe ? "Tagesaktivitätszyklus" : "Daily Activity Cycle"}
+            {isDe ? "Beispiel für einen Tagesablauf" : "Daily Activity Cycle"}
           </h3>
           <ol className="divide-y divide-border/80">
             {dailyCycle.map((item) => (
@@ -456,7 +453,7 @@ function BiologyPanel() {
 
       <div>
         <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-2">
-          {isDe ? "Häufige Gesundheitsdaten" : "Common Health Reference"}
+          {isDe ? "Krankheiten und Warnzeichen" : "Common Health Reference"}
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -501,23 +498,23 @@ export function InfoSections({ activeTab, onTabChange }: InfoSectionsProps) {
       <div className="editorial-container">
         <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10">
           <div className="lg:col-span-7">
-            <p className="folio-kicker mb-3">02 · Natural History</p>
+            <p className="folio-kicker mb-3">02 · {isDe ? "Naturgeschichte" : "Natural History"}</p>
               <h2 className="font-serif text-display-md text-foreground font-normal">
-                Ecology, Diet & Physiology
+                {isDe ? "Lebensweise & Biologie" : "Ecology, Diet & Physiology"}
               </h2>
           </div>
           <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
-            Select a chapter below to explore habitat ecology, ontogenetic feeding shifts,
-            social signaling, and veterinary prevention.
+            {isDe ? "Wie lebt die Bartagame im australischen Inland? Entdecke, was sie frisst, wie sie sich verständigt und woran du gesundheitliche Probleme erkennst." : "Explore life in the Australian interior, how diet changes with age, how dragons communicate and when to seek veterinary care."}
           </p>
         </header>
 
+        <NoteSearch />
         <Tabs
           value={activeTab}
           onValueChange={(value) => onTabChange(value as InfoTabId)}
           className="w-full"
         >
-          <TabsList aria-label="Natural history chapters">
+          <TabsList className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-1" aria-label={isDe ? "Kapitel zur Naturgeschichte" : "Natural history chapters"}>
             {tabs.map((tab) => (
               <TabsTrigger key={tab.id} value={tab.id}>
                 {tab.label}
@@ -525,10 +522,10 @@ export function InfoSections({ activeTab, onTabChange }: InfoSectionsProps) {
             ))}
           </TabsList>
 
-          <TabsContent value="habitat"><HabitatPanel /></TabsContent>
-          <TabsContent value="diet"><DietPanel /></TabsContent>
-          <TabsContent value="behavior"><BehaviorPanel /></TabsContent>
-          <TabsContent value="biology"><BiologyPanel /></TabsContent>
+          <TabsContent value="habitat"><HabitatPanel /><FieldNotes chapter="habitat" /></TabsContent>
+          <TabsContent value="diet"><DietPanel /><FieldNotes chapter="diet" /></TabsContent>
+          <TabsContent value="behavior"><BehaviorPanel /><FieldNotes chapter="behavior" /></TabsContent>
+          <TabsContent value="biology"><BiologyPanel /><FieldNotes chapter="biology" /></TabsContent>
         </Tabs>
       </div>
     </section>

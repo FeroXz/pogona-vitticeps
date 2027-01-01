@@ -14,9 +14,9 @@ export interface Supplement {
 
 export interface FeedingRow {
   age: string
-  frequency: string
-  ratio: string
-  preySize: string
+  offer: string
+  focus: string
+  monitor: string
 }
 
 const plantFoodsData: Record<Language, string[]> = {
@@ -72,7 +72,7 @@ const plantFoodsData: Record<Language, string[]> = {
     'Opuntia pads (spineless)',
     'Prickly pear fruit',
     'Kohlrabi',
-    'Pastinake',
+    'Parsnip',
   ],
 }
 
@@ -89,7 +89,6 @@ const animalFoodsData: Record<Language, AnimalFood[]> = {
     { name: 'Mehlwürmer', staple: false, notes: 'Für Jungtiere meiden — Verstopfungsrisiko' },
     { name: 'Wachsmaden', staple: false, notes: 'Seltenes Leckerli — sehr hoher Fettgehalt' },
     { name: 'Butterwürmer', staple: false, notes: 'Gelegentlich — viel Kalzium, aber fettreich' },
-    { name: 'Kalziumwürmer', staple: false, notes: 'Seltenes Leckerli' },
   ],
   en: [
     { name: 'Dubia roaches', staple: true, notes: 'Ideal staple, easy to gut-load' },
@@ -103,41 +102,34 @@ const animalFoodsData: Record<Language, AnimalFood[]> = {
     { name: 'Mealworms', staple: false, notes: 'Avoid for juveniles — impaction risk' },
     { name: 'Waxworms', staple: false, notes: 'Treat only — very high fat' },
     { name: 'Butterworms', staple: false, notes: 'Treat — good Ca but high fat' },
-    { name: 'Calcium worms', staple: false, notes: 'Rare treat' },
   ],
 }
 
 const supplementsData: Record<Language, Supplement[]> = {
   de: [
-    { name: 'Kalzium (ohne D3)', frequency: 'Jede Fütterung', notes: 'Alle Futterinsekten leicht bestäuben' },
-    { name: 'Kalzium + D3', frequency: '1–2× pro Woche', notes: 'Bei intakter UVB-Röhre (< 12 Monate alt)' },
-    { name: 'Multivitamin', frequency: '1× pro Woche', notes: 'Z. B. Repashy Supervite oder Arcadia EarthPro-A' },
-    { name: 'Blütenpollen', frequency: '2–3× pro Woche', notes: 'Natürliche Ergänzung, auch fürs Gut-Loading' },
+    { name: 'Kalzium', frequency: 'Nach Futterplan', notes: 'Futterinsekten bei Bedarf dünn bestäuben. Kalziumgehalt der Futterart und Wachstum berücksichtigen.' },
+    { name: 'Vitamin D₃', frequency: 'Individuell', notes: 'UVB-Versorgung und Vitaminanteil aller Präparate gemeinsam mit einer reptilienkundigen Praxis prüfen.' },
+    { name: 'Multivitamine', frequency: 'Produktabhängig', notes: 'Wirkstoffmengen vergleichen und doppelte Gaben fettlöslicher Vitamine vermeiden.' },
   ],
   en: [
-    { name: 'Calcium (no D3)', frequency: 'Every feeding', notes: 'Dust all insects' },
-    { name: 'Calcium + D3', frequency: '1–2× weekly', notes: 'If UVB < 12 months old' },
-    { name: 'Multivitamin', frequency: '1× weekly', notes: 'Repashy Supervite or Arcadia EarthPro-A' },
-    { name: 'Bee pollen', frequency: '2–3× weekly', notes: 'Natural multivitamin, gut-load insects' },
+    { name: 'Calcium', frequency: 'Diet dependent', notes: 'Lightly dust feeders as needed. Consider the calcium content of prey and growth stage.' },
+    { name: 'Vitamin D₃', frequency: 'Individual', notes: 'Review UVB exposure and the combined vitamin content of all supplements with a reptile vet.' },
+    { name: 'Multivitamins', frequency: 'Product dependent', notes: 'Compare concentrations to avoid duplicating fat-soluble vitamins.' },
   ],
 }
 
 const feedingScheduleData: Record<Language, FeedingRow[]> = {
   de: [
-    { age: '0–3 Monate', frequency: '2–3× täglich', ratio: '80 % Insekten / 20 % Pflanzen', preySize: 'Mikro – 3 mm' },
-    { age: '3–6 Monate', frequency: '2× täglich', ratio: '60 % Insekten / 40 % Pflanzen', preySize: '3–6 mm' },
-    { age: '6–12 Monate', frequency: '1× täglich', ratio: '40 % Insekten / 60 % Pflanzen', preySize: '6–10 mm' },
-    { age: '12–18 Monate', frequency: '5–6× pro Woche', ratio: '30 % Insekten / 70 % Pflanzen', preySize: '10–15 mm' },
-    { age: 'Adult (18+ Mo.)', frequency: '4–5× pro Woche', ratio: '20 % Insekten / 80 % Pflanzen', preySize: '15–20 mm' },
-    { age: 'Senior (24+ Mo.)', frequency: '3× pro Woche', ratio: '10 % Insekten / 90 % Pflanzen', preySize: '15–20 mm' },
+    { age: 'Jungtier', offer: 'Täglich frisches Blattgrün und kleine Futterinsekten', focus: 'Leicht zu bewältigende Beute', monitor: 'Wachstum und sichere Futteraufnahme' },
+    { age: 'Heranwachsend', offer: 'Mehrere Blattarten im Wechsel', focus: 'Pflanzenanteil allmählich erhöhen', monitor: 'Welche Blätter werden gefressen?' },
+    { age: 'Ausgewachsen', offer: 'Grünfutter als Basis, Insekten portionieren', focus: 'Menge an die Aktivität anpassen', monitor: 'Gewichtsverlauf und Körperform' },
+    { age: 'Älteres Tier', offer: 'Bei Bedarf kleiner geschnittenes Futter', focus: 'Erreichbare Schalen', monitor: 'Kauen, Beweglichkeit und Gewicht' },
   ],
   en: [
-    { age: '0–3 months', frequency: '2–3× daily', ratio: '80% insect / 20% plant', preySize: 'Pinhead – 3 mm' },
-    { age: '3–6 months', frequency: '2× daily', ratio: '60% insect / 40% plant', preySize: '3–6 mm' },
-    { age: '6–12 months', frequency: '1× daily', ratio: '40% insect / 60% plant', preySize: '6–10 mm' },
-    { age: '12–18 months', frequency: '5–6× weekly', ratio: '30% insect / 70% plant', preySize: '10–15 mm' },
-    { age: 'Adult (18+ mo)', frequency: '4–5× weekly', ratio: '20% insect / 80% plant', preySize: '15–20 mm' },
-    { age: 'Senior (24+ mo)', frequency: '3× weekly', ratio: '10% insect / 90% plant', preySize: '15–20 mm' },
+    { age: 'Juvenile', offer: 'Fresh greens and small feeders daily', focus: 'Manageable prey', monitor: 'Growth and ease of eating' },
+    { age: 'Growing', offer: 'Rotate several leafy greens', focus: 'Gradually increase plant matter', monitor: 'Which leaves are eaten?' },
+    { age: 'Adult', offer: 'Greens as a base, portioned insects', focus: 'Adjust portions to activity', monitor: 'Weight trend and body shape' },
+    { age: 'Older adult', offer: 'Smaller pieces if needed', focus: 'Accessible dishes', monitor: 'Chewing, mobility and weight' },
   ],
 }
 

@@ -51,14 +51,14 @@ const behaviorsData: Record<Language, BehaviorItem[]> = {
       description: 'Tiefe Scharrbewegungen mit Vorderbeinen; Weibchen legen Eier in selbst gegrabene Höhlen, Männchen buddeln sich bei Hitze ein.',
     },
     {
-      name: 'Brumation (Winterstarre)',
+      name: 'Winterruhe (Brumation)',
       trigger: 'Jahreszeit, sinkende Temperaturen, verkürztes Licht',
-      description: 'Aktivität und Futteraufnahme sinken drastisch über 4–12 Wochen. Nicht alle Tiere brumieren — bei optimaler Haltung oft ausbleibend.',
+      description: 'Dauer und Ausprägung variieren. Unerwartete Schwäche und Gewichtsverlust tierärztlich abklären lassen.',
     },
     {
       name: 'Stapeln (Social stacking)',
       trigger: 'Klimatisch bedingt, Dominanz',
-      description: 'Tiere liegen übereinander, um den besten Sonnenplatz zu sichern. Unteres Tier = untergeordnet. Nicht als Zuneigung fehlinterpretieren.',
+      description: 'Tiere liegen übereinander, um den besten Sonnenplatz zu sichern. Das untere Tier erhält dabei weniger Licht und Wärme. Nicht als Zuneigung fehlinterpretieren.',
     },
   ],
   en: [
@@ -100,12 +100,12 @@ const behaviorsData: Record<Language, BehaviorItem[]> = {
     {
       name: 'Brumation (Winter cooling)',
       trigger: 'Season, dropping temperatures, shortened photoperiod',
-      description: 'Activity and feeding drop drastically over 4–12 weeks. Not all animals brumate – often absent under optimal conditions.',
+      description: 'Duration and intensity vary. Unexpected weakness and weight loss need veterinary assessment.',
     },
     {
       name: 'Stacking (Social stacking)',
       trigger: 'Climate, dominance',
-      description: 'Animals pile up to secure the best basking spot. Lower animal = subordinate. Do not misinterpret as affection.',
+      description: 'Animals pile up to secure the best basking spot. The lower animal receives less light and heat. Do not misinterpret as affection.',
     },
   ],
 }

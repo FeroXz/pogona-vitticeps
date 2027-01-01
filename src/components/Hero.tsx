@@ -50,8 +50,8 @@ export function Hero({ onNavigate }: HeroProps) {
 
             <p className="mt-6 text-body-lg text-muted-foreground max-w-[46ch] leading-[1.62]">
               {isDe
-                ? "Ein wissenschaftlich fundierter digitaler Feldführer zur bekanntesten Agame Australiens — mit Fokus auf Systematik, Lebensraum, Thermobiologie, Ernährung und artgerechte Haltung."
-                : "An evidence-based digital field guide to Australia's iconic arid-zone agamid — covering systematics, natural history, thermal biology, nutrition, and responsible husbandry."}
+                ? "Warum wird der Bart manchmal schwarz? Wie findet die Bartagame in der Hitze Australiens den richtigen Platz? Dieser Feldführer verbindet Beobachtungen aus der Natur mit praktischen Hinweisen zu Futter, Terrarium und Gesundheit."
+                : "Why does the beard sometimes turn black? How does a dragon find the right spot in the Australian heat? This field guide connects observations from the wild with practical guidance on feeding, housing and health."}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-5">

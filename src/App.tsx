@@ -60,7 +60,10 @@ function AppContent() {
       <main id="main-content">
         <Hero onNavigate={navigateToSection} />
         <TaxonomyCard />
-        <InfoSections activeTab={activeInfoTab} onTabChange={setActiveInfoTab} />
+        <InfoSections activeTab={activeInfoTab} onTabChange={(tab) => {
+          setActiveInfoTab(tab)
+          window.history.replaceState(null, "", `#${tab}`)
+        }} />
         <CareGuide />
         <ConservationStatus />
       </main>

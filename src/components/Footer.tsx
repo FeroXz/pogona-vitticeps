@@ -12,16 +12,16 @@ interface FooterProps {
 const CURRENT_YEAR = new Date().getFullYear()
 
 const legalNotes = [
-  "Meldevorschrift: Haltung beim Landesamt anzeigen",
+  "§ 2 TierSchG beachten",
   "Herkunftsnachweis (CB) dauerhaft aufbewahren",
-  "Sachkundenachweis je nach Bundesland prüfen",
+  "Versorgung bei Abwesenheit sicherstellen",
   "Reptilienkundigen Tierarzt vor Anschaffung finden",
 ] as const
 
 const legalNotesEn = [
-  "Registration: Notify state authority (check German state rules)",
+  "Review section 2 of the German Animal Welfare Act",
   "Keep captive-bred (CB) proof of origin permanently",
-  "Verify competence certificate requirements by state",
+  "Arrange care during absences",
   "Locate a qualified reptile veterinarian prior to purchase",
 ] as const
 
@@ -51,7 +51,7 @@ export function Footer({ onNavigate }: FooterProps) {
       ]
 
   const references = [
-    { label: "DGHT AG Bartagamen", href: "https://www.dght.de" },
+    { label: "§ 2 TierSchG", href: "https://www.gesetze-im-internet.de/tierschg/__2.html" },
     { label: "IUCN Red List", href: "https://www.iucnredlist.org" },
     { label: "CITES Species Database", href: "https://cites.org" },
     { label: isDe ? "Reptilien-Tierärzte (ARAV)" : "ARAV Reptile Vet Directory", href: "https://www.arav.org" },
