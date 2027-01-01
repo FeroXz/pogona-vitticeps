@@ -36,6 +36,7 @@ const enclosureSpecsData: Record<Language, EnclosureSpec[]> = {
     { label: 'Gruppe (1.2)', value: '≥ 200 × 100 × 100 cm', note: 'Mehrere getrennte Sonnenplätze nötig' },
     { label: 'Substrathöhe', value: '10–15 cm', note: 'Zum Graben und Höhlenbau' },
     { label: 'Belüftung', value: 'Querlüftung (Front + Deckel)', note: 'Beugt Atemwegsinfekten vor' },
+    { label: 'Grundfläche', value: 'Minimum 1,2 m² für 1 Tier', note: 'Längs- und Quermaße beachten' },
   ],
   en: [
     { label: 'Minimum (1 adult)', value: '150 × 80 × 80 cm (L×W×H)', note: 'Absolute minimum' },
@@ -43,6 +44,7 @@ const enclosureSpecsData: Record<Language, EnclosureSpec[]> = {
     { label: 'Pair / Trio (1.2)', value: '≥ 200 × 100 × 100 cm', note: 'Multiple basking zones' },
     { label: 'Substrate depth', value: '10–15 cm', note: 'For digging/burrowing' },
     { label: 'Ventilation', value: 'Cross-flow (mesh front + top)', note: 'Prevents respiratory issues' },
+    { label: 'Floor area', value: 'Minimum 1.2 m² for 1 adult', note: 'Consider both dimensions' },
   ],
 }
 
@@ -164,6 +166,8 @@ const furnitureData: Record<Language, FurnitureItem[]> = {
     { item: 'Kletteräste', spec: 'Rebholz, Manzanita, Korkäste', purpose: 'Bewegung & Enrichment' },
     { item: 'Wasserschale', spec: 'Flache, schwere Keramikschale', purpose: 'Trinken und kurzes Baden' },
     { item: 'Futterschale', spec: 'Flacher Rand für Grünfutter', purpose: 'Vermeidet Substrataufnahme' },
+    { item: 'Rückwand', spec: 'Korkrinde oder Felsstruktur', purpose: 'Naturnaher Hintergrund & Klettern' },
+    { item: 'Wasserstelle', spec: 'Flache Schale mit Ausstiegshilfe', purpose: 'Hydration & Baden' },
   ],
   en: [
     { item: 'Basking platform', spec: 'Flat stone (slate/flagstone) under heat', purpose: 'Belly heat absorption' },
@@ -174,6 +178,8 @@ const furnitureData: Record<Language, FurnitureItem[]> = {
     { item: 'Climbing branches', spec: 'Grapevine, manzanita, cork', purpose: 'Exercise, enrichment' },
     { item: 'Water bowl', spec: 'Shallow, heavy ceramic', purpose: 'Drinking, soaking' },
     { item: 'Feeding dish', spec: 'Low-profile for greens', purpose: 'Prevents substrate ingestion' },
+    { item: 'Backboard', spec: 'Cork bark or rock texture', purpose: 'Naturalistic backdrop + climbing' },
+    { item: 'Water station', spec: 'Shallow bowl with exit ramp', purpose: 'Hydration + soaking' },
   ],
 }
 
@@ -189,6 +195,8 @@ const dosAndDontsData: Record<Language, { do: string[]; dont: string[] }> = {
       'Feuchtbox anbieten und regelmäßig kontrollieren',
       'Neuzugänge mindestens 60 Tage unter Quarantäne stellen',
       'Jährliche Kotprobe / Tierarzt-Check durchführen',
+      'UVB-Abstand regelmäßig prüfen und einhalten',
+      'Sonnenterrasse mit auslauframpe anbieten',
     ],
     dont: [
       'Kompakt-/Spiral-UVB-Lampen nutzen (zu geringe Leistung)',
@@ -200,6 +208,8 @@ const dosAndDontsData: Record<Language, { do: string[]; dont: string[] }> = {
       'Während der Häutung Haut abziehen oder unnötig stören',
       'Wildfänge kaufen (illegal, stark parasitiert)',
       'Nachtabsenkung vernachlässigen (stört Biorhythmus)',
+      'Kein Morgenlicht sofort auf volle Leistung schalten',
+      'Nicht während der Ruhephase füttern',
     ],
   },
   en: {
@@ -213,6 +223,8 @@ const dosAndDontsData: Record<Language, { do: string[]; dont: string[] }> = {
       'Offer humid hide + weekly soaks',
       'Quarantine new arrivals 60 days',
       'Annual fecal PCR + vet check',
+      'Check and maintain UVB distance regularly',
+      'Offer basking terrace with exit ramp',
     ],
     dont: [
       'Use compact/coil UVB — insufficient output',
@@ -224,6 +236,8 @@ const dosAndDontsData: Record<Language, { do: string[]; dont: string[] }> = {
       'Handle during shed — damages new skin',
       'Buy wild-caught — illegal, parasitized',
       'Neglect night drop — circadian disruption',
+      'Full-power lights immediately at dawn',
+      'Feed during rest phase',
     ],
   },
 }
@@ -235,6 +249,9 @@ const legalDEData: Record<Language, string[]> = {
     'Sachkunde: In manchen Bundesländern erforderlich (z. B. NRW, Bayern prüfen)',
     'Tierarzt: Reptilienkundigen Fachtierarzt VOR der Anschaffung suchen',
     'Urlaubsvertretung: Tägliche Versorgung sicherstellen (kein „Wochenende allein“)',
+    'Artenschutz: Nicht unter Artenschutz (Anhang D EU), aber lokale Regeln beachten',
+    'Verkauf/Kauf: Nur von registrierten Züchtern (CB), keine Wildfänge',
+    'Transport: Sicherer Behälter mit Belüftung & Temperaturpuffer',
   ],
   en: [
     'Registration: Report keeping to the local authority (check state rules in Germany)',
@@ -242,6 +259,9 @@ const legalDEData: Record<Language, string[]> = {
     'Competence certificate: Required in certain German federal states',
     'Veterinarian: Locate a reptile specialist BEFORE acquiring the animal',
     'Holiday care: Arrange daily supervision (never leave unattended over a weekend)',
+    'Species protection: Not under EU Appendix D, but follow local rules',
+    'Sales/Buying: Only from registered breeders (CB), no wild-caught',
+    'Transport: Secure container with ventilation & temperature buffering',
   ],
 }
 

@@ -43,6 +43,14 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
       name: 'Haut & Häutung',
       detail: 'Verhornte Schuppenhaut. Jungtiere häuten sich alle 2–4 Wochen am Stück, Adulte abschnittsweise. Eine Feuchtbox unterstützt die problemlose Häutung.',
     },
+    {
+      name: 'Augenlider',
+      detail: 'Bewegliche Augenlider mit durchsichtiger Schutzkappe (Spectacle). Feuchtigkeit hält die Augen feucht; beim Häufen können sich Reste bilden.',
+    },
+    {
+      name: 'Ohrdrüse',
+      detail: 'Oberflächliche Ohröffnungen ohne Augenlider. Hinweis auf gute Luftfeuchtigkeit achten – zu trocken führt zu Schuppenbildung.',
+    },
   ],
   en: [
     {
@@ -69,6 +77,14 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
       name: 'Skin & shedding',
       detail: 'Keratinized scales. Juveniles shed whole-body every 2–4 weeks; adults shed in patches. Humidity critical for clean shed.',
     },
+    {
+      name: 'Eyelids',
+      detail: 'Movable eyelids with transparent spectacle. Retains moisture; shed remnants can adhere during ecdysis.',
+    },
+    {
+      name: 'Ear canal',
+      detail: 'Open ear slits without lids. Low humidity causes canal scaling; avoid deep substrate near head.',
+    },
   ],
 }
 
@@ -80,6 +96,8 @@ const reproductionData: Record<Language, LabelValue[]> = {
     { label: 'Inkubation', value: '55–75 Tage bei 28–31 °C' },
     { label: 'Temperaturabhängiges Geschlecht', value: 'Männchen bei 26–30 °C, Weibchen bei 31–33 °C' },
     { label: 'Schlüpflingsgröße', value: '8–10 cm KRL, 2–3 g' },
+    { label: 'Nestbau', value: 'Selbst gegrabene Mulden im Sand' },
+    { label: 'Besondere Merkmale', value: 'TSD-Muster bestimmt Geschlecht; Weibchen leichter, Männchen stärker' },
   ],
   en: [
     { label: 'Sexual maturity', value: '12–18 months (SVL ~20 cm)' },
@@ -88,6 +106,8 @@ const reproductionData: Record<Language, LabelValue[]> = {
     { label: 'Incubation', value: '55–75 days at 28–31 °C' },
     { label: 'TSD pattern', value: 'Male at 26–30 °C, female at 31–33 °C' },
     { label: 'Hatchling size', value: '8–10 cm SVL, 2–3 g' },
+    { label: 'Nesting behavior', value: 'Self-dug sand depressions' },
+    { label: 'Key feature', value: 'TSD pattern determines sex; females lighter, males sturdier' },
   ],
 }
 
@@ -129,6 +149,18 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       signs: 'Haftende Hautreste, abgeschnürte Schwanzspitze oder Zehen',
       prevention: 'Feuchtbox, Äste/Steine zum Scheuern, gute Flüssigkeitsversorgung',
     },
+    {
+      name: 'Schuppenfäule (Scale rot)',
+      cause: 'Dauerhafte Feuchtigkeit, schlechte Belüftung, offene Wunden',
+      signs: 'Schwarze, weiche Hautstellen, unangenehmer Geruch, progressive Ausbreitung',
+      prevention: 'Trockene Rückzugsareale, optimale Belüftung, Wunden früh behandeln',
+    },
+    {
+      name: 'Gelbliche Pilzkrankheit (Yellow fungus disease)',
+      cause: 'Pilzinfektion (Fusarium spp.), offene Wunden, Stress',
+      signs: 'Gelblich-braune Beläge, schuppenartiges Abheben, tiefe Läsionen',
+      prevention: 'Saubere Terrarienhygiene, Wunden desinfizieren, Antimykotika bei Auftreten',
+    },
   ],
   en: [
     {
@@ -166,6 +198,18 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       cause: 'Low humidity, no rough surfaces, MBD',
       signs: 'Retained eyecaps, tail tip constriction, digit loss',
       prevention: 'Humid hide, climbing branches, hydration',
+    },
+    {
+      name: 'Scale rot',
+      cause: 'Constant moisture, poor ventilation, open wounds',
+      signs: 'Black, soft skin patches, foul odor, spreading lesions',
+      prevention: 'Dry retreats, optimal airflow, early wound treatment',
+    },
+    {
+      name: 'Yellow fungus disease',
+      cause: 'Fungal infection (Fusarium spp.), open wounds, stress',
+      signs: 'Yellow-brown plaques, scaling exfoliation, deep sores',
+      prevention: 'Strict terrarium hygiene, disinfect wounds, antifungals if present',
     },
   ],
 }

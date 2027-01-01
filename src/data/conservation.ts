@@ -42,6 +42,9 @@ const threatsData: Record<Language, Array<{ threat: string; severity: string; de
     { threat: 'Straßenverkehr', severity: 'Gering', detail: 'Tiere sonnen sich auf warmem Asphalt' },
     { threat: 'Eingeschleppte Räuber', severity: 'Gering', detail: 'Verwilderte Katzen und Füchse im Umfeld von Siedlungen' },
     { threat: 'Lebensraumverlust', severity: 'Gering', detail: 'Landwirtschaftliche Ausdehnung an den Arealrändern' },
+    { threat: 'Buschbrände', severity: 'Mittel', detail: 'Zunehmende Häufigkeit & Intensität zerstören Habitate & Beutetiere' },
+    { threat: 'Infektionskrankheiten', severity: 'Gering–Mittel', detail: 'Adenovirus, Chlamydien, Mykoplasmen in Wildpopulationen' },
+    { threat: 'Überweidung', severity: 'Gering', detail: 'Verringert Pflanzendeckung & Insektenbiomasse in Randarealen' },
   ],
   en: [
     { threat: 'Climate change', severity: 'Medium', detail: 'Increased heatwave frequency, range contraction' },
@@ -49,6 +52,8 @@ const threatsData: Record<Language, Array<{ threat: string; severity: string; de
     { threat: 'Road mortality', severity: 'Low', detail: 'Basking on warm asphalt' },
     { threat: 'Feral predators', severity: 'Low', detail: 'Cats, foxes in peri-urban areas' },
     { threat: 'Habitat fragmentation', severity: 'Low', detail: 'Agricultural expansion at range margins' },
+    { threat: 'Wildfire / Brush fire', severity: 'Medium', detail: 'Increasing in Australia; destroys ground-nesting sites and prey' },
+    { threat: 'Disease outbreaks (chlamydia, mycoplasma)', severity: 'Medium', detail: 'Can spread via captive breeding or transport' },
   ],
 }
 
@@ -76,6 +81,16 @@ const researchProjectsData: Record<
       title: 'Schutzmaßnahmen im Straßenverkehr',
       institution: 'Staatliche Verkehrsbehörden',
       focus: 'Unterführungen und Beschilderung an Sonnenplätzen',
+    },
+    {
+      title: 'UVB- und Vitamin-D-Forschung',
+      institution: 'University of Sydney / Taronga Zoo',
+      focus: 'Syntheseweg und optimale Lampenabstände für Nachzuchten',
+    },
+    {
+      title: 'Mikrobiomstudien',
+      institution: 'Macquarie University',
+      focus: 'Darmflora wilder vs. gezüchteter Tiere',
     },
   ],
   en: [
@@ -110,6 +125,8 @@ const howToHelpData: Record<Language, string[]> = {
     'Straßenquerungshilfen in Naturschutz- und Bauprojekten fördern',
     'Bei koordinierten Zucht- und Dokumentationsprogrammen mitwirken',
     'Neue Halter über wissenschaftlich fundierte Haltung aufklären',
+    'Rehabilitationszentren unterstützen und an lokale Herpetologen vermitteln',
+    'Dokumentations- und Kartierungsprojekte aktiv unterstützen',
   ],
   en: [
     'Purchase only captive-bred (CB) from verified breeders',
@@ -118,6 +135,8 @@ const howToHelpData: Record<Language, string[]> = {
     'Advocate for road mitigation in development plans',
     'Participate in coordinated breeding programs',
     'Educate new keepers on evidence-based husbandry',
+    'Collaborate with local herpetology groups and rescue centers',
+    'Contribute to mapping and documentation initiatives',
   ],
 }
 
@@ -131,6 +150,8 @@ const purchasingChecklistData: Record<Language, string[]> = {
     'Klare Augen, saubere Kloake, wache Haltung, keine Hautreste',
     'Keine Milben (unter Schuppen, an Kloake und Augen prüfen)',
     'Schriftlicher Kaufvertrag mit Züchterdaten',
+    'Gelegegröße und Geschlechtsbestimmung verifizieren (KRL, Temperaturbedingungung)',
+    'Augen, Kloake und Haut auf Flecken/Reste im Kaufvertrag prüfen',
   ],
   en: [
     'CB (captive bred) — never WC (wild caught) or CH (captive hatched)',
@@ -141,6 +162,8 @@ const purchasingChecklistData: Record<Language, string[]> = {
     'Clear eyes, clean vent, alert posture, no retained shed',
     'No mites (check under scales, vent, eyes)',
     'Written contract with breeder details',
+    'Verify clutch size and sex determination (SVL, TSD)',
+    'Confirm eyes, vent and skin condition in contract',
   ],
 }
 

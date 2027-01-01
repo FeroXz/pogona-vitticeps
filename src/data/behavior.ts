@@ -45,6 +45,21 @@ const behaviorsData: Record<Language, BehaviorItem[]> = {
       trigger: 'Aufmerksamkeit, Jagd, Balz',
       description: 'Schwanz wird in lockerer Kurve angehoben — Zeichen von Wachsamkeit, nicht Aggression.',
     },
+    {
+      name: 'Graben',
+      trigger: 'Eiablage, Brumation, Thermoregulation',
+      description: 'Tiefe Scharrbewegungen mit Vorderbeinen; Weibchen legen Eier in selbst gegrabene Höhlen, Männchen buddeln sich bei Hitze ein.',
+    },
+    {
+      name: 'Brumation (Winterstarre)',
+      trigger: 'Jahreszeit, sinkende Temperaturen, verkürztes Licht',
+      description: 'Aktivität und Futteraufnahme sinken drastisch über 4–12 Wochen. Nicht alle Tiere brumieren — bei optimaler Haltung oft ausbleibend.',
+    },
+    {
+      name: 'Stapeln (Social stacking)',
+      trigger: 'Klimatisch bedingt, Dominanz',
+      description: 'Tiere liegen übereinander, um den besten Sonnenplatz zu sichern. Unteres Tier = untergeordnet. Nicht als Zuneigung fehlinterpretieren.',
+    },
   ],
   en: [
     {
@@ -77,6 +92,21 @@ const behaviorsData: Record<Language, BehaviorItem[]> = {
       trigger: 'Alertness, hunting, courtship',
       description: 'Tail raised in loose spiral. Indicates engagement, not aggression.',
     },
+    {
+      name: 'Digging',
+      trigger: 'Egg-laying, brumation, thermoregulation',
+      description: 'Deep scratching motions with forelimbs; females dig burrows to lay eggs, males burrow for heat.',
+    },
+    {
+      name: 'Brumation (Winter cooling)',
+      trigger: 'Season, dropping temperatures, shortened photoperiod',
+      description: 'Activity and feeding drop drastically over 4–12 weeks. Not all animals brumate – often absent under optimal conditions.',
+    },
+    {
+      name: 'Stacking (Social stacking)',
+      trigger: 'Climate, dominance',
+      description: 'Animals pile up to secure the best basking spot. Lower animal = subordinate. Do not misinterpret as affection.',
+    },
   ],
 }
 
@@ -107,6 +137,9 @@ const stressSignalsData: Record<Language, { acute: string[]; chronic: string[] }
       'Schwanzschlagen / Abwehrbewegung',
       'Fluchtreflex in ein Versteck',
       'Kloakenentleerung',
+      'Verweigerung des Sonnenplatzes',
+      'Schnelle, flache Atmung (Tachypnoe)',
+      'Unkontrollierter Sturz / Kollaps',
     ],
     chronic: [
       'Futterverweigerung > 7 Tage',
@@ -115,6 +148,9 @@ const stressSignalsData: Record<Language, { acute: string[]; chronic: string[] }
       'Glassurfen (stereotypes Kratzen an der Scheibe)',
       'Verstopfung / Häutungsprobleme',
       'Geschwächtes Immunsystem → Infektionen',
+      'Kontinuierliche Aggression gegenüber Artgenossen',
+      'Lethargie / chronische Bewegungsarmut',
+      'Übermäßiges Kratzen oder Selbstverletzung',
     ],
   },
   en: {
@@ -124,6 +160,9 @@ const stressSignalsData: Record<Language, { acute: string[]; chronic: string[] }
       'Tail whip / thrash',
       'Flight response (bolt to hide)',
       'Cloacal discharge',
+      'Refusal of basking spot',
+      'Rapid, shallow breathing (tachypnoea)',
+      'Uncontrolled stumble / collapse',
     ],
     chronic: [
       'Anorexia > 7 days',
@@ -132,6 +171,9 @@ const stressSignalsData: Record<Language, { acute: string[]; chronic: string[] }
       'Glass surfing (repetitive pacing)',
       'Impaction / retained shed',
       'Immunosuppression → infection',
+      'Chronic aggression toward conspecifics',
+      'Lethargy / persistent inactivity',
+      'Excessive scratching or self-mutilation',
     ],
   },
 }
