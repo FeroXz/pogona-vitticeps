@@ -44,6 +44,8 @@ const plantFoodsData: Record<Language, string[]> = {
     'Weinblätter',
     'Opuntienblätter (stachellos)',
     'Kaktusfeige',
+    'Kohlrabi',
+    'Pastinake',
   ],
   en: [
     'Dandelion (leaf & flower)',
@@ -69,6 +71,8 @@ const plantFoodsData: Record<Language, string[]> = {
     'Grape vine leaves',
     'Opuntia pads (spineless)',
     'Prickly pear fruit',
+    'Kohlrabi',
+    'Pastinake',
   ],
 }
 
@@ -85,6 +89,7 @@ const animalFoodsData: Record<Language, AnimalFood[]> = {
     { name: 'Mehlwürmer', staple: false, notes: 'Für Jungtiere meiden — Verstopfungsrisiko' },
     { name: 'Wachsmaden', staple: false, notes: 'Seltenes Leckerli — sehr hoher Fettgehalt' },
     { name: 'Butterwürmer', staple: false, notes: 'Gelegentlich — viel Kalzium, aber fettreich' },
+    { name: 'Kalziumwürmer', staple: false, notes: 'Seltenes Leckerli' },
   ],
   en: [
     { name: 'Dubia roaches', staple: true, notes: 'Ideal staple, easy to gut-load' },
@@ -98,6 +103,7 @@ const animalFoodsData: Record<Language, AnimalFood[]> = {
     { name: 'Mealworms', staple: false, notes: 'Avoid for juveniles — impaction risk' },
     { name: 'Waxworms', staple: false, notes: 'Treat only — very high fat' },
     { name: 'Butterworms', staple: false, notes: 'Treat — good Ca but high fat' },
+    { name: 'Calcium worms', staple: false, notes: 'Rare treat' },
   ],
 }
 
@@ -123,6 +129,7 @@ const feedingScheduleData: Record<Language, FeedingRow[]> = {
     { age: '6–12 Monate', frequency: '1× täglich', ratio: '40 % Insekten / 60 % Pflanzen', preySize: '6–10 mm' },
     { age: '12–18 Monate', frequency: '5–6× pro Woche', ratio: '30 % Insekten / 70 % Pflanzen', preySize: '10–15 mm' },
     { age: 'Adult (18+ Mo.)', frequency: '4–5× pro Woche', ratio: '20 % Insekten / 80 % Pflanzen', preySize: '15–20 mm' },
+    { age: 'Senior (24+ Mo.)', frequency: '3× pro Woche', ratio: '10 % Insekten / 90 % Pflanzen', preySize: '15–20 mm' },
   ],
   en: [
     { age: '0–3 months', frequency: '2–3× daily', ratio: '80% insect / 20% plant', preySize: 'Pinhead – 3 mm' },
@@ -130,6 +137,7 @@ const feedingScheduleData: Record<Language, FeedingRow[]> = {
     { age: '6–12 months', frequency: '1× daily', ratio: '40% insect / 60% plant', preySize: '6–10 mm' },
     { age: '12–18 months', frequency: '5–6× weekly', ratio: '30% insect / 70% plant', preySize: '10–15 mm' },
     { age: 'Adult (18+ mo)', frequency: '4–5× weekly', ratio: '20% insect / 80% plant', preySize: '15–20 mm' },
+    { age: 'Senior (24+ mo)', frequency: '3× weekly', ratio: '10% insect / 90% plant', preySize: '15–20 mm' },
   ],
 }
 
@@ -144,6 +152,8 @@ const toxicFoodsData: Record<Language, string[]> = {
     'Eisbergsalat (kaum Nährwert)',
     'Glühwürmchen / Leuchtkäfer (tödlich)',
     'Wildinsekten (Pestizide / Parasiten)',
+    'Kaffee / Koffein',
+    'Alkohol',
   ],
   en: [
     'Avocado',
@@ -155,6 +165,8 @@ const toxicFoodsData: Record<Language, string[]> = {
     'Lettuce (iceberg — no nutrition)',
     'Fireflies / lightning bugs (toxic)',
     'Wild-caught insects (pesticides/parasites)',
+    'Coffee / caffeine',
+    'Alcohol',
   ],
 }
 
