@@ -1,7 +1,8 @@
 "use client"
 
-import { taxonomy, quickFacts, temperatureZones } from "@/data/taxonomy"
+import { getTaxonomyData } from "@/data/taxonomy"
 import { useReveal } from "@/hooks/useReveal"
+import { useLanguage } from "@/i18n/language-provider"
 
 const THERMAL_MIN = 15
 const THERMAL_MAX = 48
@@ -10,15 +11,17 @@ function pct(temp: number) {
   return ((temp - THERMAL_MIN) / (THERMAL_MAX - THERMAL_MIN)) * 100
 }
 
-const thermalBands = [
-  { label: "Night drop", range: "18–22 °C", from: 18, to: 22, color: "bg-forest/65" },
-  { label: "Cool zone", range: "24–28 °C", from: 24, to: 28, color: "bg-forest/40" },
-  { label: "Warm air", range: "35–38 °C", from: 35, to: 38, color: "bg-ochre/75" },
-  { label: "Basking", range: "40–45 °C", from: 40, to: 45, color: "bg-accent" },
-] as const
-
 export function TaxonomyCard() {
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
+  const { lang, isDe } = useLanguage()
+  const { taxonomy, quickFacts, temperatureZones } = getTaxonomyData(lang)
+
+  const thermalBands = [
+    { label: isDe ? "Nachtabsenkung" : "Night drop", range: "18–22 °C", from: 18, to: 22, color: "bg-forest/65" },
+    { label: isDe ? "Kühle Zone" : "Cool zone", range: "24–28 °C", from: 24, to: 28, color: "bg-forest/40" },
+    { label: isDe ? "Warme Zone" : "Warm air", range: "35–38 °C", from: 35, to: 38, color: "bg-ochre/75" },
+    { label: isDe ? "Sonnenplatz" : "Basking", range: "40–45 °C", from: 40, to: 45, color: "bg-accent" },
+  ]
 
   return (
     <section
@@ -29,14 +32,17 @@ export function TaxonomyCard() {
       <div className="editorial-container">
         <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-14">
           <div className="lg:col-span-7">
-            <p className="folio-kicker mb-3">01 · Systematics</p>
+            <p className="folio-kicker mb-3">
+              {isDe ? "01 · Systematik" : "01 · Systematics"}
+            </p>
             <h2 className="font-serif text-display-md text-foreground font-normal">
-              Taxonomy &amp; Thermal Profile
+              {isDe ? "Taxonomie & Temperaturprofil" : "Taxonomy & Thermal Profile"}
             </h2>
           </div>
           <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
-            Formal classification within Agamidae alongside the core thermal gradient
-            required for physiological homeostasis in captivity.
+            {isDe
+              ? "Wissenschaftliche Einordnung innerhalb der Agamen sowie der zentrale Temperaturgradient für eine stabile Physiologie in der Haltung."
+              : "Formal classification within Agamidae alongside the core thermal gradient required for physiological homeostasis in captivity."}
           </p>
         </header>
 
@@ -44,7 +50,7 @@ export function TaxonomyCard() {
           {/* Taxonomic Ledger */}
           <div className="lg:col-span-7">
             <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
-              Taxonomic Hierarchy
+              {isDe ? "Taxonomische Einordnung" : "Taxonomic Hierarchy"}
             </h3>
             <dl className="divide-y divide-border/80">
               {taxonomy.map((item, idx) => {
@@ -77,13 +83,15 @@ export function TaxonomyCard() {
             {/* Thermal Gradient Visualization */}
             <div className="mt-12 pt-8 border-t border-border">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
-                <h3 className="folio-kicker">Thermal Gradient Scale (°C)</h3>
+                <h3 className="folio-kicker">
+                  {isDe ? "Temperaturgradient-Skala (°C)" : "Thermal Gradient Scale (°C)"}
+                </h3>
                 <span className="font-mono text-[11px] text-muted-foreground tabular">
                   15 °C — 48 °C
                 </span>
               </div>
 
-              <div className="relative h-8 w-full bg-surface-warm rounded-tight border border-border overflow-hidden">
+              <div className="relative h-8 w-full bg-surface rounded-tight border border-border overflow-hidden">
                 {thermalBands.map((band) => (
                   <div
                     key={band.label}
@@ -142,7 +150,7 @@ export function TaxonomyCard() {
           {/* Quick Facts Column */}
           <aside className="lg:col-span-5 lg:border-l lg:border-border lg:pl-10">
             <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
-              Species Profile
+              {isDe ? "Art-Steckbrief" : "Species Profile"}
             </h3>
             <dl className="divide-y divide-border/80">
               {quickFacts.map((fact) => (

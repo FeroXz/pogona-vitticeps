@@ -3,8 +3,9 @@
 import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Check, X } from "lucide-react"
-import { enclosureSpecs, lightingSpecs, substrateOptions, furniture, dosAndDonts, legalDE } from "@/data/care"
+import { getCareData } from "@/data/care"
 import { useReveal } from "@/hooks/useReveal"
+import { useLanguage } from "@/i18n/language-provider"
 
 interface SpecRow {
   title: string
@@ -13,93 +14,95 @@ interface SpecRow {
   note?: string
 }
 
-const careColumns: Array<{
-  key: string
-  index: string
-  label: string
-  subtitle: string
-  specs: SpecRow[]
-  detailsId: string
-  detailsTitle: string
-  detailsContent: React.ReactNode
-}> = [
-  {
-    key: "enclosure",
-    index: "A",
-    label: "Enclosure",
-    subtitle: "Dimensions, structure, and ventilation",
-    specs: enclosureSpecs.map((item) => ({
-      title: item.label,
-      value: item.value,
-      note: item.note,
-    })),
-    detailsId: "enclosure-details",
-    detailsTitle: "Setup notes",
-    detailsContent: (
-      <div className="space-y-2 text-body-sm">
-        <p><strong className="text-foreground">Rear wall:</strong> 3D background (cork, foam-cement) for climbing enrichment.</p>
-        <p><strong className="text-foreground">Substrate:</strong> Sand-loam (70/30) or Excavator clay, 10–15 cm depth for burrowing.</p>
-        <p><strong className="text-foreground">Basking platform:</strong> Flat stone (slate/flagstone) under heat lamp — surface 40–45 °C.</p>
-        <p><strong className="text-foreground">UVB perch:</strong> Branch or cork tube at manufacturer-specified distance (30–40 cm).</p>
-        <p><strong className="text-foreground">Hides:</strong> Minimum two (warm and cool), plus a humid hide with damp sphagnum.</p>
-        <p><strong className="text-foreground">Water &amp; feeding:</strong> Shallow ceramic bowl changed daily; low dish for greens.</p>
-      </div>
-    ),
-  },
-  {
-    key: "lighting",
-    index: "B",
-    label: "Lighting & Heating",
-    subtitle: "UVB output, heat, and photoperiod",
-    specs: lightingSpecs.map((item) => ({
-      title: item.component,
-      value: item.spec,
-      meta: [
-        item.distance ? `Distance: ${item.distance}` : "",
-        item.replacement ? `Replace: ${item.replacement}` : "",
-        item.schedule ? `Schedule: ${item.schedule}` : "",
-        item.control ? `Control: ${item.control}` : "",
-      ].filter(Boolean),
-      note: item.note || item.purpose || undefined,
-    })),
-    detailsId: "lighting-details",
-    detailsTitle: "Technical notes",
-    detailsContent: (
-      <div className="space-y-2 text-body-sm">
-        <p><strong className="text-foreground">UVB:</strong> T5 HO tubes only — compact/coil bulbs provide insufficient output.</p>
-        <p><strong className="text-foreground">Recommended:</strong> Arcadia ProT5 12% Desert or ZooMed ReptiSun 10.0 T5 HO.</p>
-        <p><strong className="text-foreground">Replacement:</strong> Every 12 months — UV output degrades invisibly.</p>
-        <p><strong className="text-foreground">Control:</strong> Dimming thermostat for basking lamp; digital timer for photoperiod.</p>
-        <p><strong className="text-foreground">Measurement:</strong> IR thermometer for surface temps; probe for air temps.</p>
-      </div>
-    ),
-  },
-  {
-    key: "humidity",
-    index: "C",
-    label: "Humidity & Hygiene",
-    subtitle: "Moisture, shedding, and maintenance",
-    specs: [
-      { title: "Day RH", value: "30–40%", note: "Cross-ventilation prevents stagnation" },
-      { title: "Night RH", value: "50–60%", note: "Natural rise as temperatures cool" },
-      { title: "Humid hide", value: "Always available", note: "Damp sphagnum moss for clean shedding" },
-      { title: "Soaking", value: "1–2× weekly, lukewarm", note: "Supports hydration and shedding" },
-    ],
-    detailsId: "hygiene-details",
-    detailsTitle: "Hygiene schedule",
-    detailsContent: (
-      <dl className="space-y-2 text-body-sm">
-        <div><dt className="inline font-semibold text-foreground">Daily: </dt><dd className="inline">Remove feces, refresh water, clear uneaten greens.</dd></div>
-        <div><dt className="inline font-semibold text-foreground">Weekly: </dt><dd className="inline">Clean water bowl, wipe glass, re-moisten humid hide.</dd></div>
-        <div><dt className="inline font-semibold text-foreground">Monthly: </dt><dd className="inline">Spot-clean substrate, inspect decor, verify thermal gradient.</dd></div>
-        <div><dt className="inline font-semibold text-foreground">Annually: </dt><dd className="inline">Full substrate swap, replace T5 UVB tube, disinfect enclosure.</dd></div>
-      </dl>
-    ),
-  },
-]
-
 export function CareGuide() {
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
+  const { lang, isDe } = useLanguage()
+  const { enclosureSpecs, lightingSpecs, substrateOptions, furniture, dosAndDonts, legalDE } = getCareData(lang)
+
+  const careColumns: Array<{
+    key: string
+    index: string
+    label: string
+    subtitle: string
+    specs: SpecRow[]
+    detailsId: string
+    detailsTitle: string
+    detailsContent: React.ReactNode
+  }> = [
+    {
+      key: "enclosure",
+      index: "A",
+      label: isDe ? "Gehege" : "Enclosure",
+      subtitle: isDe ? "Abmessungen, Struktur und Belüftung" : "Dimensions, structure, and ventilation",
+      specs: enclosureSpecs.map((item) => ({
+        title: item.label,
+        value: item.value,
+        note: item.note,
+      })),
+      detailsId: "enclosure-details",
+      detailsTitle: isDe ? "Einrichtungs-Hinweise" : "Setup notes",
+      detailsContent: (
+        <div className="space-y-2 text-body-sm">
+          <p><strong className="text-foreground">{isDe ? "Rückwand:" : "Rear wall:"}</strong> {isDe ? "3D-Hintergrund (Kork, Schaum-Zement) für Kletter-Anreicherung." : "3D background (cork, foam-cement) for climbing enrichment."}</p>
+          <p><strong className="text-foreground">{isDe ? "Bodengrund:" : "Substrate:"}</strong> {isDe ? "Sand-Lehm (70/30) oder Excavator Clay, 10–15 cm Tiefe zum Graben." : "Sand-loam (70/30) or Excavator clay, 10–15 cm depth for burrowing."}</p>
+          <p><strong className="text-foreground">{isDe ? "Sonnenplatz:" : "Basking platform:"}</strong> {isDe ? "Flacher Stein (Schiefer/Flagstone) unter Wärmelampe — Oberfläche 40–45 °C." : "Flat stone (slate/flagstone) under heat lamp — surface 40–45 °C."}</p>
+          <p><strong className="text-foreground">{isDe ? "UVB-Platz:" : "UVB perch:"}</strong> {isDe ? "Ast oder Korkröhre im herstellerspezifischen Abstand (30–40 cm)." : "Branch or cork tube at manufacturer-specified distance (30–40 cm)."}</p>
+          <p><strong className="text-foreground">{isDe ? "Verstecke:" : "Hides:"}</strong> {isDe ? "Mindestens zwei (warm und kühl), plus Feuchtversteck mit feuchtem Sphagnum." : "Minimum two (warm and cool), plus a humid hide with damp sphagnum."}</p>
+          <p><strong className="text-foreground">{isDe ? "Wasser &amp; Futter:" : "Water &amp; feeding:"}</strong> {isDe ? "Flache Keramikschale, täglich wechseln; niedrige Schale für Grünfutter." : "Shallow ceramic bowl changed daily; low dish for greens."}</p>
+        </div>
+      ),
+    },
+    {
+      key: "lighting",
+      index: "B",
+      label: isDe ? "Beleuchtung &amp; Heizung" : "Lighting & Heating",
+      subtitle: isDe ? "UVB-Ausbeute, Wärme und Photoperiode" : "UVB output, heat, and photoperiod",
+      specs: lightingSpecs.map((item) => ({
+        title: item.component,
+        value: item.spec,
+        meta: [
+          item.distance ? `${isDe ? "Abstand:" : "Distance:"} ${item.distance}` : "",
+          item.replacement ? `${isDe ? "Wechsel:" : "Replace:"} ${item.replacement}` : "",
+          item.schedule ? `${isDe ? "Plan:" : "Schedule:"} ${item.schedule}` : "",
+          item.control ? `${isDe ? "Steuerung:" : "Control:"} ${item.control}` : "",
+        ].filter(Boolean),
+        note: item.note || item.purpose || undefined,
+      })),
+      detailsId: "lighting-details",
+      detailsTitle: isDe ? "Technische Hinweise" : "Technical notes",
+      detailsContent: (
+        <div className="space-y-2 text-body-sm">
+          <p><strong className="text-foreground">{isDe ? "UVB:" : "UVB:"}</strong> {isDe ? "Nur T5 HO-Röhren — Kompakt-/Spiral-Lampen liefern zu wenig Output." : "T5 HO tubes only — compact/coil bulbs provide insufficient output."}</p>
+          <p><strong className="text-foreground">{isDe ? "Empfohlen:" : "Recommended:"}</strong> {isDe ? "Arcadia ProT5 12% Desert oder ZooMed ReptiSun 10.0 T5 HO." : "Arcadia ProT5 12% Desert or ZooMed ReptiSun 10.0 T5 HO."}</p>
+          <p><strong className="text-foreground">{isDe ? "Wechsel:" : "Replacement:"}</strong> {isDe ? "Alle 12 Monate — UV-Ausbeute nimmt unsichtbar ab." : "Every 12 months — UV output degrades invisibly."}</p>
+          <p><strong className="text-foreground">{isDe ? "Steuerung:" : "Control:"}</strong> {isDe ? "Dimm-Thermostat für Wärmespot; digitaler Timer für Photoperiode." : "Dimming thermostat for basking lamp; digital timer for photoperiod."}</p>
+          <p><strong className="text-foreground">{isDe ? "Messung:" : "Measurement:"}</strong> {isDe ? "IR-Thermometer für Oberflächentemperaturen; Fühler für Lufttemperaturen." : "IR thermometer for surface temps; probe for air temps."}</p>
+        </div>
+      ),
+    },
+    {
+      key: "humidity",
+      index: "C",
+      label: isDe ? "Feuchte &amp; Hygiene" : "Humidity & Hygiene",
+      subtitle: isDe ? "Feuchtigkeit, Häutung und Wartung" : "Moisture, shedding, and maintenance",
+      specs: [
+        { title: isDe ? "Tag rF" : "Day RH", value: "30–40%", note: isDe ? "Querlüftung verhindert Stagnation" : "Cross-ventilation prevents stagnation" },
+        { title: isDe ? "Nacht rF" : "Night RH", value: "50–60%", note: isDe ? "Natürlicher Anstieg bei Abkühlung" : "Natural rise as temperatures cool" },
+        { title: isDe ? "Feuchtversteck" : "Humid hide", value: isDe ? "Immer verfügbar" : "Always available", note: isDe ? "Feuchtes Sphagnum für saubere Häutung" : "Damp sphagnum moss for clean shedding" },
+        { title: isDe ? "Baden" : "Soaking", value: "1–2× wöchentlich, lauwarm", note: isDe ? "Unterstützt Hydration und Häutung" : "Supports hydration and shedding" },
+      ],
+      detailsId: "hygiene-details",
+      detailsTitle: isDe ? "Hygiene-Plan" : "Hygiene schedule",
+      detailsContent: (
+        <dl className="space-y-2 text-body-sm">
+          <div><dt className="inline font-semibold text-foreground">{isDe ? "Täglich: " : "Daily: "}</dt><dd className="inline">{isDe ? "Kot entfernen, Wasser erneuern, Grünfutterreste beseitigen." : "Remove feces, refresh water, clear uneaten greens."}</dd></div>
+          <div><dt className="inline font-semibold text-foreground">{isDe ? "Wöchentlich: " : "Weekly: "}</dt><dd className="inline">{isDe ? "Wasserschale reinigen, Glasscheiben wischen, Feuchtversteck nachfeuchten." : "Clean water bowl, wipe glass, re-moisten humid hide."}</dd></div>
+          <div><dt className="inline font-semibold text-foreground">{isDe ? "Monatlich: " : "Monthly: "}</dt><dd className="inline">{isDe ? "Bodengrund punktuell reinigen, Einrichtung prüfen, Temperaturgradient verifizieren." : "Spot-clean substrate, inspect decor, verify thermal gradient."}</dd></div>
+          <div><dt className="inline font-semibold text-foreground">{isDe ? "Jährlich: " : "Annually: "}</dt><dd className="inline">{isDe ? "Kompletter Bodengrund-Wechsel, T5 UVB-Röhre tauschen, Terrarium desinfizieren." : "Full substrate swap, replace T5 UVB tube, disinfect enclosure."}</dd></div>
+        </dl>
+      ),
+    },
+  ]
 
   return (
     <section
@@ -112,12 +115,15 @@ export function CareGuide() {
           <div className="lg:col-span-7">
             <p className="folio-kicker mb-3">03 · Husbandry</p>
             <h2 className="font-serif text-display-md text-foreground font-normal">
-              Captive Care Specifications
+              {isDe ? "Haltungsparameter" : "Captive Care Specifications"}
             </h2>
           </div>
           <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
-            Evidence-based environmental parameters for maintaining{" "}
-            <em className="species-italic text-foreground">Pogona vitticeps</em> in long-term health.
+            {isDe
+              ? "Evidenzbasierte Umgebungsparameter für die langfristige Gesundheit von "
+              : "Evidence-based environmental parameters for maintaining "}
+            <em className="species-italic text-foreground">Pogona vitticeps</em>
+            {isDe ? " in der Haltung." : " in long-term health."}
           </p>
         </header>
 
@@ -177,19 +183,19 @@ export function CareGuide() {
         <div className="py-14 border-b border-border">
           <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
             <h3 className="font-serif text-display-sm text-foreground font-normal">
-              Substrate Comparison
+              {isDe ? "Bodengrund-Vergleich" : "Substrate Comparison"}
             </h3>
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-              Diggable depth: 10–15 cm
+              {isDe ? "Grabfähige Tiefe: 10–15 cm" : "Diggable depth: 10–15 cm"}
             </p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-foreground/20 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-                  <th className="py-3 pr-5 font-normal">Substrate</th>
-                  <th className="py-3 pr-5 font-normal">Verdict</th>
-                  <th className="py-3 font-normal">Notes</th>
+                  <th className="py-3 pr-5 font-normal">{isDe ? "Bodengrund" : "Substrate"}</th>
+                  <th className="py-3 pr-5 font-normal">{isDe ? "Bewertung" : "Verdict"}</th>
+                  <th className="py-3 font-normal">{isDe ? "Hinweise" : "Notes"}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/70 text-body-sm">
@@ -200,7 +206,7 @@ export function CareGuide() {
                     </td>
                     <td className="py-3.5 pr-5 whitespace-nowrap">
                       <Badge variant={opt.recommended ? "spinifex" : "terracotta"}>
-                        {opt.recommended ? "Recommended" : "Avoid"}
+                        {opt.recommended ? (isDe ? "Empfohlen" : "Recommended") : (isDe ? "Meiden" : "Avoid")}
                       </Badge>
                     </td>
                     <td className="py-3.5 text-muted-foreground">{opt.notes}</td>
@@ -214,7 +220,7 @@ export function CareGuide() {
         {/* Furniture Checklist */}
         <div className="py-14 border-b border-border">
           <h3 className="font-serif text-display-sm text-foreground font-normal mb-6">
-            Furniture &amp; Enrichment Checklist
+            {isDe ? "Einrichtungs- &amp; Anreicherungs-Checkliste" : "Furniture &amp; Enrichment Checklist"}
           </h3>
           <dl className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
             {furniture.map((item, idx) => (
@@ -241,7 +247,7 @@ export function CareGuide() {
           <div>
             <h3 className="flex items-center gap-2 font-serif text-heading-lg text-forest pb-3 border-b-2 border-forest/40 mb-4">
               <Check className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-              <span>Essential Practices</span>
+              <span>{isDe ? "Wesentliche Maßnahmen" : "Essential Practices"}</span>
             </h3>
             <ul className="divide-y divide-border/70 text-body-sm">
               {dosAndDonts.do.map((item) => (
@@ -256,7 +262,7 @@ export function CareGuide() {
           <div>
             <h3 className="flex items-center gap-2 font-serif text-heading-lg text-accent pb-3 border-b-2 border-accent/40 mb-4">
               <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-              <span>Common Pitfalls</span>
+              <span>{isDe ? "Häufige Fehler" : "Common Pitfalls"}</span>
             </h3>
             <ul className="divide-y divide-border/70 text-body-sm">
               {dosAndDonts.dont.map((item) => (
@@ -271,9 +277,9 @@ export function CareGuide() {
 
         {/* Legal DE Band */}
         <div className="bg-surface border border-border rounded-2xl p-6 sm:p-8">
-          <p className="folio-kicker mb-2">Legal Requirements · Germany</p>
+          <p className="folio-kicker mb-2">{isDe ? "Rechtliches · Deutschland" : "Legal Requirements · Germany"}</p>
           <h3 className="font-serif text-heading-lg text-foreground mb-5">
-            Compliance Checklist for Keepers
+            {isDe ? "Compliance-Checkliste für Halter" : "Compliance Checklist for Keepers"}
           </h3>
           <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 text-body-sm text-foreground/90">
             {legalDE.map((item) => (

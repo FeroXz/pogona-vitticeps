@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/pogona-vitticeps/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Digital field guide for Pogona vitticeps (Central Bearded Dragon). Taxonomy, husbandry, nutrition, behavior, biology, and conservation — authored with scientific rigor."
+      content="Digitaler Feldführer für Pogona vitticeps (Zentralbartagame). Taxonomie, Haltung, Ernährung, Verhalten, Biologie und Artenschutz — wissenschaftlich fundiert auf Deutsch und Englisch."
     />
-    <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151310" media="(prefers-color-scheme: dark)" />
-    <title>Pogona vitticeps — Naturalist Field Guide</title>
+    <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <title>Pogona vitticeps — Naturkundlicher Feldführer</title>
     <script>
       (function () {
         try {
@@ -19,11 +19,15 @@
           var theme = stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
           document.documentElement.classList.add(theme);
           document.documentElement.style.colorScheme = theme;
+          var lang = localStorage.getItem("pogona-lang");
+          if (lang === "en" || lang === "de") {
+            document.documentElement.lang = lang;
+          }
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="/pogona-vitticeps/assets/index-CEuT0-eg.js"></script>
-    <link rel="stylesheet" crossorigin href="/pogona-vitticeps/assets/index-BSFXyenG.css">
+    <script type="module" crossorigin src="/pogona-vitticeps/assets/index-Bs0ZKy3N.js"></script>
+    <link rel="stylesheet" crossorigin href="/pogona-vitticeps/assets/index-DHQvzbAU.css">
   </head>
   <body>
     <div id="root"></div>

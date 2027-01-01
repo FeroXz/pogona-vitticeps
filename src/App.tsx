@@ -7,6 +7,7 @@ import { CareGuide } from "@/components/CareGuide"
 import { ConservationStatus } from "@/components/ConservationStatus"
 import { Footer } from "@/components/Footer"
 import { ThemeProvider } from "@/components/theme-provider"
+import { LanguageProvider, useLanguage } from "@/i18n/language-provider"
 
 const INFO_TABS: readonly InfoTabId[] = ["habitat", "diet", "behavior", "biology"]
 
@@ -14,7 +15,8 @@ function isInfoTab(value: string): value is InfoTabId {
   return (INFO_TABS as readonly string[]).includes(value)
 }
 
-function App() {
+function AppContent() {
+  const { isDe } = useLanguage()
   const [activeInfoTab, setActiveInfoTab] = useState<InfoTabId>("habitat")
 
   const navigateToSection = useCallback((href: string) => {
@@ -47,24 +49,32 @@ function App() {
   }, [])
 
   return (
+    <div className="paper-grain min-h-screen bg-background text-foreground font-sans antialiased">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:rounded-full focus:bg-accent focus:text-accent-foreground focus:font-sans focus:text-label"
+      >
+        {isDe ? "Zum Hauptinhalt springen" : "Skip to main content"}
+      </a>
+      <Header onNavigate={navigateToSection} />
+      <main id="main-content">
+        <Hero onNavigate={navigateToSection} />
+        <TaxonomyCard />
+        <InfoSections activeTab={activeInfoTab} onTabChange={setActiveInfoTab} />
+        <CareGuide />
+        <ConservationStatus />
+      </main>
+      <Footer onNavigate={navigateToSection} />
+    </div>
+  )
+}
+
+function App() {
+  return (
     <ThemeProvider defaultTheme="system" storageKey="pogona-theme">
-      <div className="paper-grain min-h-screen bg-background text-foreground font-sans antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:rounded-card focus:bg-accent focus:text-accent-foreground focus:font-sans focus:text-label"
-        >
-          Skip to main content
-        </a>
-        <Header onNavigate={navigateToSection} />
-        <main id="main-content">
-          <Hero onNavigate={navigateToSection} />
-          <TaxonomyCard />
-          <InfoSections activeTab={activeInfoTab} onTabChange={setActiveInfoTab} />
-          <CareGuide />
-          <ConservationStatus />
-        </main>
-        <Footer onNavigate={navigateToSection} />
-      </div>
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
     </ThemeProvider>
   )
 }

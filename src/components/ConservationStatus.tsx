@@ -1,33 +1,59 @@
 "use client"
 
-import { conservationStatus, threats, researchProjects, howToHelp, purchasingChecklist } from "@/data/conservation"
+import { getConservationData } from "@/data/conservation"
 import { useReveal } from "@/hooks/useReveal"
+import { useLanguage } from "@/i18n/language-provider"
 
-const iucnCategories = [
-  { code: "LC", label: "Least Concern", active: true },
-  { code: "NT", label: "Near Threatened", active: false },
-  { code: "VU", label: "Vulnerable", active: false },
-  { code: "EN", label: "Endangered", active: false },
-  { code: "CR", label: "Critically Endangered", active: false },
-  { code: "EW", label: "Extinct in Wild", active: false },
-  { code: "EX", label: "Extinct", active: false },
-] as const
-
-const stabilizingFactors = [
-  "Vast distribution across central Australia",
-  "High ecological plasticity across multiple biotopes",
-  "High reproductive output (multiple clutches annually)",
-  "No major habitat loss at range core",
-  "Present in numerous protected national parks",
-  "Established captive population minimizes wild collection",
-] as const
-
-/**
- * High-contrast dark specimen band following getdesign.md
- * (claude `surface-dark` #181715 + oura `ink-band` showcase rhythm).
- */
 export function ConservationStatus() {
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
+  const { lang, isDe } = useLanguage()
+  const { conservationStatus, threats, researchProjects, howToHelp, purchasingChecklist } = getConservationData(lang)
+
+  const iucnCategoriesEn = [
+    { code: "LC", label: "Least Concern", active: true },
+    { code: "NT", label: "Near Threatened", active: false },
+    { code: "VU", label: "Vulnerable", active: false },
+    { code: "EN", label: "Endangered", active: false },
+    { code: "CR", label: "Critically Endangered", active: false },
+    { code: "EW", label: "Extinct in Wild", active: false },
+    { code: "EX", label: "Extinct", active: false },
+  ]
+  const iucnCategoriesDe = [
+    { code: "LC", label: "Nicht gefährdet", active: true },
+    { code: "NT", label: "Potenziell gefährdet", active: false },
+    { code: "VU", label: "Gefährdet", active: false },
+    { code: "EN", label: "Stark gefährdet", active: false },
+    { code: "CR", label: "Vom Aussterben bedroht", active: false },
+    { code: "EW", label: "In der Natur ausgestorben", active: false },
+    { code: "EX", label: "Ausgestorben", active: false },
+  ]
+
+  const stabilizingFactorsDe = [
+    "Weite Verbreitung über Zentralaustralien",
+    "Hohe ökologische Anpassungsfähigkeit in verschiedenen Biotopen",
+    "Hohe Reproduktionsrate (mehrere Gelege jährlich)",
+    "Kein flächiger Lebensraumverlust im Kerngebiet",
+    "Vorkommen in zahlreichen Schutzgebieten und Nationalparks",
+    "Etablierte Nachzuchten verringern Wildentnahmen",
+  ]
+  const stabilizingFactorsEn = [
+    "Vast distribution across central Australia",
+    "High ecological plasticity across multiple biotopes",
+    "High reproductive output (multiple clutches annually)",
+    "No major habitat loss at range core",
+    "Present in numerous protected national parks",
+    "Established captive population minimizes wild collection",
+  ]
+
+  const iucnCategories = isDe ? iucnCategoriesDe : iucnCategoriesEn
+  const stabilizingFactors = isDe ? stabilizingFactorsDe : stabilizingFactorsEn
+
+  const legalItems = [
+    { label: isDe ? "IUCN-Kategorie" : "IUCN Category", value: conservationStatus.iucn.category },
+    { label: "CITES", value: conservationStatus.cites },
+    { label: isDe ? "EU-Wildtierhandel" : "EU Wildlife Trade", value: conservationStatus.eu },
+    { label: isDe ? "Deutschland (BArtSchV)" : "Germany (BArtSchV)", value: conservationStatus.german },
+  ]
 
   return (
     <section
@@ -39,15 +65,16 @@ export function ConservationStatus() {
         <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-16">
           <div className="lg:col-span-7">
             <p className="font-mono text-meta uppercase tracking-[0.14em] text-[#a8a49c] mb-3">
-              04 · Conservation
+              04 · {isDe ? "Artenschutz" : "Conservation"}
             </p>
             <h2 className="font-serif text-display-md text-[#faf9f5] font-normal">
-              Status &amp; Responsible Keeping
+              {isDe ? "Status & verantwortungsvolle Haltung" : "Status & Responsible Keeping"}
             </h2>
           </div>
           <p className="lg:col-span-5 text-body text-[#b5b0a6] max-w-[46ch]">
-            Global protection status, legal frameworks, and practical ethics for
-            captive breeding and acquisition.
+            {isDe
+              ? "Globaler Schutzstatus, rechtliche Rahmenbedingungen und praktische Ethik für Nachzucht und Anschaffung."
+              : "Global protection status, legal frameworks, and practical ethics for captive breeding and acquisition."}
           </p>
         </header>
 
@@ -66,7 +93,8 @@ export function ConservationStatus() {
                   {conservationStatus.iucn.label}
                 </p>
                 <p className="font-mono text-[11px] text-[#a8a49c] mt-2 tabular">
-                  Assessed {conservationStatus.iucn.year} · Trend: {conservationStatus.iucn.trend}
+                  {isDe ? "Bewertet" : "Assessed"} {conservationStatus.iucn.year} ·{" "}
+                  {isDe ? "Trend:" : "Trend:"} {conservationStatus.iucn.trend}
                 </p>
               </div>
             </div>
@@ -80,7 +108,9 @@ export function ConservationStatus() {
               <div
                 className="grid grid-cols-7 gap-1.5"
                 role="img"
-                aria-label="IUCN Red List scale showing Least Concern (LC) as current status"
+                aria-label={isDe
+                  ? "IUCN-Rote-Liste-Skala mit LC (Nicht gefährdet) als aktueller Status"
+                  : "IUCN Red List scale showing Least Concern (LC) as current status"}
               >
                 {iucnCategories.map((cat) => (
                   <div key={cat.code} className="text-center">
@@ -105,7 +135,7 @@ export function ConservationStatus() {
           <div className="mt-10 pt-8 border-t border-white/10 grid md:grid-cols-2 gap-10">
             <div>
               <h3 className="font-mono text-meta uppercase tracking-[0.14em] text-[#5db8a6] pb-3 border-b border-[#5db8a6]/35 mb-4">
-                Stabilizing Factors
+                {isDe ? "Stabilisierende Faktoren" : "Stabilizing Factors"}
               </h3>
               <ul className="space-y-2.5 text-body-sm text-[#e6e1d7]">
                 {stabilizingFactors.map((factor) => (
@@ -119,7 +149,7 @@ export function ConservationStatus() {
 
             <div>
               <h3 className="font-mono text-meta uppercase tracking-[0.14em] text-[#ddaa61] pb-3 border-b border-[#ddaa61]/35 mb-4">
-                Emerging Pressures
+                {isDe ? "Aufkommende Belastungen" : "Emerging Pressures"}
               </h3>
               <dl className="divide-y divide-white/10">
                 {threats.map((t) => (
@@ -130,7 +160,7 @@ export function ConservationStatus() {
                     </div>
                     <span
                       className={`font-mono text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 rounded-tight border shrink-0 ${
-                        t.severity === "Medium"
+                        t.severity === "Medium" || t.severity === "Mittel"
                           ? "border-[#ddaa61]/50 text-[#ddaa61] bg-[#ddaa61]/10"
                           : "border-white/15 text-[#b5b0a6]"
                       }`}
@@ -148,15 +178,10 @@ export function ConservationStatus() {
         <div className="grid lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
           <div className="lg:col-span-5">
             <h3 className="font-mono text-meta uppercase tracking-[0.14em] text-[#a8a49c] pb-3 border-b border-white/20 mb-0">
-              Legal Protection
+              {isDe ? "Schutzstatus" : "Legal Protection"}
             </h3>
             <dl className="divide-y divide-white/10">
-              {[
-                { label: "IUCN Category", value: conservationStatus.iucn.category },
-                { label: "CITES", value: conservationStatus.cites },
-                { label: "EU Wildlife Trade", value: conservationStatus.eu },
-                { label: "Germany (BArtSchV)", value: conservationStatus.german },
-              ].map((item) => (
+              {legalItems.map((item) => (
                 <div key={item.label} className="py-4">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#a8a49c]">
                     {item.label}
@@ -171,11 +196,14 @@ export function ConservationStatus() {
 
           <div className="lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-10">
             <h3 className="font-mono text-meta uppercase tracking-[0.14em] text-[#a8a49c] pb-3 border-b border-white/20 mb-4">
-              Purchasing Checklist (Captive-Bred Only)
+              {isDe
+                ? "Kauf-Checkliste (nur Nachzuchten)"
+                : "Purchasing Checklist (Captive-Bred Only)"}
             </h3>
             <p className="text-body-sm text-[#b5b0a6] mb-5 max-w-[60ch]">
-              The international pet trade is supplied almost exclusively by captive breeding;
-              wild collection is prohibited in Australia.
+              {isDe
+                ? "Der internationale Heimtiermarkt wird nahezu ausschließlich durch Nachzuchten gedeckt; Wildentnahmen in Australien sind verboten."
+                : "The international pet trade is supplied almost exclusively by captive breeding; wild collection is prohibited in Australia."}
             </p>
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-body-sm text-[#e6e1d7]">
               {purchasingChecklist.map((item) => (
@@ -192,7 +220,7 @@ export function ConservationStatus() {
         <div className="pt-14 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-6">
             <h3 className="font-mono text-meta uppercase tracking-[0.14em] text-[#a8a49c] pb-3 border-b border-white/20 mb-0">
-              Active Research Projects
+              {isDe ? "Aktive Forschungsprojekte" : "Active Research Projects"}
             </h3>
             <div className="divide-y divide-white/10">
               {researchProjects.map((proj) => (
@@ -202,7 +230,7 @@ export function ConservationStatus() {
                     {proj.institution}
                   </p>
                   <p className="text-body-sm text-[#b5b0a6] mt-1.5">
-                    Focus: {proj.focus}
+                    {isDe ? "Fokus:" : "Focus:"} {proj.focus}
                   </p>
                 </article>
               ))}
@@ -211,7 +239,7 @@ export function ConservationStatus() {
 
           <div className="lg:col-span-6 lg:border-l lg:border-white/10 lg:pl-10">
             <h3 className="font-mono text-meta uppercase tracking-[0.14em] text-[#a8a49c] pb-3 border-b border-white/20 mb-0">
-              How Keepers Can Help
+              {isDe ? "Wie Halter helfen können" : "How Keepers Can Help"}
             </h3>
             <ol className="divide-y divide-white/10">
               {howToHelp.map((action, i) => (
