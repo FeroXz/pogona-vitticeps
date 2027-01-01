@@ -40,7 +40,7 @@ export function TaxonomyCard() {
   }, [])
 
   return (
-    <section id="taxonomy" ref={sectionRef} className="py-24 scroll-mt-24 reveal" style={{ transitionDelay: isVisible ? "0ms" : "200ms" }}>
+    <section id="taxonomy" ref={sectionRef} className={`py-24 scroll-mt-24 reveal ${isVisible ? "active" : ""}`} style={{ transitionDelay: isVisible ? "0ms" : "200ms" }}>
       <div className="container-wide">
         <div className="max-w-3xl mx-auto text-center mb-16 reveal reveal-left" style={{ transitionDelay: "100ms" }}>
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
