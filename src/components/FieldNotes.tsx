@@ -3,8 +3,16 @@ import { useState } from "react"
 import { Plus, Search } from "lucide-react"
 
 const sources = {
+  tracking: ["Molecular Ecology · Wild et al.", "https://doi.org/10.1111/mec.16404"],
+  wildDiet: ["Zoo Biology · Pogona vitticeps", "https://doi.org/10.1002/zoo.21209"],
+  learning: ["Animal Cognition · Social learning", "https://doi.org/10.1007/s10071-014-0803-7"],
+  sleep: ["Science · Sleep in Pogona vitticeps", "https://doi.org/10.1126/science.aaf3621"],
+  teeth: ["PeerJ · Pogona vitticeps", "https://doi.org/10.7717/peerj.5923"],
+  problems: ["VCA · Bearded Dragons – Problems", "https://vcahospitals.com/know-your-pet/bearded-dragons-problems"],
+  intake: ["VCA · Owning Bearded Dragons", "https://vcahospitals.com/know-your-pet/bearded-dragons-owning"],
+  quarantine: ["Merck Veterinary Manual", "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"],
   museum: ["Australian Museum", "https://australian.museum/learn/animals/reptiles/central-bearded-dragon/"],
-  food: ["VCA · Feeding", "https://vcahospitals.com/all-pets-hospital/know-your-pet/bearded-dragons-feeding"],
+  food: ["VCA · Feeding", "https://vcahospitals.com/know-your-pet/bearded-dragons-feeding"],
   housing: ["VCA · Housing", "https://vcahospitals.com/know-your-pet/bearded-dragons-housing"],
   vet: ["VCA · Diseases", "https://vcahospitals.com/know-your-pet/bearded-dragons-diseases"],
   rest: ["VCA · Brumation", "https://vcahospitals.com/know-your-pet/brumation-in-bearded-dragons"],
@@ -31,6 +39,18 @@ const chapters = {
       "Im offenen Gelände droht Gefahr aus der Luft und vom Boden. Greifvögel, Warane und Schlangen gehören zu den Fressfeinden. Schon ein kurzer Weg vom Sonnenplatz in dichtes Gebüsch verändert die Deckung. Im Terrarium lässt sich dieses Prinzip mit einer Korkröhre neben einer offenen Fläche umsetzen. Der Zugang sollte aus mehreren Richtungen frei bleiben.",
       "What makes a useful refuge?",
       "Predators include birds of prey, monitors and snakes. A short move from a sunny perch into dense vegetation changes how exposed a dragon is. In an enclosure, an open area beside a cork tunnel gives a similar choice. Keep the approaches clear so the animal can get under cover easily."],
+    ["museum", "Wo in Australien lohnt sich die Suche?",
+      "Das Verbreitungsgebiet zieht sich durch das trockene Binnenland Ostaustraliens. Dazu gehören das westliche New South Wales und die Riverina. Auf einer Karte des Atlas of Living Australia steht jeder Fundpunkt für eine gemeldete Beobachtung. Entlang gut erreichbarer Straßen können sich die Meldungen häufen, weil dort mehr Menschen unterwegs sind. Eine Lücke auf der Karte kann daher auch eine Beobachtungslücke sein.",
+      "Where in Australia might you spot one?",
+      "The range stretches across inland eastern Australia, including western New South Wales and the Riverina. Each point on an Atlas of Living Australia map represents a recorded observation. Roads may attract more reports simply because more observers travel there. A blank patch on the map can therefore reflect a gap in observation."],
+    ["museum", "Wann sind Bartagamen im Freiland aktiv?",
+      "In besonders heißen Wochen lohnt sich ein Blick am frühen Morgen und am späten Nachmittag. Am selben Ort kann zur Mittagszeit kaum ein Tier zu sehen sein. Auch im australischen Winter gibt es Ausnahmen. Das Australian Museum beschreibt ein Weibchen, das sich im August bei nur 15 °C Lufttemperatur sonnte. Der besonnte Untergrund kann sich deutlich stärker erwärmen als die Luft.",
+      "When are wild dragons active?",
+      "During the hottest weeks, look early in the morning and again late in the afternoon. The same location may appear deserted at noon. There are also exceptions in the Australian winter. The Australian Museum describes a female basking in August at an air temperature of just 15 °C. A sunlit surface can warm well above the surrounding air."],
+    ["museum", "Wie trinkt eine Bartagame bei leichtem Regen?",
+      "In einem Außengehege beobachtete man ein Tier, das den hinteren Körper anhob und den Kopf senkte. Regentropfen liefen über den Rücken zur Schnauze, wo es sie ableckte. Es hielt diese Position rund 20 bis 30 Minuten. Das ist eine einzelne dokumentierte Beobachtung. Im Terrarium können Bartagamen auch direkt aus einer flachen Schale trinken.",
+      "How might a dragon drink in light rain?",
+      "In an outdoor enclosure, one dragon raised its hindquarters and lowered its head. Rain ran along its back towards the snout, where the dragon licked up the drops. It held this posture for roughly 20 to 30 minutes. This was an observation of one individual. Captive dragons can also drink directly from a shallow dish."],
   ],
   diet: [
     ["food", "Wie stelle ich eine abwechslungsreiche Schale zusammen?",
@@ -45,6 +65,18 @@ const chapters = {
       "Notiere getrennt, wie viel Grünfutter und wie viele Insekten angeboten wurden und was übrig blieb. Wiege das Tier unter vergleichbaren Bedingungen und beobachte den Verlauf über mehrere Wochen. Wachstum, Aktivität und Körperzustand gehören zusammen. Bei Gewichtsverlust oder anhaltender Futterverweigerung sollte eine reptilienkundige Praxis die Ursache klären.",
       "How can I review a feeding plan?",
       "Record greens and insects separately, including what was offered and what was left. Weigh the dragon under similar conditions and look at the trend over several weeks alongside growth, activity and body condition. Ask a reptile vet to investigate weight loss or persistent refusal of food."],
+    ["museum", "Wie gelangt ein Insekt ins Maul?",
+      "Auf den letzten Zentimetern der Jagd öffnet die Bartagame das Maul und streckt die Zunge blitzschnell vor. An deren klebriger Oberfläche bleibt die Beute haften. Die Zunge zieht sie zurück, dann übernehmen Kiefer und Zähne. Auch Blattstücke können so aufgenommen werden. In einer Zeitlupenaufnahme lässt sich gut erkennen, wann die Zunge das Futter berührt.",
+      "How does a dragon catch an insect?",
+      "In the last moments of a strike, the dragon opens its mouth and rapidly extends its tongue. Prey sticks to the tongue, which draws it back before the jaws and teeth take over. Dragons can pick up pieces of leaf in much the same way. Slow-motion footage makes it easier to see the instant the tongue touches the food."],
+    ["food", "Warum sollte Spinat selten in die Futterschale?",
+      "Spinat, Mangold und Rote-Bete-Blätter enthalten Oxalate. Diese können im Verdauungstrakt Kalzium binden, sodass weniger davon aufgenommen wird. Wechsle deshalb die Blattarten und verwende solche Blätter allenfalls gelegentlich. Wenn du eine fertige Salatmischung verwendest, prüfe die Zutaten. Mehrere verschiedenfarbige Blätter können von derselben Pflanzenart stammen.",
+      "Why offer spinach only occasionally?",
+      "Spinach, Swiss chard and beet greens contain oxalates. These can bind calcium in the digestive tract and reduce the amount absorbed. Rotate the greens and offer high-oxalate leaves sparingly. Check the ingredients in packaged salad mixes. Leaves of several colours can still come from the same plant species."],
+    ["food", "Sind Blüten und Insekten aus dem Garten geeignet?",
+      "Bei Blüten zählt neben der sicheren Bestimmung auch die Herkunft. Schnittblumen können mit Pflanzenschutzmitteln oder Zusätzen im Blumenwasser behandelt sein. Verwende nur geeignete Arten aus nachvollziehbar unbehandeltem Anbau. Bei wild gefangenen Insekten bleiben Art und Schadstoffbelastung oft unklar. Nimm Futtertiere aus kontrollierter Zucht. Leuchtkäfer können für Echsen tödlich sein.",
+      "Can I feed flowers and insects from the garden?",
+      "For flowers, both identification and origin matter. Cut flowers may have been treated with pesticides or additives in vase water. Use edible species from a known untreated source. Wild insects can be difficult to identify and may carry pesticide residues. Choose captive-bred feeders. Fireflies can be lethal to lizards."],
   ],
   behavior: [
     ["museum", "Ist ein offenes Maul beim Sonnen normal?",
@@ -59,6 +91,18 @@ const chapters = {
       "Kürzere Tage können mit weniger Aktivität und längeren Aufenthalten im Versteck einhergehen. Auch Krankheiten können so beginnen. Vergleiche Gewicht, Kotabsatz und Aktivität mit früheren Aufzeichnungen und überprüfe Licht und Temperaturen. Lass das Tier vor einer geplanten Winterruhe untersuchen. Bei unerwarteter Schwäche oder Gewichtsverlust bitte zeitnah tierärztlichen Rat einholen.",
       "Brumation or illness?",
       "Shorter days may coincide with less activity and more time in a hide. Illness can start the same way. Compare weight, droppings and activity with earlier records and check the lighting and temperatures. Arrange a health assessment before planned brumation. Seek veterinary advice promptly for unexpected weakness or weight loss."],
+    ["sleep", "Träumen Bartagamen im Schlaf?",
+      "Bei schlafenden Bartagamen maßen Forschende abwechselnd langsame Hirnwellen und Phasen mit schnellen Augenbewegungen. Diese Muster erinnern an Tiefschlaf und REM-Schlaf bei Säugetieren. Ob Bartagamen dabei etwas erleben, das menschlichen Träumen ähnelt, bleibt offen. Einzelne Bewegungen der Augen oder Beine reichen nicht aus, um eine Schlafphase sicher zu bestimmen.",
+      "Do bearded dragons dream?",
+      "Researchers recording brain activity in sleeping dragons found alternating slow waves and phases with rapid eye movements. The patterns resemble slow-wave and REM sleep in mammals. Whether dragons experience anything like human dreams remains unknown. Occasional eye or leg movements alone cannot reliably identify a sleep stage."],
+    ["intake", "Braucht eine Bartagame Gesellschaft?",
+      "Einzeln gehaltene Bartagamen benötigen keinen Partner im Terrarium. Auch bei scheinbar friedlichen Tieren kann eines regelmäßig den besten Platz unter der Lampe oder den Zugang zum Futter besetzen. Achte darauf, welches Tier tatsächlich frisst und welches häufig ausweicht. Getrennte, vollständig ausgestattete Terrarien geben jedem Tier freien Zugang zu Wärme, Licht und Rückzugsmöglichkeiten.",
+      "Does a dragon need company?",
+      "A dragon can live alone without a companion in its enclosure. Even apparently peaceful animals may compete when one repeatedly occupies the best spot under the lamp or blocks access to food. Watch which dragon actually eats and which one gives way. Separate, fully equipped enclosures give each animal access to heat, light and shelter."],
+    ["museum", "Woran erkenne ich, dass das Tier Abstand braucht?",
+      "Eine Bartagame kann sich seitlich präsentieren, den Körper verbreitern, den Bart aufstellen und fauchen. Zusammen lassen diese Signale das Tier größer erscheinen. Beende die Annäherung und lass einen freien Weg ins Versteck. Beobachte aus der Entfernung, ob sich die Körperhaltung wieder entspannt. Ein Biss kann das Ende einer längeren Abwehrreaktion sein.",
+      "How can I tell when a dragon wants space?",
+      "A dragon may turn sideways, flatten its body, flare its beard and hiss. Together these displays make it appear larger. Stop approaching and leave a clear route to shelter. Watch from a distance to see whether its posture relaxes. A bite may come at the end of a longer defensive display."],
   ],
   biology: [
     ["vet", "Wann ist schnelle Hilfe nötig?",
@@ -73,6 +117,18 @@ const chapters = {
       "Bei dieser Art tragen Weibchen meist die Geschlechtschromosomen ZW und Männchen ZZ. Bei hohen Bruttemperaturen können sich auch Embryonen mit ZZ zu fortpflanzungsfähigen Weibchen entwickeln. Forschende wiesen solche Tiere sogar in freier Wildbahn nach. Eine Temperaturangabe allein erlaubt daher keine sichere Vorhersage für ein einzelnes Ei.",
       "What role does incubation temperature play?",
       "Females usually carry ZW sex chromosomes and males ZZ. At high incubation temperatures some ZZ embryos can develop into fertile females. Researchers have even documented these females in the wild. Incubation temperature alone cannot reliably predict the sex of an individual hatchling."],
+    ["museum", "Wie entsteht das Nest?",
+      "Das Weibchen gräbt einen Gang, an dessen Ende die Eier in einer Kammer liegen. Nach der Ablage verschließt es den Zugang wieder mit Erde. In einem untersuchten Nest verlief der Gang sogar mit einem leichten Knick. Das Australian Museum nennt 11 bis 30 Eier pro Gelege. Ein Weibchen kann innerhalb einer Saison mehrfach Eier legen.",
+      "How is a nest built?",
+      "The female digs a tunnel ending in a chamber where she deposits the eggs. She then fills the entrance with soil. In one excavated nest, the tunnel even bent slightly before reaching the chamber. The Australian Museum reports 11 to 30 eggs per clutch. A female may lay several clutches in one season."],
+    ["problems", "Wann besteht Verdacht auf Legenot?",
+      "Vor der Eiablage können Weibchen weniger fressen und trotzdem aufmerksam und aktiv bleiben. Wird ein möglicherweise trächtiges Tier auffällig schwach, reagiert kaum oder presst wiederholt erfolglos, kann ein Notfall vorliegen. Kontaktiere sofort eine reptilienkundige Tierklinik. Drücke nicht auf den Bauch. Angaben zum Grabverhalten, zur letzten Eiablage und zum Beginn der Beschwerden helfen bei der Einschätzung.",
+      "When might a female be egg-bound?",
+      "A female may eat less before laying while remaining active and alert. Marked weakness, reduced responsiveness or repeated unsuccessful straining in a potentially gravid dragon can signal an emergency. Contact a reptile emergency clinic immediately. Avoid pressing on the abdomen. Report recent digging, the last clutch and when the changes began."],
+    ["problems", "Was bedeutet eine feste Schwellung am Kiefer?",
+      "Bei Reptilien kann der Inhalt eines Abszesses sehr fest sein. Auch ein harter Knoten kann daher zu einer Entzündung gehören. Von außen lässt sich die Ursache nicht sicher bestimmen. Lass eine neue Schwellung zeitnah untersuchen und versuche nicht, sie zu öffnen. Ein Foto mit Größenvergleich und Angaben dazu, ob das Tier noch normal kaut, helfen der Praxis.",
+      "What could a firm lump on the jaw mean?",
+      "An abscess in a reptile can contain very firm material, so even a hard lump may be associated with infection. Appearance alone cannot establish the cause. Arrange prompt veterinary assessment and do not try to open it. A photograph with a size reference and notes on whether the dragon can chew normally can help the vet."],
   ],
   care: [
     ["housing", "Wie prüfe ich das Terrarium vor dem Einzug?",
@@ -95,14 +151,60 @@ const chapters = {
       "§ 2 des deutschen Tierschutzgesetzes verlangt angemessene Ernährung und Pflege, eine verhaltensgerechte Unterbringung und die nötigen Kenntnisse. Plane neben dem Kaufpreis auch Strom, Ersatzlampen und tierärztliche Versorgung ein. Hinterlege bei der Urlaubsvertretung einen Tagesplan mit Messpunkten, Futter und der Nummer einer reptilienkundigen Praxis.",
       "What should I arrange before getting a dragon?",
       "Section 2 of Germany’s Animal Welfare Act requires appropriate feeding, care, accommodation and knowledge. Budget for electricity, replacement lamps and veterinary care alongside the initial purchase. Leave a daily plan for a holiday carer covering measurement points, food and contact details for a reptile vet."],
+    ["quarantine", "Wie organisiere ich die Quarantäne eines Neuzugangs?",
+      "Bereite vor dem Einzug ein separates Terrarium mit eigener Beleuchtung, Wärmeversorgung und Verstecken vor. Halte Schalen, Pinzetten und Reinigungsgeräte getrennt. Versorge den bisherigen Bestand zuerst und den Neuzugang zuletzt. Das Merck Veterinary Manual nennt für neue Reptilien drei bis sechs Monate als Orientierung. Stimme Dauer, Untersuchungen und das Ende der Quarantäne mit der behandelnden Praxis ab.",
+      "How do I quarantine a new arrival?",
+      "Prepare a separate enclosure with its own lighting, heating and hides before the animal arrives. Keep bowls, tongs and cleaning equipment separate. Care for established animals first and the newcomer last. The Merck Veterinary Manual gives three to six months as general guidance for new reptiles. Agree on the duration, testing and clearance with your reptile vet."],
+    ["intake", "Was gehört zum ersten Tierarzttermin?",
+      "Bring möglichst ein Foto des gesamten Terrariums, die Bezeichnung der UVB-Lampe und die gemessenen Temperaturen mit. Notiere, was das Tier bisher gefressen hat und welche Präparate es bekommt. Bei der Untersuchung werden unter anderem Gewicht, Körperzustand, Augen und Maul beurteilt. Frage vorab, ob die Praxis eine frische Kotprobe benötigt und wie du sie transportieren sollst.",
+      "What should I take to the first vet visit?",
+      "Bring a photo of the whole enclosure, the UVB lamp model and measured temperatures. Record the previous diet and all supplements. The examination typically includes weight, body condition, eyes and mouth. Ask in advance whether the practice needs a fresh stool sample and how to transport it."],
+    ["quarantine", "Wie führe ich ein nützliches Haltungsprotokoll?",
+      "Eine Zeile pro Beobachtung genügt. Beispiel für einen Eintrag am 12. Mai um 9 Uhr – 412 g vor der Fütterung, Endivie teilweise gefressen, Kot abgesetzt, neuer Sonnenast eingebaut. Das Gewicht ist hier ein Beispielwert. Ergänze nach Umbauten die Messwerte am neuen Platz. So lässt sich später nachvollziehen, ob eine Verhaltensänderung schon vor dem Umbau begonnen hat.",
+      "How can I keep a useful care log?",
+      "One line per observation is enough. An example entry for 12 May at 9 am might read 412 g before feeding, some endive eaten, passed stool, new basking branch installed. The weight is illustrative. Add measurements at the new perch after changes. Later you can check whether a behaviour change began before the new branch was installed."],
   ],
 } satisfies Record<string, Note[]>
+
+const studies = {
+  habitat: ["tracking", "Wie weit zieht eine Bartagame durchs Buschland?",
+    "Forschende verfolgten 63 erwachsene Bartagamen mit Funksendern und erfassten 6.205 Standorte. Die einzelnen Tiere blieben zwischen 10 und 431 Tagen unter Beobachtung. Die gemessenen Tagesstrecken lagen im Mittel bei 49,5 Metern für Männchen, 24,6 Metern für ZW-Weibchen und 27,6 Metern für ZZ-Weibchen. Z und W bezeichnen die Geschlechtschromosomen. Dabei unterschätzt die gerade Linie zwischen zwei Messpunkten den tatsächlichen Weg, wenn ein Tier unterwegs jagt oder zum selben Ast zurückkehrt.",
+    "How far does a dragon roam?",
+    "Researchers tracked 63 adult dragons by radio and recorded 6,205 locations. They followed individual animals for periods ranging from 10 to 431 days. Mean daily movement was 49.5 metres for males, 24.6 metres for ZW females and 27.6 metres for ZZ females. Z and W refer to the sex chromosomes. A straight line between two locations can underestimate the actual distance if a dragon hunts along the way or returns to the same perch."],
+  diet: ["wildDiet", "Was verrät ein Magen voller Termiten?",
+    "In einer australischen Freilandstudie entfielen rund 95 Prozent der gezählten Beutetiere auf geflügelte Termiten. Nach Volumen nahm dagegen pflanzliches Material mit rund 54 Prozent den größten Raum ein. Hunderte kleine Insekten und wenige große Blätter ergeben je nach Messmethode ein ganz anderes Bild. Die Stichprobe zeigt, wie Bartagamen ein zeitweise reiches Angebot nutzen. Daraus lässt sich keine ganzjährige Futterquote ableiten.",
+    "What can a stomach full of termites tell us?",
+    "In an Australian field study, winged termites accounted for about 95 percent of individual prey counted. Measured by volume, plant matter occupied the largest share at about 54 percent. Hundreds of tiny insects and a few large leaves give very different results depending on what is measured. The sample illustrates how dragons exploit a seasonal abundance of food. It cannot establish a year-round feeding ratio."],
+  behavior: ["learning", "Können Bartagamen durch Zuschauen lernen?",
+    "In einem Versuch ließ sich eine kleine Tür nach links oder rechts öffnen. Bartagamen, die zuvor einen Artgenossen dabei beobachtet hatten, schoben die Tür in die vorgeführte Richtung. In einer Vergleichsgruppe bewegte sich die Tür ohne sichtbaren Artgenossen. Diese Tiere lösten die Aufgabe nicht. Der Vergleich hilft zu verstehen, welche Rolle das beobachtete Tier beim Lernen spielte.",
+    "Can dragons learn by watching?",
+    "In an experiment, a small door could slide either left or right. Dragons that had watched another dragon open it pushed the door in the demonstrated direction. A comparison group saw the door move without a visible dragon. These observers did not solve the task. The comparison helps isolate the role of watching another animal in learning the action."],
+  biology: ["teeth", "Ein Kiefer mit zwei Zahntypen",
+    "Vorne sitzen Zähne seitlich an der Innenseite des Kiefers. Diese Verankerung heißt pleurodont. Weiter hinten bilden die Zähne mit dem Kieferrand eine feste Kauleiste. An 37 Exemplaren untersuchten Forschende, wie Wachstum und Abnutzung das Gebiss verändern. Bei älteren Tieren können die Grenzen zwischen einzelnen Zähnen und Kieferknochen schwer zu erkennen sein.",
+    "Two types of teeth in one jaw",
+    "At the front, teeth attach to the inner side of the jaw, an arrangement known as pleurodont attachment. Farther back the teeth form a firm chewing edge with the jaw. Researchers examined 37 specimens to understand how growth and wear change the dentition. In older animals the boundaries between individual teeth and jawbone can be hard to distinguish."],
+} satisfies Record<Exclude<keyof typeof chapters, "care">, Note>
+
+export function ResearchNote({ chapter }: { chapter: keyof typeof studies }) {
+  const { isDe } = useLanguage()
+  const [source, de, bodyDe, en, bodyEn] = studies[chapter]
+  return (
+    <aside className="my-9 border-l-2 border-accent pl-5 sm:pl-7 max-w-[75ch]">
+      <p className="folio-kicker mb-3">{isDe ? "Aus der Forschung" : "Research notes"}</p>
+      <h3 className="font-serif text-heading-lg text-foreground mb-2">{isDe ? de : en}</h3>
+      <p className="text-body leading-relaxed">{isDe ? bodyDe : bodyEn}</p>
+      <a className="inline-block mt-3 text-body-sm underline underline-offset-4" href={sources[source][1]}>
+        {isDe ? "Zur Studie" : "Read the study"} · {sources[source][0]}
+      </a>
+    </aside>
+  )
+}
 
 export function NoteSearch() {
   const { isDe } = useLanguage()
   const [query, setQuery] = useState("")
   const term = query.trim().toLowerCase()
-  const results = term ? Object.values(chapters).flat().filter(([, de, bodyDe, en, bodyEn]) =>
+  const results = term ? [...Object.values(studies), ...Object.values(chapters).flat()].filter(([, de, bodyDe, en, bodyEn]) =>
     (isDe ? de + " " + bodyDe : en + " " + bodyEn).toLowerCase().includes(term)
   ) : []
   return (
@@ -110,8 +212,8 @@ export function NoteSearch() {
       <label className="flex items-center gap-3 px-5 rounded-full border border-foreground/30 max-w-xl focus-within:ring-2 focus-within:ring-accent">
         <Search aria-hidden="true" size={18} className="text-muted-foreground shrink-0" />
         <input type="search" className="w-full min-w-0 bg-transparent py-3 outline-none text-base text-foreground"
-          aria-label={isDe ? "Praxisfragen durchsuchen" : "Search practical questions"}
-          placeholder={isDe ? "Praxisfragen durchsuchen …" : "Search practical questions …"}
+          aria-label={isDe ? "Fragen und Studien durchsuchen" : "Search questions and studies"}
+          placeholder={isDe ? "Fragen und Studien durchsuchen …" : "Search questions and studies …"}
           value={query} onChange={(event) => setQuery(event.target.value)} />
       </label>
       <div role="status" className="text-body-sm text-muted-foreground mt-2">
@@ -120,7 +222,7 @@ export function NoteSearch() {
       {term && <button type="button" className="text-body-sm underline underline-offset-4" onClick={() => setQuery("")}>
         {isDe ? "Suche zurücksetzen" : "Clear search"}
       </button>}
-      {results.length > 0 && <NoteList notes={results} />}
+      {results.length > 0 && <NoteList notes={results} search />}
     </div>
   )
 }
@@ -129,11 +231,11 @@ export function FieldNotes({ chapter }: { chapter: keyof typeof chapters }) {
   return <NoteList notes={chapters[chapter]} />
 }
 
-function NoteList({ notes }: { notes: Note[] }) {
+function NoteList({ notes, search = false }: { notes: Note[]; search?: boolean }) {
   const { isDe } = useLanguage()
   return (
     <div className="my-10 border-b border-border">
-      <h3 className="folio-kicker mb-4">{isDe ? "Fragen aus der Praxis" : "Practical questions"}</h3>
+      <h3 className="folio-kicker mb-4">{search ? (isDe ? "Suchergebnisse" : "Search results") : (isDe ? "Fragen aus der Praxis" : "Practical questions")}</h3>
       {notes.map(([source, de, bodyDe, en, bodyEn]) => (
         <details key={de} className="group border-t border-border">
           <summary className="flex items-center justify-between gap-5 py-5 cursor-pointer font-serif text-heading-lg text-foreground focus-visible:outline-accent">

@@ -1,6 +1,6 @@
 "use client"
 
-import { FieldNotes, NoteSearch } from "./FieldNotes"
+import { FieldNotes, NoteSearch, ResearchNote } from "./FieldNotes"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
@@ -522,10 +522,10 @@ export function InfoSections({ activeTab, onTabChange }: InfoSectionsProps) {
             ))}
           </TabsList>
 
-          <TabsContent value="habitat"><HabitatPanel /><FieldNotes chapter="habitat" /></TabsContent>
-          <TabsContent value="diet"><DietPanel /><FieldNotes chapter="diet" /></TabsContent>
-          <TabsContent value="behavior"><BehaviorPanel /><FieldNotes chapter="behavior" /></TabsContent>
-          <TabsContent value="biology"><BiologyPanel /><FieldNotes chapter="biology" /></TabsContent>
+          <TabsContent value="habitat"><ResearchNote chapter="habitat" /><HabitatPanel /><FieldNotes chapter="habitat" /></TabsContent>
+          <TabsContent value="diet"><ResearchNote chapter="diet" /><DietPanel /><FieldNotes chapter="diet" /></TabsContent>
+          <TabsContent value="behavior"><ResearchNote chapter="behavior" /><BehaviorPanel /><FieldNotes chapter="behavior" /></TabsContent>
+          <TabsContent value="biology"><ResearchNote chapter="biology" /><BiologyPanel /><FieldNotes chapter="biology" /></TabsContent>
         </Tabs>
       </div>
     </section>

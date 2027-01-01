@@ -32,8 +32,8 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
       detail: 'Reihe aus 12–20 Poren an der Oberschenkelunterseite. Sondern wachsartige Pheromone zur Reviermarkierung ab; bei Männchen deutlich ausgeprägter.',
     },
     {
-      name: 'Akrodontes Gebiss',
-      detail: 'Zähne sind fest mit dem Kieferrand verwachsen und wachsen nicht nach. Ideal zum Zerkleinern von Pflanzenfasern und Insektenpanzern.',
+      name: 'Zähne und Kieferrand',
+      detail: 'Die hinteren Zähne bilden eine feste Kauleiste und werden im Laufe des Lebens abgenutzt. Die vorderen Zähne sitzen seitlich am Kiefer.',
     },
     {
       name: 'Schwanz',
@@ -67,7 +67,7 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
     },
     {
       name: 'Acrodont dentition',
-      detail: 'Teeth fused to jawbone margin (not socketed). Non-replaceable. Adapted for crushing vegetation and insect exoskeletons.',
+      detail: 'The rear teeth form a firm chewing edge and wear down during life. The front teeth attach to the inner side of the jaw.',
     },
     {
       name: 'Tail',
@@ -92,21 +92,21 @@ const reproductionData: Record<Language, LabelValue[]> = {
   de: [
     { label: 'Geschlechtsreife', value: '12–18 Monate (KRL ~20 cm)' },
     { label: 'Paarungszeit', value: 'Frühjahr (Sep–Dez in Australien)' },
-    { label: 'Gelegegröße', value: '15–30 Eier (bis zu 3 Gelege/Saison)' },
+    { label: 'Gelegegröße', value: '11–30 Eier, mehrere Gelege pro Saison möglich' },
     { label: 'Inkubation', value: '55–75 Tage bei 28–31 °C' },
     { label: 'Geschlechtschromosomen', value: 'Meist ZZ bei Männchen und ZW bei Weibchen' },
     { label: 'Schlüpflingsgröße', value: 'Etwa 8–10 cm einschließlich Schwanz' },
-    { label: 'Nestbau', value: 'Selbst gegrabene Mulden im Sand' },
+    { label: 'Nestbau', value: 'Selbst gegrabener Gang mit Nestkammer' },
     { label: 'Temperatureinfluss', value: 'Hohe Bruttemperaturen können bei ZZ-Embryonen zur Entwicklung von Weibchen führen.' },
   ],
   en: [
     { label: 'Sexual maturity', value: '12–18 months (SVL ~20 cm)' },
     { label: 'Breeding season', value: 'Spring (Sep–Dec in Australia)' },
-    { label: 'Clutch size', value: '15–30 eggs (up to 3 clutches/season)' },
+    { label: 'Clutch size', value: '11–30 eggs, several clutches possible per season' },
     { label: 'Incubation', value: '55–75 days at 28–31 °C' },
     { label: 'Sex chromosomes', value: 'Typically ZZ in males and ZW in females' },
     { label: 'Hatchling size', value: 'Around 8–10 cm including the tail' },
-    { label: 'Nesting behavior', value: 'Self-dug sand depressions' },
+    { label: 'Nesting behavior', value: 'A tunnel ending in a nest chamber' },
     { label: 'Temperature effect', value: 'High incubation temperatures can cause ZZ embryos to develop as females.' },
   ],
 }
@@ -135,7 +135,7 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       name: 'Parasiten (Kokzidien, Oxyuren, Milben)',
       cause: 'Belastetes Futter, Stress, Neuzugänge',
       signs: 'Gewichtsverlust, übelriechender Kot, gereizte Kloake, Appetitlosigkeit',
-      prevention: '60 Tage Quarantäne, Kotprobe/PCR, Futterhygiene',
+      prevention: 'Quarantäne, Kotuntersuchung nach Rücksprache und Futterhygiene',
     },
     {
       name: 'Adenovirus (Atadenovirus)',
@@ -185,7 +185,7 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       name: 'Parasites (Coccidia, Pinworms, Mites)',
       cause: 'Contaminated feeders, stress, new arrivals',
       signs: 'Weight loss, foul feces, vent irritation, anorexia',
-      prevention: 'Quarantine 60 days, fecal PCR, feeder hygiene',
+      prevention: 'Quarantine, vet-guided faecal testing and feeder hygiene',
     },
     {
       name: 'Adenovirus (Atadenovirus)',
