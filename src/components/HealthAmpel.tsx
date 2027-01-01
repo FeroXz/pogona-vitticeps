@@ -73,26 +73,26 @@ export function HealthAmpel() {
 
   return (
     <section id="health" className="my-12 border-y border-border/60 py-8 bg-surface">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <h2 className="folio-kicker text-center mb-6 text-accent">
           {isDe ? "Gesundheits-Check" : "Health check"}
         </h2>
-        <p className="text-center text-muted-foreground mb-8 max-w-xl">
+        <p className="text-center text-muted-foreground mb-8 max-w-xl mx-auto">
           {isDe ? "Prüfe dein Tier täglich auf diese Warnsignale. Bei hoher Dringlichkeit sofort tierärztlichen Rat einholen." : "Check your dragon daily for these warning signs. At high severity contact a vet immediately."}
         </p>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
           {items.map((item, i) => (
             <div
               key={i}
-              className={`p-4 rounded-xl border ${item.high ? "border-accent bg-accent/10" : "border-border/40 bg-surface"} transition-colors`}
+              className={`min-w-0 p-4 rounded-xl border ${item.high ? "border-accent bg-accent/10" : "border-border/40 bg-surface"} transition-colors`}
             >
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex flex-col items-start gap-2 mb-2">
                 <Badge variant={item.high ? "terracotta" : "ochre"}>
                   {isDe ? (item.high ? "hoch" : "mittel") : (item.high ? "high" : "medium")}
                 </Badge>
-                <strong className="text-foreground">{lang === "de" ? item.deKey : item.enKey}</strong>
+                <strong className="text-foreground [overflow-wrap:anywhere] hyphens-auto">{lang === "de" ? item.deKey : item.enKey}</strong>
               </div>
-              <p className="text-body-sm text-muted-foreground line-clamp-2">{lang === "de" ? item.deDesc : item.enDesc}</p>
+              <p className="text-body-sm text-muted-foreground">{lang === "de" ? item.deDesc : item.enDesc}</p>
             </div>
           ))}
         </div>

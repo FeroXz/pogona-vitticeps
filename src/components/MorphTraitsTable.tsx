@@ -48,13 +48,13 @@ export function MorphTraitsTable() {
         </p>
       ) : (
         <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
-          <table className="w-full table-fixed text-left">
+          <table className="w-full min-w-[520px] table-fixed text-left [overflow-wrap:anywhere]">
             <caption className="sr-only">
               {isDe ? "Vergleich der Merkmale von zwei ausgewählten Morphen" : "Comparison of traits of two selected morphs"}
             </caption>
             <thead>
               <tr>
-                <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{isDe ? "Merkmal / Trait" : "Attribute / Trait"}</th>
+                <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{isDe ? "Merkmal" : "Trait"}</th>
                 <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{a ? a.name : "—"}</th>
                 <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{b ? b.name : "—"}</th>
               </tr>

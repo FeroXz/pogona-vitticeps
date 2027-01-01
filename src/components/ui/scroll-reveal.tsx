@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useRef, useState, ReactNode, ReactElement } from "react"
+import React, { useEffect, useRef, useState, type ReactNode, type ReactElement } from "react"
 
 interface ScrollRevealProps {
   children: ReactNode

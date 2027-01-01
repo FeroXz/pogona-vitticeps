@@ -27,7 +27,7 @@ const plantFoodsData: Record<Language, string[]> = {
     'Endivie / Frisée',
     'Chicorée / Radicchio',
     'Rucola',
-    'Senfkohlblätter',
+    'Senfblätter',
     'Speiserübenblätter (z. B. Mairübe)',
     'Blattkohl (Collard Greens)',
     'Grünkohl (in Maßen)',

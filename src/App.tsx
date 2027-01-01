@@ -51,6 +51,9 @@ function AppContent() {
         requestAnimationFrame(() => {
           document.getElementById("biology")?.scrollIntoView({ behavior: "smooth" })
         })
+      } else if (id) {
+        // Sections are rendered by React, so the browser cannot resolve deep links itself
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
       }
     }
     handleHash()

@@ -88,7 +88,7 @@ const lightingSpecsData: Record<Language, LightingSpec[]> = {
       control: '',
       schedule: '',
       purpose: '',
-      note: 'Kein sichtbares Licht — stört den Biorhythmus',
+      note: 'Ohne sichtbares Licht, denn Licht in der Nacht stört den Biorhythmus',
     },
   ],
   en: [
@@ -130,7 +130,7 @@ const lightingSpecsData: Record<Language, LightingSpec[]> = {
       control: '',
       schedule: '',
       purpose: '',
-      note: 'No light — disrupts circadian',
+      note: 'Emits no light, as light at night disrupts the circadian rhythm',
     },
   ],
 }
@@ -147,7 +147,7 @@ const substrateOptionsData: Record<Language, SubstrateOption[]> = {
   ],
   en: [
     { name: 'Sand–loam mix (70/30)', recommended: true, notes: 'Natural, holds burrows, low impaction risk when deep' },
-    { name: 'Excavator clay (ZooMed)', recommended: true, notes: 'Hardens into diggable tunnels, zero impaction' },
+    { name: 'Excavator clay (ZooMed)', recommended: true, notes: 'Hardens into stable tunnels, ideal for digging' },
     { name: 'Stone Desert (Exo Terra)', recommended: true, notes: 'Clay-sand blend, naturalistic, molds well' },
     { name: 'Bioactive (ABG mix + cleanup crew)', recommended: true, notes: 'Self-cleaning, requires establishment period' },
     { name: 'Calcium sand / Vita-Sand', recommended: false, notes: 'High impaction risk, clumps when wet' },
@@ -206,8 +206,8 @@ const dosAndDontsData: Record<Language, { do: string[]; dont: string[] }> = {
       'Während der Häutung Haut abziehen oder unnötig stören',
       'Wildfänge kaufen (illegal, stark parasitiert)',
       'Nachtabsenkung vernachlässigen (stört Biorhythmus)',
-      'Kein Morgenlicht sofort auf volle Leistung schalten',
-      'Nicht während der Ruhephase füttern',
+      'Morgenlicht sofort auf volle Leistung schalten',
+      'Während der Ruhephase füttern',
     ],
   },
   en: {

@@ -43,7 +43,7 @@ const threatsData: Record<Language, Array<{ threat: string; severity: string; de
     { threat: 'Eingeschleppte Räuber', severity: 'Gering', detail: 'Verwilderte Katzen und Füchse im Umfeld von Siedlungen' },
     { threat: 'Lebensraumverlust', severity: 'Gering', detail: 'Landwirtschaftliche Ausdehnung an den Arealrändern' },
     { threat: 'Buschbrände', severity: 'Mittel', detail: 'Zunehmende Häufigkeit & Intensität zerstören Habitate & Beutetiere' },
-    { threat: 'Infektionskrankheiten', severity: 'Gering–Mittel', detail: 'Adenovirus, Chlamydien, Mykoplasmen in Wildpopulationen' },
+    { threat: 'Infektionskrankheiten', severity: 'Gering–Mittel', detail: 'Adenoviren wurden auch bei freilebenden Bartagamen nachgewiesen' },
     { threat: 'Überweidung', severity: 'Gering', detail: 'Verringert Pflanzendeckung & Insektenbiomasse in Randarealen' },
   ],
   en: [
@@ -53,7 +53,7 @@ const threatsData: Record<Language, Array<{ threat: string; severity: string; de
     { threat: 'Feral predators', severity: 'Low', detail: 'Cats, foxes in peri-urban areas' },
     { threat: 'Habitat fragmentation', severity: 'Low', detail: 'Agricultural expansion at range margins' },
     { threat: 'Wildfire / Brush fire', severity: 'Medium', detail: 'Increasing in Australia; destroys ground-nesting sites and prey' },
-    { threat: 'Disease outbreaks (chlamydia, mycoplasma)', severity: 'Medium', detail: 'Can spread via captive breeding or transport' },
+    { threat: 'Infectious diseases', severity: 'Low–Medium', detail: 'Adenoviruses have also been detected in free-ranging bearded dragons' },
     { threat: 'Overgrazing', severity: 'Low', detail: 'Reduces plant cover & insect biomass in marginal areas' },
   ],
 }
@@ -94,7 +94,7 @@ const howToHelpData: Record<Language, string[]> = {
 
 const purchasingChecklistData: Record<Language, string[]> = {
   de: [
-    'CB (Nachzucht) — niemals WC (Wildfang) oder CH (Farmzucht)',
+    'CB (Nachzucht) — niemals WC (Wildfang) oder CH (in Gefangenschaft aus Wildeiern geschlüpft)',
     'Züchter zeigt Elterntiere und Haltungsbedingungen',
     'Vorbefunde und bisherige Behandlungen erfragen',
     'Fütterungs- und Supplementierungsprotokoll liegt vor',

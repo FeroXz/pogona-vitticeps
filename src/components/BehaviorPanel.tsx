@@ -87,18 +87,13 @@ export function BehaviorPanel() {
             {isDe ? "Licht, Jahreszeit und Temperatur verschieben die aktiven Phasen. Vergleiche mehrere Tage im selben Terrarium." : "Light, season and temperature shift activity periods. Compare several days in the same enclosure."}
           </p>
           <div className="relative space-y-6 border-l-2 border-accent pl-6">
-            {routine[lang].map(([phase, description], i) => {
-              const last = i === routine[lang].length - 1
-              return (
+            {routine[lang].map(([phase, description]) => (
                 <div key={phase} className="relative grid sm:grid-cols-[1fr_2fr] gap-1 sm:gap-5 py-4 items-baseline">
-                  <div className="absolute -left-[16px] top-4 w-3 h-3 rounded-full border-2 border-accent bg-surface-warm" />
-                  <div className="absolute -left-[14px] top-5 w-1 h-1 bg-accent" />
-                  {!last && <div className="absolute -left-[15px] top-5 bottom-[30px] w-[1px] bg-accent/30" />}
+                  <div className="absolute -left-[31px] top-5 w-3 h-3 rounded-full border-2 border-accent bg-surface-warm" aria-hidden="true" />
                   <span className="font-serif text-heading-sm text-foreground">{phase}</span>
                   <span className="text-body-sm text-muted-foreground leading-relaxed">{description}</span>
                 </div>
-              )
-            })}
+            ))}
           </div>
           <a className="text-body-sm underline underline-offset-4 mt-6 block" href={sources.activity[1]}>{sources.activity[0]}</a>
         </section>

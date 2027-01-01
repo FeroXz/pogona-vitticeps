@@ -91,7 +91,7 @@ export function CareGuide() {
       subtitle: isDe ? "Feuchtigkeit, Häutung und Wartung" : "Moisture, shedding, and maintenance",
       specs: [
         { title: isDe ? "Tag rF" : "Day RH", value: "30–40%", note: isDe ? "Querlüftung verhindert Stagnation" : "Cross-ventilation prevents stagnation" },
-        { title: isDe ? "Nacht rF" : "Night RH", value: "50–60%", note: isDe ? "Natürlicher Anstieg bei Abkühlung" : "Natural rise as temperatures cool" },
+        { title: isDe ? "Nacht rF" : "Night RH", value: isDe ? "Kein eigener Zielwert" : "No separate target", note: isDe ? "Beim Abkühlen steigt die relative Feuchte an" : "Relative humidity rises as air cools" },
         { title: isDe ? "Feuchtversteck" : "Humid hide", value: isDe ? "Immer verfügbar" : "Always available", note: isDe ? "Feuchtes Sphagnum für saubere Häutung" : "Damp sphagnum moss for clean shedding" },
         { title: isDe ? "Trinkwasser" : "Drinking water", value: isDe ? "Täglich frisch" : "Fresh daily", note: isDe ? "Flache Schale reinigen und neu befüllen" : "Wash and refill a shallow bowl" },
       ],
@@ -318,12 +318,12 @@ function LightingGradient() {
         <div className="bg-blue-400" style={{ width: "35%" }} />
       </div>
       <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
-        <span>{isDe ? "Sonnenplatz:" : "Basking spot"}</span>
+        <span>{isDe ? "Sonnenplatz" : "Basking spot"}</span>
         <span>{isDe ? "Abkühlender Bereich" : "Cool area"}</span>
       </div>
       <p className="text-caption text-muted-foreground leading-relaxed">
         {isDe
-          ? "Messen Sie die Oberflächentemperatur mit einem Infrarot-Thermometer. Der Gradient gibt an, warum Schatten- und Versteckplätze existieren."
+          ? "Messen Sie die Oberflächentemperatur mit einem Infrarot-Thermometer. Der Gradient zeigt, wozu Schatten- und Versteckplätze dienen."
           : "Measure surface temperature with an IR thermometer. The gradient shows why shaded retreats exist."}
       </p>
     </div>

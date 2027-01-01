@@ -33,7 +33,7 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
     },
     {
       name: 'Zähne und Kieferrand',
-      detail: 'Die Zähne sitzen acrodont am Kieferrand. Die hinteren Zähne bilden eine feste Kauleiste und werden im Laufe des Lebens abgenutzt. Die vorderen Zähne sitzen seitlich am Kiefer.',
+      detail: 'Die Zähne sitzen acrodont am Kieferrand. Die hinteren Zähne bilden eine feste Kauleiste und werden im Laufe des Lebens abgenutzt. Die vorderen Zähne sitzen an der Innenseite des Kiefers.',
     },
     {
       name: 'Schwanz',

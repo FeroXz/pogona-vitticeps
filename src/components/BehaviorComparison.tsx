@@ -1,7 +1,7 @@
 import { behaviors, topics, type Behavior } from "@/data/behavior"
 import { useLanguage } from "@/i18n/language-provider"
 
-export function findBehavior(title: string): Behavior | null {
+function findBehavior(title: string): Behavior | null {
   const normalized = title.trim().toLowerCase()
   return behaviors.find(b =>
     b.de[0].trim().toLowerCase() === normalized || b.en[0].trim().toLowerCase() === normalized
@@ -23,7 +23,7 @@ function BehaviorCard({ behavior }: { behavior: Behavior | null }) {
       <p className="folio-kicker mb-2">{topics[behavior.topic][lang]}</p>
       <h4 className="font-serif text-heading-lg text-foreground [overflow-wrap:anywhere]">{name}</h4>
       <p className="mt-2 text-body-sm leading-relaxed">{observation}</p>
-      <p className="mt-2 text-body-xs text-muted-foreground leading-relaxed">{meaning}</p>
+      <p className="mt-2 text-body-sm text-muted-foreground leading-relaxed">{meaning}</p>
     </figure>
   )
 }
