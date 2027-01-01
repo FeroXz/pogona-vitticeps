@@ -3,6 +3,14 @@ import { useState } from "react"
 import { Plus, Search } from "lucide-react"
 
 const sources = {
+  activity: ["Journal of Animal Ecology", "https://doi.org/10.1111/1365-2656.70091"],
+  regions: ["Smith et al. · Proceedings B", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920320/"],
+  embryo: ["Frontiers in Physiology", "https://doi.org/10.3389/fphys.2018.00278"],
+  capture: ["PubMed · Prey capture", "https://pubmed.ncbi.nlm.nih.gov/17368008/"],
+  sight: ["PubMed · Delboeuf illusion", "https://pubmed.ncbi.nlm.nih.gov/30896231/"],
+  cognition: ["PubMed · Social cognition", "https://pubmed.ncbi.nlm.nih.gov/29291066/"],
+  choice: ["Applied Animal Behaviour Science · Preferences", "https://www.sciencedirect.com/science/article/pii/S0168159125003867"],
+  enrichment: ["Applied Animal Behaviour Science · Enrichment", "https://www.sciencedirect.com/science/article/pii/S0168159125002497"],
   tracking: ["Molecular Ecology · Wild et al.", "https://doi.org/10.1111/mec.16404"],
   wildDiet: ["Zoo Biology · Pogona vitticeps", "https://doi.org/10.1002/zoo.21209"],
   learning: ["Animal Cognition · Social learning", "https://doi.org/10.1007/s10071-014-0803-7"],
@@ -200,20 +208,135 @@ export function ResearchNote({ chapter }: { chapter: keyof typeof studies }) {
   )
 }
 
+const features = {
+  habitat: {
+    title: ["Ein Tag zwischen Sonne und Schatten", "A day between sun and shade"],
+    entries: [
+      ["activity", "Was ein Wetterbericht übersieht",
+        "Auf einer Lichtung liegen ein besonnter Stein, ein Ast im Wind und ein Platz unter einem Strauch nur wenige Schritte auseinander. Obwohl die Wetterstation für alle drei Orte dieselbe Lufttemperatur melden würde, nimmt eine Bartagame dort unterschiedlich viel Wärme auf. Sonne, Luftbewegung und der Kontakt zum Untergrund wirken gleichzeitig.",
+        "What a weather report misses",
+        "A sunny rock, a branch in the wind and a patch beneath a shrub may be just a few steps apart. A weather station would report the same air temperature for all three places, yet a dragon gains heat at different rates in each one. Sunlight, air movement and contact with the ground all play a part."],
+      ["activity", "Kupfermodelle im Buschland",
+        "Wie lässt sich messen, welche Plätze einem Tier zur Wahl stehen? In einer Feldstudie verteilte das Forschungsteam Kupfermodelle in verschiedenen Kleinlebensräumen. Die Modelle erwärmten sich und kühlten ab, ohne ihren Platz zu wechseln. Gleichzeitig lieferten Sensoren an 40 frei lebenden Bartagamen Daten über Temperatur und Bewegung. So konnten die Forschenden die verfügbaren Plätze mit denen vergleichen, die die Tiere tatsächlich nutzten.",
+        "Copper models in the bush",
+        "How can researchers measure the options available to a dragon? In one field study, the team placed copper models in different microhabitats. Each model warmed and cooled in place. Meanwhile, sensors on 40 wild dragons recorded temperature and movement. The researchers could then compare the conditions available with those the dragons experienced."],
+      ["activity", "Viel unterwegs oder kurz besonders schnell?",
+        "Im australischen Sommer waren die untersuchten Tiere insgesamt am aktivsten. Die höchsten Bewegungsspitzen erreichten sie dagegen im Frühjahr. Der Unterschied lässt sich auch im Terrarium beobachten. Wer nur die schnellste Jagd des Tages filmt, erfährt wenig darüber, wie lange das Tier herumläuft. Halte deshalb auch längere Ruhephasen und langsame Ortswechsel fest.",
+        "Active for longer or faster in short bursts?",
+        "The dragons were most active overall in the Australian summer, while peak movement performance was highest in spring. The distinction matters when watching a pet too. Filming the fastest chase tells you little about how long a dragon spends moving. Record long pauses and slow changes of position as well."],
+    ],
+  },
+  diet: {
+    title: ["Vom ersten Blick bis zum Bissen", "From first glance to first bite"],
+    entries: [
+      ["sight", "Wenn die Schale die Portion größer wirken lässt",
+        "In einem Versuch wählten Bartagamen bei unterschiedlich großen Futtermengen häufiger die größere Portion. Dann erhielten sie zwei gleich große Portionen auf unterschiedlich großen Tellern. Nun wählten sie häufiger den kleineren Teller. Diese optische Täuschung heißt Delboeuf-Illusion. Der Rand um ein Objekt kann beeinflussen, wie groß es erscheint.",
+        "When a dish makes a portion look larger",
+        "When offered different amounts of food, dragons in an experiment tended to choose the larger portion. Researchers then placed equal amounts on plates of different sizes. The dragons chose the smaller plate more often. This is known as the Delboeuf illusion. The border around an object can affect how large it appears."],
+      ["capture", "Die Zunge als Tastorgan",
+        "Ein Blatt liegt flach auf dem Boden, eine Grille kann im letzten Moment abspringen. Beim Zugreifen stimmen Bartagamen die Bewegungen von Zunge und Kiefer auf die Nahrung ab. Dabei liefert der Kontakt der Zunge mit dem Futter zusätzliche Sinnesreize. Die Bewegungsabläufe unterscheiden sich je nach Beute bereits innerhalb eines einzigen Zugriffs.",
+        "The tongue as a touch sensor",
+        "A leaf lies flat while a cricket can jump at the last moment. Dragons adjust tongue and jaw movements to the food they are catching. Contact between the tongue and the food provides additional sensory information. Differences between food types can be detected within a single strike."],
+      ["food", "Futterwahl im Alltag beobachten",
+        "Wenn ein Tier regelmäßig nur einzelne Zutaten frisst, lohnt sich ein Blick auf die Präsentation. Lege zwei bereits bekannte Blattarten gut erreichbar nebeneinander und tausche beim nächsten Mal die Seiten. Verwende dieselbe Schale und ähnliche Stückgrößen. Notiere, was zuerst gewählt wird und was am Ende fehlt. Die erste Wahl und die größte gefressene Menge können verschieden sein.",
+        "Observing food choices at home",
+        "If a dragon consistently picks out one ingredient, look at how the food is presented. Place two familiar greens side by side within easy reach and swap sides next time. Keep the dish and piece sizes similar. Record both the first choice and what has gone by the end. The first item chosen may differ from the one eaten in the largest quantity."],
+    ],
+  },
+  behavior: {
+    title: ["Wie Bartagamen ihre Umgebung wahrnehmen", "How dragons perceive their surroundings"],
+    entries: [
+      ["regions", "Ein heller Rücken und ein dunkler Bart",
+        "Die einzelnen Körperregionen können ihre Farbe unterschiedlich verändern. Bei höheren Temperaturen reflektierte die Oberseite der untersuchten Tiere mehr Licht. An Bart und Brust zeigten sich besonders deutliche Veränderungen bei sozialen Begegnungen. Ein dunkler Bart kann deshalb gleichzeitig mit einem hellen Rücken auftreten. Schau auch darauf, wohin das Tier blickt und wie es seinen Körper hält.",
+        "A pale back and a dark beard",
+        "Different parts of the body can change colour independently. At warmer temperatures the upper surface of the dragons in one study reflected more light. The beard and chest showed especially pronounced changes during social encounters. A dark beard can therefore appear alongside a pale back. Also watch where the dragon looks and how it holds its body."],
+      ["cognition", "Einem Blick folgen und eine Aufgabe lernen",
+        "Forschende verglichen zwei Fähigkeiten erwachsener Bartagamen. Die Tiere sollten einmal der Blickrichtung eines Artgenossen folgen und in einem anderen Versuch durch Zuschauen eine Aufgabe lernen. Die Gruppen unterschieden sich beim Lerntempo, beim Blickfolgen zeigte sich dagegen kein messbarer Einfluss der früheren Bruttemperatur. Eine einzelne Aufgabe sagt also wenig über die gesamte Lernfähigkeit aus.",
+        "Following a gaze and learning a task",
+        "Researchers compared two abilities in adult dragons. In one test the animals followed another dragon’s gaze. In another they learned a task by watching. The groups differed in learning speed, while incubation temperature had no detectable effect on gaze following. Performance in one task tells us little about the full range of learning abilities."],
+      ["choice", "Warum der erste Eindruck täuschen kann",
+        "Ein neuer Ast bleibt tagelang unbenutzt, während das Tier immer wieder auf den alten Stein steigt. In Wahlversuchen beeinflusste die bisherige Einrichtung, wo Bartagamen ihre Zeit verbrachten. Erst beim zweiten Test zeigte sich über die Gruppe hinweg eine Vorliebe für naturnah eingerichtete Bereiche. Gib dem Tier Zeit und prüfe zugleich, ob der neue Platz sicher erreichbar ist.",
+        "Why first impressions can mislead",
+        "A new branch may go unused for days while a dragon keeps returning to a familiar rock. In choice tests, previous housing influenced where dragons spent time. A group preference for naturalistic surroundings appeared only on the second test. Allow time for exploration and check that the new perch is easy to reach safely."],
+    ],
+  },
+  biology: {
+    title: ["Vom Ei zum Jungtier", "From egg to hatchling"],
+    entries: [
+      ["embryo", "Bei der Eiablage",
+        "Wenn das Weibchen das Ei ablegt, hat die Entwicklung längst begonnen. Unter dem Mikroskop sind bereits die Umrisse der Augenlinse und frühe Strukturen des Innenohrs erkennbar. Auch die Anlagen von Ober- und Unterkiefer lassen sich unterscheiden. Die folgenden Zeitangaben stammen aus einer dokumentierten Entwicklungsreihe. Je nach Brutbedingungen kann der Verlauf abweichen.",
+        "At egg laying",
+        "Development is already well under way when the female lays her egg. Under a microscope, researchers can distinguish the outline of the lens and early structures of the inner ear. The beginnings of the upper and lower jaws are visible too. The timings below describe one documented developmental series and may vary with incubation conditions."],
+      ["embryo", "Wie Zehen und Krallen entstehen",
+        "Etwa 15 Tage nach der Ablage sahen die Enden der Gliedmaßen in dieser Studie noch wie kleine Platten aus. Wenige Tage später zeichneten sich Furchen zwischen den künftigen Zehen ab. An den Hinterbeinen waren die Zehen um Tag 24 ausgebildet. Um Tag 28 ließen sich an Vorder- und Hinterfüßen erste Krallen erkennen.",
+        "How toes and claws form",
+        "About 15 days after laying, the limb tips in this study still resembled little plates. A few days later grooves appeared between the future toes. By about day 24 the toes had formed on the hind feet. Around day 28 the first claws were visible on both front and hind feet."],
+      ["embryo", "Die erste Zeichnung",
+        "Die ersten Schuppen zeigten sich an Kehle, Hals und Rücken. Um Tag 32 trat auf dem Rücken Pigment hervor, während am Bauch bereits Schuppen sichtbar waren. Später folgten unter anderem Augenlider und Schwanz. Beim Schlupf um Tag 60 ähnelte das Muster schon dem eines Jungtiers. Der Schlupftag dieser Studie eignet sich deshalb nur als Beispiel für den zeitlichen Ablauf.",
+        "The first markings",
+        "The first scales appeared on the throat, neck and back. Around day 32 pigment appeared on the back and scales were visible on the belly. The eyelids and tail followed later. By hatching, around day 60 in this study, the pattern already resembled that of a juvenile. The hatch date illustrates the timing in this particular series."],
+    ],
+  },
+  care: {
+    title: ["Beschäftigung mit Wahlmöglichkeiten", "Enrichment through choice"],
+    entries: [
+      ["enrichment", "Was macht eine Einrichtung interessant?",
+        "Ein breiter Ast kann als Aussichtspunkt, Weg zu einer zweiten Ebene und Schattenspender dienen. Überlege bei jedem Gegenstand, was das Tier damit tun kann. In einer Studie näherten sich Bartagamen aus abwechslungsreicher eingerichteten Terrarien einem unbekannten Gegenstand häufiger. Ob ein bestimmtes Tier eine neue Struktur freiwillig nutzt, lässt sich direkt beobachten.",
+        "What makes a furnishing interesting?",
+        "A broad branch can provide a lookout, a route to another level and shade below. Consider what the animal can do with each item. In one study, dragons from more varied enclosures approached an unfamiliar object more frequently. Watch whether your own dragon chooses to use a new feature."],
+      ["welfare", "Eine zweite Route einrichten",
+        "Lass den vertrauten Zugang zum Sonnenplatz bestehen. Ergänze einen zweiten, flacheren Aufstieg aus fest verankerter Korkrinde. Prüfe, ob das Tier darauf Halt findet, wenden und ohne Sprung absteigen kann. Kontrolliere anschließend den kleinsten erreichbaren Abstand zu Wärme- und UVB-Lampen. Auch unter dem neuen Aufstieg darf keine enge Falle entstehen.",
+        "Create a second route",
+        "Keep the familiar approach to the basking spot. Add a gentler second route using firmly secured cork bark. Check that the dragon has grip, can turn and can descend without jumping. Recheck the closest accessible distance to the heat and UVB lamps. Make sure the new ramp leaves no narrow trapping spaces underneath."],
+      ["choice", "Eine Woche lang beobachten",
+        "Wähle für eine kleine Beobachtungsreihe morgens, mittags und nachmittags je einen festen Zeitpunkt. Notiere Aufenthaltsort, Tätigkeit und den zuletzt benutzten Weg. Halte auch fest, ob der neue Ast gerade in der Sonne oder im Schatten liegt. Am Ende der Woche kannst du vergleichen, ob das Tier ihn zum Klettern, Ruhen oder als Durchgang nutzt. Bei einer Gefahrenstelle greifst du sofort ein.",
+        "Observe for a week",
+        "Choose a regular observation time in the morning, at midday and in the afternoon. Record location, activity and the last route used. Note whether the new branch is in light or shade. At the end of the week, compare whether the dragon uses it for climbing, resting or passing through. Correct any safety hazard immediately."],
+    ],
+  },
+} satisfies Record<keyof typeof chapters, { title: [string, string]; entries: Note[] }>
+
+function ChapterFeature({ chapter }: { chapter: keyof typeof chapters }) {
+  const { isDe } = useLanguage()
+  const { title, entries } = features[chapter]
+  return (
+    <article className="my-12 border-t border-border pt-8" data-feature={chapter}>
+      <h3 className="font-serif text-display-sm text-foreground mb-7">{title[isDe ? 0 : 1]}</h3>
+      <div className="grid gap-8 lg:grid-cols-3">
+        {entries.map(([source, de, bodyDe, en, bodyEn]) => (
+          <div key={de} className="min-w-0">
+            <h4 className="font-serif text-heading-lg text-foreground mb-3">{isDe ? de : en}</h4>
+            <p className="text-body leading-relaxed max-w-[65ch]">{isDe ? bodyDe : bodyEn}</p>
+            <a className="inline-block mt-3 text-body-sm underline underline-offset-4" href={sources[source][1]}>
+              {isDe ? "Quelle" : "Source"} · {sources[source][0]}
+            </a>
+          </div>
+        ))}
+      </div>
+    </article>
+  )
+}
+
 export function NoteSearch() {
   const { isDe } = useLanguage()
   const [query, setQuery] = useState("")
   const term = query.trim().toLowerCase()
-  const results = term ? [...Object.values(studies), ...Object.values(chapters).flat()].filter(([, de, bodyDe, en, bodyEn]) =>
+  const matches = ([, de, bodyDe, en, bodyEn]: Note) =>
     (isDe ? de + " " + bodyDe : en + " " + bodyEn).toLowerCase().includes(term)
-  ) : []
+  const results = term ? [
+    ...Object.values(features).flatMap(({ title, entries }) =>
+      title[isDe ? 0 : 1].toLowerCase().includes(term) ? entries : entries.filter(matches)
+    ),
+    ...Object.values(studies).filter(matches),
+    ...Object.values(chapters).flat().filter(matches),
+  ] : []
   return (
     <div role="search" className="mb-8">
       <label className="flex items-center gap-3 px-5 rounded-full border border-foreground/30 max-w-xl focus-within:ring-2 focus-within:ring-accent">
         <Search aria-hidden="true" size={18} className="text-muted-foreground shrink-0" />
         <input type="search" className="w-full min-w-0 bg-transparent py-3 outline-none text-base text-foreground"
-          aria-label={isDe ? "Fragen und Studien durchsuchen" : "Search questions and studies"}
-          placeholder={isDe ? "Fragen und Studien durchsuchen …" : "Search questions and studies …"}
+          aria-label={isDe ? "Beiträge durchsuchen" : "Search articles and questions"}
+          placeholder={isDe ? "Beiträge durchsuchen …" : "Search articles and questions …"}
           value={query} onChange={(event) => setQuery(event.target.value)} />
       </label>
       <div role="status" className="text-body-sm text-muted-foreground mt-2">
@@ -228,7 +351,12 @@ export function NoteSearch() {
 }
 
 export function FieldNotes({ chapter }: { chapter: keyof typeof chapters }) {
-  return <NoteList notes={chapters[chapter]} />
+  return (
+    <>
+      <ChapterFeature chapter={chapter} />
+      <NoteList notes={chapters[chapter]} />
+    </>
+  )
 }
 
 function NoteList({ notes, search = false }: { notes: Note[]; search?: boolean }) {
