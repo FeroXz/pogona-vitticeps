@@ -28,7 +28,7 @@ const plantFoodsData: Record<Language, string[]> = {
     'Chicorée / Radicchio',
     'Rucola',
     'Senfkohlblätter',
-    'Rübenblätter (Turnip Greens)',
+    'Speiserübenblätter (z. B. Mairübe)',
     'Blattkohl (Collard Greens)',
     'Grünkohl (in Maßen)',
     'Butternusskürbis',
@@ -133,28 +133,69 @@ const feedingScheduleData: Record<Language, FeedingRow[]> = {
   ],
 }
 
+export const plantSources = {
+  avoid: ["APES · CareBase", "https://carebase.apes.org.uk/books/reptile-food-nutrition/page/foods-to-never-feed"],
+  onions: ["PetMD", "https://www.petmd.com/reptile/bearded-dragon-care-sheet"],
+  greens: ["VCA Animal Hospitals", "https://vcahospitals.com/know-your-pet/bearded-dragons-feeding"],
+} as const
+
+type PlantWarning = {
+  source: keyof typeof plantSources
+  de: [name: string, reason: string]
+  en: [name: string, reason: string]
+}
+
+export const plantWarnings: PlantWarning[] = [
+  {
+    source: 'onions',
+    de: ['Zwiebeln und Frühlingszwiebeln', 'Auch die grünen Röhren gehören zur Zwiebel. Lass sie beim Schneiden von Salat weg und stelle die Portion für die Bartagame vor dem Mischen beiseite.'],
+    en: ['Onions and spring onions', 'The green tops of scallions are part of the onion too. Set aside the dragon’s portion before mixing onions into a salad.'],
+  },
+  {
+    source: 'avoid',
+    de: ['Schnittlauch, Knoblauch und Lauch', 'Diese Lauchgewächse gehören nicht in die Futterschale. Prüfe besonders Kräutermischungen und fertig geschnittenes Suppengrün auf kleine Stücke.'],
+    en: ['Chives, garlic and leeks', 'Keep these alliums out of the food bowl. Check mixed herbs and pre-cut soup vegetables for small pieces.'],
+  },
+  {
+    source: 'avoid',
+    de: ['Avocado', 'Auch das weiche Fruchtfleisch ist ungeeignet. Das Entfernen von Schale und Kern macht Avocado für Bartagamen nicht sicher.'],
+    en: ['Avocado', 'Avoid the soft flesh as well. Removing the skin and stone does not make avocado safe for a dragon.'],
+  },
+  {
+    source: 'avoid',
+    de: ['Rhabarber', 'Die Blätter enthalten besonders viel Oxalsäure. Verwende weder Blätter noch Stiele als Futter, auch wenn sie beim Ernten im Garten übrig bleiben.'],
+    en: ['Rhubarb', 'The leaves are particularly high in oxalic acid. Keep both leaves and stalks out of the bowl, including trimmings from the garden.'],
+  },
+  {
+    source: 'avoid',
+    de: ['Tomatengrün und rohe Kartoffeln', 'Blätter und Stängel von Tomaten und Kartoffeln können giftige Pflanzenstoffe enthalten. Sortiere auch grüne Kelchblätter, Kartoffelkeime und rohe Kartoffelschalen aus.'],
+    en: ['Tomato foliage and raw potatoes', 'Tomato and potato leaves and stems can contain toxic compounds. Discard the green caps of tomatoes, potato sprouts and raw potato peelings too.'],
+  },
+  {
+    source: 'avoid',
+    de: ['Hahnenfuß und andere giftige Wildpflanzen', 'Beim Sammeln von Löwenzahn kann gelb blühender Hahnenfuß (Butterblume) mit in den Korb geraten. Auch Fingerhut und Efeu aussortieren. Verfüttere nur Pflanzen, die du sicher bestimmen kannst.'],
+    en: ['Buttercups and other poisonous wild plants', 'Yellow buttercups can end up among freshly picked dandelions. Exclude foxglove and ivy too. Only offer plants you can confidently identify as safe.'],
+  },
+]
+
+export const limitedGreens: PlantWarning = {
+  source: 'greens',
+  de: ['Spinat, Mangold und Rote-Bete-Blätter', 'Nur selten und in kleinen Mengen anbieten. Die enthaltenen Oxalate können Kalzium binden. Achte auch auf Babyspinat in Salatmischungen. Für die regelmäßige Fütterung eignen sich beispielsweise Endivie und Löwenzahn im Wechsel.'],
+  en: ['Spinach, Swiss chard and beet greens', 'Offer sparingly and in small amounts. Their oxalates can bind calcium. Check salad mixes for baby spinach too. Rotate greens such as endive and dandelion for regular feeding.'],
+}
+
 const toxicFoodsData: Record<Language, string[]> = {
   de: [
-    'Avocado (hochgiftig)',
-    'Rhabarber',
-    'Zwiebeln / Knoblauch / Lauchgewächse',
-    'Zitrusfrüchte',
-    'Spinat (viel Oxalat — nur selten)',
-    'Rote-Bete-Blätter (viel Oxalat)',
-    'Eisbergsalat (kaum Nährwert)',
+    'Zitrusfrüchte (sehr sauer)',
+    'Eisbergsalat (nährstoffarm, kein Grundfutter)',
     'Glühwürmchen / Leuchtkäfer (tödlich)',
     'Wildinsekten (Pestizide / Parasiten)',
     'Kaffee / Koffein',
     'Alkohol',
   ],
   en: [
-    'Avocado',
-    'Rhubarb',
-    'Onion / garlic / alliums',
-    'Citrus fruits',
-    'Spinach (high oxalates — occasional only)',
-    'Beet greens (high oxalates)',
-    'Lettuce (iceberg — no nutrition)',
+    'Citrus fruits (very acidic)',
+    'Iceberg lettuce (low in nutrients, unsuitable as a staple)',
     'Fireflies / lightning bugs (toxic)',
     'Wild-caught insects (pesticides/parasites)',
     'Coffee / caffeine',

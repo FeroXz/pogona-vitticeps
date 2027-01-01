@@ -2,7 +2,10 @@ import { useLanguage } from "@/i18n/language-provider"
 import { useState } from "react"
 import { Plus, Search } from "lucide-react"
 
+import { limitedGreens, plantSources, plantWarnings } from "@/data/diet"
+
 const sources = {
+  ...plantSources,
   activity: ["Journal of Animal Ecology", "https://doi.org/10.1111/1365-2656.70091"],
   regions: ["Smith et al. · Proceedings B", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920320/"],
   embryo: ["Frontiers in Physiology", "https://doi.org/10.3389/fphys.2018.00278"],
@@ -317,6 +320,12 @@ function ChapterFeature({ chapter }: { chapter: keyof typeof chapters }) {
   )
 }
 
+const plantNotes: Note[] = plantWarnings.map(({ source, de, en }) => [
+  source, "Nicht verfüttern · " + de[0], de[1], "Do not feed · " + en[0], en[1],
+])
+plantNotes.push([limitedGreens.source, "Nur selten · " + limitedGreens.de[0], limitedGreens.de[1],
+  "Offer sparingly · " + limitedGreens.en[0], limitedGreens.en[1]])
+
 export function NoteSearch() {
   const { isDe } = useLanguage()
   const [query, setQuery] = useState("")
@@ -327,6 +336,7 @@ export function NoteSearch() {
     ...Object.values(features).flatMap(({ title, entries }) =>
       title[isDe ? 0 : 1].toLowerCase().includes(term) ? entries : entries.filter(matches)
     ),
+    ...plantNotes.filter(matches),
     ...Object.values(studies).filter(matches),
     ...Object.values(chapters).flat().filter(matches),
   ] : []

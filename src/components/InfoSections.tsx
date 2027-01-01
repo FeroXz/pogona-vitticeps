@@ -4,7 +4,7 @@ import { FieldNotes, NoteSearch, ResearchNote } from "./FieldNotes"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import { getDietData } from "@/data/diet"
+import { getDietData, limitedGreens, plantSources, plantWarnings } from "@/data/diet"
 import { getBehaviorData } from "@/data/behavior"
 import { getBiologyData } from "@/data/biology"
 import { useReveal } from "@/hooks/useReveal"
@@ -210,6 +210,50 @@ function DietPanel() {
         </ul>
       </div>
 
+      <section aria-labelledby="unsafe-plants" className="border-t border-border pt-7">
+        <div className="flex flex-wrap items-baseline gap-3 justify-between">
+          <h3 id="unsafe-plants" className="font-serif text-heading-lg text-foreground">
+            {isDe ? "Diese Pflanzen nicht verfüttern" : "Plants to keep out of the food bowl"}
+          </h3>
+          <Badge variant="terracotta">{isDe ? "Nicht verfüttern" : "Do not feed"}</Badge>
+        </div>
+        <p className="mt-3 max-w-[72ch] text-body-sm text-muted-foreground">
+          {isDe
+            ? "Prüfe Salatmischungen, Küchenreste und selbst gepflückte Kräuter vor dem Füttern. Diese Pflanzen können leicht dazwischenrutschen."
+            : "Check salad mixes, kitchen scraps and freshly picked greens before feeding. These plants are easy to overlook."}
+        </p>
+        <dl className="mt-5 grid gap-x-9 sm:grid-cols-2 lg:grid-cols-3">
+          {plantWarnings.map(({ de, en }) => {
+            const [name, reason] = isDe ? de : en
+            return (
+              <div key={de[0]} className="border-t border-border py-5">
+                <dt className="font-serif text-heading-md text-foreground">
+                  <span className="mr-2 text-accent" aria-hidden="true">×</span>{name}
+                </dt>
+                <dd className="mt-2 text-body-sm leading-relaxed text-foreground/85">{reason}</dd>
+              </div>
+            )
+          })}
+        </dl>
+        <div className="my-4 border-l-2 border-ochre pl-5">
+          <p className="folio-kicker mb-2">{isDe ? "Nur selten anbieten" : "Offer sparingly"}</p>
+          <h4 className="font-serif text-heading-md text-foreground">{limitedGreens[lang][0]}</h4>
+          <p className="mt-2 max-w-[75ch] text-body-sm leading-relaxed">{limitedGreens[lang][1]}</p>
+        </div>
+        <p className="mt-6 max-w-[75ch] text-body-sm leading-relaxed">
+          <strong>{isDe ? "Verdacht auf Vergiftung? " : "Suspect poisoning? "}</strong>
+          {isDe
+            ? "Entferne die Futterreste und ruf sofort eine reptilienkundige Tierarztpraxis oder den tierärztlichen Notdienst an. Halte ein Foto oder eine Probe der Pflanze bereit."
+            : "Remove the remaining food and call a reptile vet or emergency clinic immediately. Keep a photo or sample of the plant for identification."}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-body-sm text-muted-foreground">
+          <span>{isDe ? "Quellen" : "Sources"}</span>
+          {Object.values(plantSources).map(([label, url]) => (
+            <a key={url} href={url} className="underline underline-offset-4">{label}</a>
+          ))}
+        </div>
+      </section>
+
       {/* Feeder Insects Table */}
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-foreground/20 mb-2">
@@ -294,7 +338,7 @@ function DietPanel() {
         </AccordionItem>
 
         <AccordionItem value="toxic">
-          <AccordionTrigger>{isDe ? "Giftige & ungeeignete Lebensmittel" : "Toxic & Unsuitable Foods"}</AccordionTrigger>
+          <AccordionTrigger>{isDe ? "Weitere ungeeignete Lebensmittel" : "Other foods to avoid"}</AccordionTrigger>
           <AccordionContent>
             <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5">
               {toxicFoods.map((item) => (
