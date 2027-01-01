@@ -9,7 +9,10 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: "genetics", test: /[\\/]src[\\/]data[\\/](genetics|morphs)\.ts$/ }],
+          groups: [
+            { name: "genetics", test: /[\\/]src[\\/]data[\\/](genetics|morphs|morphImages)\.ts$/ },
+            { name: "react", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+          ],
         },
       },
     },

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import { morphImages, photoLinks } from "../src/data/morphImages.ts"
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { profiles, references, groups } from "../src/data/morphs.ts"
@@ -34,4 +36,23 @@ test("the guide's examples match the calculator", () => {
   assert.equal(chance({ wit: "two" }, { zero: "two" }, "Wero"), 0)
   assert.equal(chance({ leather: "one", rec: "two" }, {}, "Leatherback"), 0.5)
   assert.equal(chance({ hypo: "two", trans: "two" }, { hypo: "one", trans: "one" }, "Hypo Trans"), 0.25)
+})
+
+test("every morph has its own illustration with bilingual captions and a local WebP plate", () => {
+  const cells = new Set()
+  const plates = new Set()
+  assert.deepEqual(Object.keys(morphImages).sort(), profiles.map(p => p.name).sort())
+  for (const { plate, cell, caption } of Object.values(morphImages)) {
+    assert.ok(Number.isInteger(cell) && cell >= 0 && cell < 6)
+    assert.equal(caption.length, 2)
+    assert.ok(caption.every(label => label.trim()))
+    cells.add(plate + "/" + cell)
+    plates.add(plate)
+  }
+  assert.equal(cells.size, profiles.length)
+  for (const plate of plates) {
+    const data = readFileSync(new URL(`../public/images/morphs/${plate}.webp`, import.meta.url))
+    assert.equal(data.toString("ascii", 8, 12), "WEBP")
+  }
+  for (const name of Object.keys(photoLinks)) assert.ok(morphImages[name])
 })
