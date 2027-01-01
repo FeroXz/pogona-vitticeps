@@ -38,6 +38,7 @@ export function Footer({ onNavigate }: FooterProps) {
         { num: "02", label: "Verhalten & Signale", href: "#behavior" },
         { num: "02", label: "Anatomie & Gesundheit", href: "#biology" },
         { num: "02b", label: "Genetik-Rechner", href: "#genetics" },
+        { num: "02c", label: "Morphenlexikon", href: "#morphs" },
         { num: "03", label: "Haltungsparameter", href: "#care" },
         { num: "04", label: "Artenschutz & Verantwortung", href: "#conservation" },
       ]
@@ -48,6 +49,7 @@ export function Footer({ onNavigate }: FooterProps) {
         { num: "02", label: "Behavior & Signals", href: "#behavior" },
         { num: "02", label: "Anatomy & Health", href: "#biology" },
         { num: "02b", label: "Genetics Calculator", href: "#genetics" },
+        { num: "02c", label: "Morph Guide", href: "#morphs" },
         { num: "03", label: "Husbandry Specifications", href: "#care" },
         { num: "04", label: "Conservation & Ethics", href: "#conservation" },
       ]

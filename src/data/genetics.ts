@@ -100,4 +100,4 @@ export const lines = [
   "Yellow/Citrus", "Sunburst", "Orange", "Tangerine", "Blue", "Purple/Blue", "Blue Bar",
   "Brown/Tan/Sand", "Tan", "White", "Snow", "Leucistic", "Tiger", "Pied", "Silverback",
   "German Giant", "Coral", "Rainbow", "Lemon", "High Pink", "Albino",
-]
+] as const

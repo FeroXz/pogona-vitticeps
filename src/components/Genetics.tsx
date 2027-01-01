@@ -65,7 +65,7 @@ function LinePicker({ names, change, label }: { names: string[]; change: (names:
   )
 }
 
-export function Genetics() {
+export function Genetics({ onProfile }: { onProfile: (name: string) => void }) {
   const { isDe: de, lang } = useLanguage()
   const [pair, setPair] = useState<Pair>([{}, {}])
   const [resetId, setResetId] = useState(0)
@@ -102,6 +102,9 @@ export function Genetics() {
           {de ? "Wähle die Merkmale beider Eltern. Die Schnellauswahl ergänzt Kombinationen. Die Chancen pro Jungtier aktualisieren sich sofort. „Frei“ setzt voraus, dass das Tier diese Variante nicht trägt. Bei fehlenden Angaben wähle „Unbekannt“."
             : "Select both parents’ traits. Quick add fills in combinations. Odds update instantly for each offspring. “Clear” assumes the animal has no copy of that variant. Choose “Unknown” if you lack information."}
         </p>
+        <a href="#morphs" className="inline-block mt-4 text-body-sm underline underline-offset-4">
+          {de ? "Zum Morphenlexikon und Kreuzungsschema" : "Explore the morph guide and Punnett square"}
+        </a>
         <div className="flex flex-wrap gap-2 items-center my-7">
           <span className="folio-kicker mr-2">{de ? "Beispiel laden" : "Load example"}</span>
           {examples.map(e => <button key={e.label} className={chip} onClick={() => load(e.pair)}>{e.label}</button>)}
@@ -143,8 +146,11 @@ export function Genetics() {
             {loci.map(locus => (
               <div key={locus.id} className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 items-center py-3 border-b border-border">
                 <div className="col-span-2 sm:col-span-1 flex sm:block items-baseline justify-between gap-2">
-                  <div className="text-body-sm font-semibold">{locus.name}</div>
-                  <div className="text-xs text-muted-foreground">{modes[locus.mode]}</div>
+                  <a className="text-body-sm font-semibold underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+                    href="#morphs" onClick={() => onProfile(locus.name)}>{locus.name}</a>
+                  <div className="text-xs text-muted-foreground">{modes[locus.mode]}
+                    {(locus.id === "stripe" || locus.id === "lines") && (de ? " (Annahme)" : " (assumed)")}
+                  </div>
                 </div>
                 {([0, 1] as const).map(i => (
                   <label key={i} className="min-w-0">
@@ -190,6 +196,12 @@ export function Genetics() {
               {traits.length ? (de ? `${allRows.length} ${allRows.length === 1 ? "Kombination" : "Kombinationen"} · pro Jungtier` : `${allRows.length} ${allRows.length === 1 ? "combination" : "combinations"} · per offspring`)
                 : (de ? "Wähle ein Merkmal oder lade eine Beispielpaarung." : "Choose a trait or load an example pairing.")}
             </p>
+            {traits.some(({ locus }) => locus.id === "stripe" || locus.id === "lines") && (
+              <p className="mt-4 border-l-2 border-accent pl-4 text-body-sm">
+                {de ? "Genetic Stripe und Unbroken Lines werden teils synonym verwendet. Gib dieselbe Zeichnung nur einmal ein. Die Prozentwerte setzen einen dominanten Erbgang voraus, der für diese Bezeichnungen unsicher ist."
+                  : "Genetic Stripe and Unbroken Lines are sometimes used interchangeably. Enter the same pattern only once. The percentages assume dominant inheritance, which is uncertain for these labels."}
+              </p>
+            )}
             {!!unknown.length && <p className="mt-4 text-body-sm font-medium">{de ? "Unbekannt und nicht berechnet" : "Unknown and excluded"} · {unknown.join(", ")}</p>}
             {tags.map((names, i) => names.length > 0 && <p key={i} className="mt-3 text-body-sm break-words">
               {parents[i]} ({de ? "ohne Quote" : "no odds"}) · {names.join(", ")}

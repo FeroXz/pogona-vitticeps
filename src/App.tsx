@@ -3,6 +3,7 @@ import { Header } from "@/components/Header"
 import { Hero } from "@/components/Hero"
 import { TaxonomyCard } from "@/components/TaxonomyCard"
 import { InfoSections, type InfoTabId } from "@/components/InfoSections"
+import { MorphGuide } from "@/components/MorphGuide"
 import { Genetics } from "@/components/Genetics"
 import { CareGuide } from "@/components/CareGuide"
 import { ConservationStatus } from "@/components/ConservationStatus"
@@ -18,6 +19,7 @@ function isInfoTab(value: string): value is InfoTabId {
 
 function AppContent() {
   const { isDe } = useLanguage()
+  const [guide, setGuide] = useState({ name: "Hypo", key: 0 })
   const [activeInfoTab, setActiveInfoTab] = useState<InfoTabId>("habitat")
 
   const navigateToSection = useCallback((href: string) => {
@@ -37,10 +39,10 @@ function AppContent() {
   useEffect(() => {
     const handleHash = () => {
       const id = window.location.hash.replace(/^#/, "")
-      if (id === "genetics") {
+      if (["genetics", "morphs", "inheritance"].includes(id)) {
         requestAnimationFrame(async () => {
           await document.fonts.ready
-          if (window.location.hash === "#genetics") document.getElementById(id)?.scrollIntoView({ behavior: "instant" })
+          if (window.location.hash === "#" + id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" })
         })
       } else if (isInfoTab(id)) {
         setActiveInfoTab(id)
@@ -70,7 +72,8 @@ function AppContent() {
           setActiveInfoTab(tab)
           window.history.replaceState(null, "", `#${tab}`)
         }} />
-        <Genetics />
+        <Genetics onProfile={name => setGuide(prev => ({ name, key: prev.key + 1 }))} />
+        <MorphGuide guide={guide} />
         <CareGuide />
         <ConservationStatus />
       </main>
