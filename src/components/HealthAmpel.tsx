@@ -11,39 +11,60 @@ type HealthItem = {
 
 const items: HealthItem[] = [
   {
-    deKey: "Atemnot",
-    enKey: "Breathing distress",
+    deKey: "Atemwegsinfektion",
+    enKey: "Respiratory infection",
     high: true,
-    deDesc: "Schnelle, flache Atemzüge, Keuchen, offen gehaltenes Maul in Ruhe, Schleim.",
-    enDesc: "Rapid, shallow breathing, gaping, mucus.",
+    deDesc: "Maulatmung, Bläschen an den Nasenlöchern, pfeifende Geräusche.",
+    enDesc: "Open-mouth breathing, bubbles at the nares, wheezing.",
   },
   {
-    deKey: "Kalziummangel",
-    enKey: "Calcium deficiency / MBD",
+    deKey: "Stoffwechselknochenerkrankung (MBD)",
+    enKey: "Metabolic bone disease (MBD)",
     high: true,
-    deDesc: "Zittern, unsicherer Gang, weicher Kiefer (Rubber jaw), Rückzug.",
-    enDesc: "Tremors, unsteady gait, soft jaw (rubber jaw).",
+    deDesc: "Weicher Kiefer, Zittern, unsichere Bewegungen.",
+    enDesc: "Soft jaw, tremors, unsteady movement.",
+  },
+  {
+    deKey: "Verstopfung (Impaktion)",
+    enKey: "Impaction",
+    high: false,
+    deDesc: "Kein Kotabsatz, gespannter Bauch, Futterverweigerung.",
+    enDesc: "No feces, distended abdomen, anorexia.",
+  },
+  {
+    deKey: "Adenovirus (Atadenovirus)",
+    enKey: "Adenovirus (Atadenovirus)",
+    high: true,
+    deDesc: "Sterngucken, Krämpfe, plötzliche Todesfälle.",
+    enDesc: "Stargazing, seizures, sudden death.",
   },
   {
     deKey: "Parasiten",
-    enKey: "Parasites / worm load",
+    enKey: "Parasites",
     high: false,
-    deDesc: "Gewichtsverlust, Veränderungen des Kot, sichtbare Eier im Kot.",
-    enDesc: "Weight loss, changes in stool, visible eggs in stool.",
+    deDesc: "Gewichtsverlust, übelriechender Kot, Appetitlosigkeit.",
+    enDesc: "Weight loss, foul-smelling stool, anorexia.",
   },
   {
-    deKey: "Hautinfektion / Abszess",
-    enKey: "Skin infection / abscess",
+    deKey: "Häutungsprobleme (Dysecdysis)",
+    enKey: "Dysecdysis (stuck shed)",
     high: false,
-    deDesc: "Rote, geschwollene Stellen, harte Knoten, eitrige Ausflüsse.",
-    enDesc: "Red, swollen areas, hard nodules, discharge.",
+    deDesc: "Haftende Hautreste, abgeschnürte Zehen oder Schwanzspitze.",
+    enDesc: "Retained shed, constricted digits or tail tip.",
   },
   {
-    deKey: "Appetitlosigkeit",
-    enKey: "Loss of appetite",
+    deKey: "Schuppenfäule (Scale rot)",
+    enKey: "Scale rot",
     high: false,
-    deDesc: "Mehrere Tage kein Fressen, schnelle Gewichtsabnahme.",
-    enDesc: "Several days of not eating, rapid weight loss.",
+    deDesc: "Schwarze, weiche Hautstellen, unangenehmer Geruch.",
+    enDesc: "Black, soft skin patches, foul odor.",
+  },
+  {
+    deKey: "Gelbliche Pilzkrankheit (Yellow fungus disease)",
+    enKey: "Yellow fungus disease",
+    high: true,
+    deDesc: "Gelblich-braune Beläge, tiefe Läsionen.",
+    enDesc: "Yellow-brown plaques, deep sores.",
   },
 ]
 
@@ -57,7 +78,7 @@ export function HealthAmpel() {
           {isDe ? "Gesundheits-Check" : "Health check"}
         </h2>
         <p className="text-center text-muted-foreground mb-8 max-w-xl">
-          {isDe ? "Prüfe dein Tier täglich auf diese Warnsignale. Bei high-Severity sofort tierärztlichen Rat einholen." : "Check your dragon daily for these warning signs. At high severity contact a vet immediately."}
+          {isDe ? "Prüfe dein Tier täglich auf diese Warnsignale. Bei hoher Dringlichkeit sofort tierärztlichen Rat einholen." : "Check your dragon daily for these warning signs. At high severity contact a vet immediately."}
         </p>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
           {items.map((item, i) => (
@@ -66,8 +87,8 @@ export function HealthAmpel() {
               className={`p-4 rounded-xl border ${item.high ? "border-accent bg-accent/10" : "border-border/40 bg-surface"} transition-colors`}
             >
               <div className="flex items-center gap-2 mb-2">
-                <Badge variant={item.high ? "spinifex" : "terracotta"} className="w-2 h-2 rounded-full">
-                  {item.high ? "high" : "medium"}
+                <Badge variant={item.high ? "terracotta" : "ochre"}>
+                  {isDe ? (item.high ? "hoch" : "mittel") : (item.high ? "high" : "medium")}
                 </Badge>
                 <strong className="text-foreground">{lang === "de" ? item.deKey : item.enKey}</strong>
               </div>
@@ -77,7 +98,7 @@ export function HealthAmpel() {
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center">
           <p className="text-body-sm text-muted-foreground">
-            {isDe ? "Bei mehreren Warnsignalen oder high-Severity sofort eine reptilienkundige Praxis kontaktieren." : "If multiple warning signs appear or at high severity, contact a reptile vet immediately."}
+            {isDe ? "Bei mehreren Warnsignalen oder hoher Dringlichkeit sofort eine reptilienkundige Praxis kontaktieren." : "If multiple warning signs appear or at high severity, contact a reptile vet immediately."}
           </p>
           <a
             href="https://vcahospitals.com/know-your-pet/bearded-dragons-diseases"

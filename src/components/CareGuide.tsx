@@ -304,7 +304,7 @@ function LightingGradient() {
   return (
     <div className="space-y-2 mt-4">
       <p className="text-body-sm text-muted-foreground">
-        {isDe ? "Temperaturgradient im Sonnenplatz:" : "Temperature gradient at the basking spot:"}
+        {isDe ? "Temperaturgradient im Terrarium:" : "Temperature gradient in the enclosure:"}
       </p>
       <div
         className="flex h-3 rounded-full overflow-hidden border border-border/50"
@@ -315,8 +315,8 @@ function LightingGradient() {
         <div className="bg-blue-400" style={{ width: "35%" }} />
       </div>
       <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
+        <span>{isDe ? "Sonnenplatz:" : "Basking spot"}</span>
         <span>{isDe ? "Abkühlender Bereich" : "Cool area"}</span>
-        <span>{isDe ? "Sonnenplatz" : "Basking spot"}</span>
       </div>
       <p className="text-caption text-muted-foreground leading-relaxed">
         {isDe

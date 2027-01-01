@@ -54,6 +54,7 @@ const threatsData: Record<Language, Array<{ threat: string; severity: string; de
     { threat: 'Habitat fragmentation', severity: 'Low', detail: 'Agricultural expansion at range margins' },
     { threat: 'Wildfire / Brush fire', severity: 'Medium', detail: 'Increasing in Australia; destroys ground-nesting sites and prey' },
     { threat: 'Disease outbreaks (chlamydia, mycoplasma)', severity: 'Medium', detail: 'Can spread via captive breeding or transport' },
+    { threat: 'Overgrazing', severity: 'Low', detail: 'Reduces plant cover & insect biomass in marginal areas' },
   ],
 }
 

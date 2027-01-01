@@ -1,38 +1,34 @@
 import { useState } from "react"
-import { profiles, type Profile } from "@/data/morphs"
+import { profiles, groups, type Profile } from "@/data/morphs"
 import { useLanguage } from "@/i18n/language-provider"
 
 function find(name?: string) {
   return name ? profiles.find(p => p.name === name) ?? null : null
 }
 
-function traitRow(label: string, a: Profile | null, b: Profile | null, pick: (p: Profile) => string) {
-  return (
-    <tr>
-      <th className="p-4 font-serif text-heading-md">{label}</th>
-      <td className="p-4 text-body-sm">{a ? pick(a) : "—"}</td>
-      <td className="p-4 text-body-sm">{b ? pick(b) : "—"}</td>
-    </tr>
-  )
-}
-
 export function MorphTraitsTable() {
   const { isDe, lang } = useLanguage()
   const [first, setFirst] = useState("")
   const [second, setSecond] = useState("")
+  const k = lang === "de" ? 0 : 1
 
   const a = find(first)
   const b = find(second)
-  const pick = (p: Profile, key: "model" | "look" | "genetics" | "example") =>
-    p[key][lang === "de" ? 0 : 1]
+  const rowLabels = isDe ? ["Gruppe", "Modell", "Aussehen", "Genetik", "Beispiel"] : ["Group", "Model", "Look", "Genetics", "Example"]
+  const traitKeys = ["group", "model", "look", "genetics", "example"] as const
+
+  const cell = (p: Profile | null, key: (typeof traitKeys)[number]) => {
+    if (!p) return "—"
+    return key === "group" ? groups[p.group][k] : p[key][k]
+  }
 
   return (
-    <section id="morph-traits" className="scroll-mt-24 mt-14 pt-9 border-t border-foreground/25">
+    <section id="morph-traits" className="scroll-mt-24 mt-14 pt-9 border-t border-border/25">
       <p className="folio-kicker mb-3">
         {isDe ? "Vergleich zweier Morphen" : "Comparison of two morphs"}
       </p>
       <h3 className="font-serif text-display-sm mb-6">
-        {isDe ? "Merkmats-Tabelle" : "Traits table"}
+        {isDe ? "Merkmals-Tabelle" : "Traits table"}
       </h3>
       <div className="flex gap-4 flex-wrap">
         <select value={first} onChange={e => setFirst(e.target.value)} className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
@@ -58,17 +54,19 @@ export function MorphTraitsTable() {
             </caption>
             <thead>
               <tr>
-                <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">Merkmal / Trait</th>
+                <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{isDe ? "Merkmal / Trait" : "Attribute / Trait"}</th>
                 <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{a ? a.name : "—"}</th>
                 <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{b ? b.name : "—"}</th>
               </tr>
             </thead>
             <tbody>
-              {traitRow("Gruppe", a, b, () => (a || b) ? (a ?? b)!.group : "—")}
-              {traitRow("Modell", a, b, (p) => pick(p, "model"))}
-              {traitRow("Aussehen", a, b, (p) => pick(p, "look"))}
-              {traitRow("Genetik", a, b, (p) => pick(p, "genetics"))}
-              {traitRow("Beispiel", a, b, (p) => pick(p, "example"))}
+              {rowLabels.map((label, i) => (
+                <tr key={label}>
+                  <th className="p-4 font-serif text-heading-md">{label}</th>
+                  <td className="p-4 text-body-sm">{cell(a, traitKeys[i])}</td>
+                  <td className="p-4 text-body-sm">{cell(b, traitKeys[i])}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

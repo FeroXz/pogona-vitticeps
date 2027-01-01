@@ -119,7 +119,7 @@ const lightingSpecsData: Record<Language, LightingSpec[]> = {
       replacement: '',
       control: '',
       schedule: 'Summer 14h / Winter 10h',
-      purpose: 'Visual spectrum, plant growth',
+      purpose: 'High ambient brightness for natural behaviour',
       note: '',
     },
     {
@@ -164,10 +164,9 @@ const furnitureData: Record<Language, FurnitureItem[]> = {
     { item: 'Kühles Versteck', spec: 'Korkhöhle auf der kühlen Seite', purpose: 'Thermische Wahlfreiheit' },
     { item: 'Feuchtbox (Wetbox)', spec: 'Box mit leicht feuchtem Sphagnum-Moos', purpose: 'Häutungshilfe & Hydration' },
     { item: 'Kletteräste', spec: 'Rebholz, Manzanita, Korkäste', purpose: 'Bewegung & Enrichment' },
-    { item: 'Wasserschale', spec: 'Flache, schwere Keramikschale', purpose: 'Trinken und kurzes Baden' },
+    { item: 'Wasserschale', spec: 'Flache, schwere Keramikschale mit Ausstiegshilfe', purpose: 'Trinken und kurzes Baden' },
     { item: 'Futterschale', spec: 'Flacher Rand für Grünfutter', purpose: 'Vermeidet Substrataufnahme' },
     { item: 'Rückwand', spec: 'Korkrinde oder Felsstruktur', purpose: 'Naturnaher Hintergrund & Klettern' },
-    { item: 'Wasserstelle', spec: 'Flache Schale mit Ausstiegshilfe', purpose: 'Hydration & Baden' },
   ],
   en: [
     { item: 'Basking platform', spec: 'Flat stone (slate/flagstone) under heat', purpose: 'Belly heat absorption' },
@@ -176,10 +175,9 @@ const furnitureData: Record<Language, FurnitureItem[]> = {
     { item: 'Cool hide', spec: 'Cork tube on cool side', purpose: 'Thermal choice' },
     { item: 'Humid hide', spec: 'Plastic box + sphagnum, entrance hole', purpose: 'Shed support, hydration' },
     { item: 'Climbing branches', spec: 'Grapevine, manzanita, cork', purpose: 'Exercise, enrichment' },
-    { item: 'Water bowl', spec: 'Shallow, heavy ceramic', purpose: 'Drinking, soaking' },
+    { item: 'Water bowl', spec: 'Shallow, heavy ceramic with exit ramp', purpose: 'Drinking, soaking' },
     { item: 'Feeding dish', spec: 'Low-profile for greens', purpose: 'Prevents substrate ingestion' },
     { item: 'Backboard', spec: 'Cork bark or rock texture', purpose: 'Naturalistic backdrop + climbing' },
-    { item: 'Water station', spec: 'Shallow bowl with exit ramp', purpose: 'Hydration + soaking' },
   ],
 }
 

@@ -33,7 +33,7 @@ const anatomyData: Record<Language, AnatomyItem[]> = {
     },
     {
       name: 'Zähne und Kieferrand',
-      detail: 'Die hinteren Zähne bilden eine feste Kauleiste und werden im Laufe des Lebens abgenutzt. Die vorderen Zähne sitzen seitlich am Kiefer.',
+      detail: 'Die Zähne sitzen acrodont am Kieferrand. Die hinteren Zähne bilden eine feste Kauleiste und werden im Laufe des Lebens abgenutzt. Die vorderen Zähne sitzen seitlich am Kiefer.',
     },
     {
       name: 'Schwanz',
@@ -129,7 +129,7 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       name: 'Atemwegsinfektion',
       cause: 'Zu niedrige Temperaturen, zu hohe Feuchte, schlechte Belüftung',
       signs: 'Maulatmung, Bläschen an den Nasenlöchern, pfeifende Geräusche',
-      prevention: 'Gradient 35–24 °C, 30–40 % rF, Querlüftung',
+      prevention: 'Gradient 24–35 °C, 30–40 % rF, Querlüftung',
     },
     {
       name: 'Parasiten (Kokzidien, Oxyuren, Milben)',
@@ -179,7 +179,7 @@ const healthIssuesData: Record<Language, HealthIssue[]> = {
       name: 'Respiratory Infection',
       cause: 'Low temps, high humidity, poor ventilation',
       signs: 'Open-mouth breathing, bubbles at nares, wheezing',
-      prevention: 'Gradient 35–24 °C, RH 30–40%, cross-ventilation',
+      prevention: 'Gradient 24–35 °C, RH 30–40%, cross-ventilation',
     },
     {
       name: 'Parasites (Coccidia, Pinworms, Mites)',

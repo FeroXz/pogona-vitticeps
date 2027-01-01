@@ -31,12 +31,8 @@ const microhabitatsDe = [
 ]
 
 const microhabitatsEn = [
-  "Xeric adapted",
-  "Wind-protected refugia",
-  "Solar-exposed basking",
-  "Rock crevices & burrows",
-  "Termite mounds",
-  "Fallen timber",
+  "Dry clearings", "Wind-protected refugia", "Sunny basking spots",
+  "Rock crevices & burrows", "Termite mounds", "Fallen timber",
 ]
 
 const tabsDe = [

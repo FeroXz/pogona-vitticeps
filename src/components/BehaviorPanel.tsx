@@ -66,12 +66,12 @@ export function BehaviorPanel() {
             <select value={compA ?? ""} onChange={e => setCompA(e.target.value || undefined)}
               className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
               <option value="" disabled>{isDe ? "Verhalten A wählen" : "Choose behaviour A"}</option>
-              {behaviors.map(b => <option key={b.de[0]}>{b.de[0]}</option>)}
+              {behaviors.map(b => <option key={b.de[0]} value={b.de[0]}>{b[lang][0]}</option>)}
             </select>
             <select value={compB ?? ""} onChange={e => setCompB(e.target.value || undefined)}
               className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
               <option value="" disabled>{isDe ? "Verhalten B wählen" : "Choose behaviour B"}</option>
-              {behaviors.map(b => <option key={b.de[0]}>{b.de[0]}</option>)}
+              {behaviors.map(b => <option key={b.de[0]} value={b.de[0]}>{b[lang][0]}</option>)}
             </select>
           </div>
           {(compA || compB) && <BehaviorComparison selectedA={compA} selectedB={compB} />}
