@@ -48,14 +48,14 @@ export function CareGuide() {
           <p><strong className="text-foreground">{isDe ? "Sonnenplatz:" : "Basking platform:"}</strong> {isDe ? "Flacher Stein (Schiefer/Flagstone) unter Wärmelampe — Oberfläche 40–45 °C." : "Flat stone (slate/flagstone) under heat lamp — surface 40–45 °C."}</p>
           <p><strong className="text-foreground">{isDe ? "UVB-Platz:" : "UVB perch:"}</strong> {isDe ? "Ast oder Korkröhre im herstellerspezifischen Abstand (30–40 cm)." : "Branch or cork tube at manufacturer-specified distance (30–40 cm)."}</p>
           <p><strong className="text-foreground">{isDe ? "Verstecke:" : "Hides:"}</strong> {isDe ? "Mindestens zwei (warm und kühl), plus Feuchtversteck mit feuchtem Sphagnum." : "Minimum two (warm and cool), plus a humid hide with damp sphagnum."}</p>
-          <p><strong className="text-foreground">{isDe ? "Wasser &amp; Futter:" : "Water &amp; feeding:"}</strong> {isDe ? "Flache Keramikschale, täglich wechseln; niedrige Schale für Grünfutter." : "Shallow ceramic bowl changed daily; low dish for greens."}</p>
+          <p><strong className="text-foreground">{isDe ? "Wasser & Futter:" : "Water & feeding:"}</strong> {isDe ? "Flache Keramikschale, täglich wechseln; niedrige Schale für Grünfutter." : "Shallow ceramic bowl changed daily; low dish for greens."}</p>
         </div>
       ),
     },
     {
       key: "lighting",
       index: "B",
-      label: isDe ? "Beleuchtung &amp; Heizung" : "Lighting & Heating",
+      label: isDe ? "Beleuchtung & Heizung" : "Lighting & Heating",
       subtitle: isDe ? "UVB-Ausbeute, Wärme und Photoperiode" : "UVB output, heat, and photoperiod",
       specs: lightingSpecs.map((item) => ({
         title: item.component,
@@ -83,7 +83,7 @@ export function CareGuide() {
     {
       key: "humidity",
       index: "C",
-      label: isDe ? "Feuchte &amp; Hygiene" : "Humidity & Hygiene",
+      label: isDe ? "Feuchte & Hygiene" : "Humidity & Hygiene",
       subtitle: isDe ? "Feuchtigkeit, Häutung und Wartung" : "Moisture, shedding, and maintenance",
       specs: [
         { title: isDe ? "Tag rF" : "Day RH", value: "30–40%", note: isDe ? "Querlüftung verhindert Stagnation" : "Cross-ventilation prevents stagnation" },
@@ -220,7 +220,7 @@ export function CareGuide() {
         {/* Furniture Checklist */}
         <div className="py-14 border-b border-border">
           <h3 className="font-serif text-display-sm text-foreground font-normal mb-6">
-            {isDe ? "Einrichtungs- &amp; Anreicherungs-Checkliste" : "Furniture &amp; Enrichment Checklist"}
+            {isDe ? "Einrichtungs- & Anreicherungs-Checkliste" : "Furniture & Enrichment Checklist"}
           </h3>
           <dl className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
             {furniture.map((item, idx) => (

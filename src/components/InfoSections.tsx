@@ -80,7 +80,7 @@ function HabitatPanel() {
           </span>
           <span className="font-sans text-caption text-muted-foreground italic">
             {isDe
-              ? "Semi-aride Mallee-Sträucherwald &amp; Sandstein-Sonnenplatz — charakteristischer Biotop des zentralen Australien"
+              ? "Semi-aride Mallee-Sträucherwald & Sandstein-Sonnenplatz — charakteristischer Biotop des zentralen Australien"
               : "Semi-arid mallee scrubland & sandstone basking outcrop — characteristic biotope of central Australia"}
           </span>
         </figcaption>
@@ -105,7 +105,7 @@ function HabitatPanel() {
 
         <article className="space-y-4">
           <h3 className="font-serif text-display-sm text-foreground font-normal">
-            {isDe ? "Klima &amp; Jahreszeiten" : "Climate &amp; Seasons"}
+            {isDe ? "Klima & Jahreszeiten" : "Climate & Seasons"}
           </h3>
           <p className="text-body text-foreground/85 leading-[1.7] max-w-[60ch]">
             {isDe
@@ -297,7 +297,7 @@ function DietPanel() {
         </AccordionItem>
 
         <AccordionItem value="toxic">
-          <AccordionTrigger>{isDe ? "Giftige &amp; ungeeignete Lebensmittel" : "Toxic &amp; Unsuitable Foods"}</AccordionTrigger>
+          <AccordionTrigger>{isDe ? "Giftige & ungeeignete Lebensmittel" : "Toxic & Unsuitable Foods"}</AccordionTrigger>
           <AccordionContent>
             <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5">
               {toxicFoods.map((item) => (
@@ -502,9 +502,9 @@ export function InfoSections({ activeTab, onTabChange }: InfoSectionsProps) {
         <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10">
           <div className="lg:col-span-7">
             <p className="folio-kicker mb-3">02 · Natural History</p>
-            <h2 className="font-serif text-display-md text-foreground font-normal">
-              Ecology, Diet &amp; Physiology
-            </h2>
+              <h2 className="font-serif text-display-md text-foreground font-normal">
+                Ecology, Diet & Physiology
+              </h2>
           </div>
           <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
             Select a chapter below to explore habitat ecology, ontogenetic feeding shifts,
