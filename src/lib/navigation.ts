@@ -11,6 +11,7 @@ export const pages = [
     ["diet", "Futtercheck", "Food lookup"], ["plants", "Futterpflanzen", "Greens"],
     ["insects", "Futterinsekten", "Feeders"], ["unsafe-plants", "Giftpflanzen", "Toxic plants"],
     ["supplements", "Vitamine & Kalzium", "Supplements"], ["feeding", "Futter nach Alter", "Life stages"],
+    ["compare", "Futtervergleich", "Food comparison"],
   ] },
   { id: "haltung", de: "Haltung", en: "Husbandry", chapters: [
     ["care", "Terrarium", "Enclosure"], ["lighting", "Licht & UVB", "Light & UVB"],
@@ -28,7 +29,8 @@ export const pages = [
     ["sexing", "Geschlecht", "Sexing"], ["reproduction", "Fortpflanzung", "Breeding"],
   ] },
   { id: "meine-tiere", de: "Meine Bartagamen", en: "My dragons", chapters: [
-    ["care-log", "Profile & Protokoll", "Profiles & log"], ["planner", "Terrarienplaner", "Planner"],
+    ["care-log", "Profile & Protokoll", "Profiles & log"], ["dashboard", "Tier-Dashboard", "Dashboard"],
+    ["planner", "Terrarienplaner", "Planner"], ["lampen", "Lampen & Wartung", "Lamps & maintenance"],
     ["sitter", "Urlaubsblatt", "Sitter sheet"], ["tools", "Checklisten", "Checklists"],
   ] },
   { id: "wissen", de: "Wissen", en: "Research", chapters: [

@@ -41,6 +41,9 @@ const summaries: Partial<Record<Chapter, [string, string]>> = {
   conservation: ["Schutzstatus, Gefährdungen und verantwortungsvolle Herkunft von Zentralbartagamen.", "Conservation status, threats and responsible sourcing of central bearded dragons."],
   glossary: ["Fachbegriffe rund um Bartagamen von Anatomie über Fütterung bis Genetik nachschlagen.", "Look up terms about bearded dragon anatomy, feeding, husbandry and genetics."],
   quiz: ["Teste dein Wissen über Bartagamen in acht Fragen mit Erklärungen zu den Antworten.", "Test your knowledge of bearded dragons with eight questions and explanations."],
+  compare: ["Zwei Futtermittel gegenüberstellen – Eignung, Rolle und Warnhinweise wie Oxalate, Fett oder Chitin.", "Compare two foods side by side – suitability, role and warnings such as oxalates, fat or chitin."],
+  dashboard: ["Tierprofil mit Gewicht, Alter, Schlupfdatum und den letzten Protokoll-Einträgen auf einen Blick.", "Animal profile with weight, age, hatch date and recent log entries at a glance."],
+  lampen: ["UVB-Röhre, Wärmespot und letzte Kotprobe verwalten – mit Erinnerungen an Lampenwechsel und Untersuchungen.", "Track UVB tube, heat lamp and last fecal exam – with reminders for replacements and checkups."],
 }
 
 export function metadata(chapter: Chapter, lang: Lang) {

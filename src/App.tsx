@@ -77,6 +77,15 @@ const GlobalSearch = import.meta.env.SSR
 const NoteSearch = import.meta.env.SSR
   ? (await import("@/components/FieldNotes")).NoteSearch
   : lazy(() => import("@/components/FieldNotes").then(m => ({ default: m.NoteSearch })))
+const FoodComparison = import.meta.env.SSR
+  ? (await import("@/components/FoodComparison")).FoodComparison
+  : lazy(() => import("@/components/FoodComparison").then(m => ({ default: m.FoodComparison })))
+const AnimalDashboard = import.meta.env.SSR
+  ? (await import("@/components/AnimalDashboard")).AnimalDashboard
+  : lazy(() => import("@/components/AnimalDashboard").then(m => ({ default: m.AnimalDashboard })))
+const LampTracker = import.meta.env.SSR
+  ? (await import("@/components/LampTracker")).LampTracker
+  : lazy(() => import("@/components/LampTracker").then(m => ({ default: m.LampTracker })))
 
 function AppContent({ initialHash }: { initialHash: string }) {
   const { isDe, lang, setLang } = useLanguage()
@@ -202,6 +211,7 @@ function AppContent({ initialHash }: { initialHash: string }) {
               {id === "reproduction" && <Reproduction />}
             </>}
             {["care", "lighting", "climate", "substrate", "standards", "hygiene"].includes(id) && <CareGuide key={id} chapter={id} />}
+            {id === "compare" && <FoodComparison />}
             {id === "brumation" && <BrumationGuide />}
             {id === "health" && <HealthAmpel />}
             {id === "emergency" && <EmergencyCard />}
@@ -209,7 +219,9 @@ function AppContent({ initialHash }: { initialHash: string }) {
             {id === "sources" && <SourcesLibrary />}
             {activePage === "meine-tiere" && <div className="editorial-container py-7">
               {mounted("care-log") && <div hidden={id !== "care-log"}><CareLog /></div>}
+              {mounted("dashboard") && <div hidden={id !== "dashboard"} id="dashboard"><AnimalDashboard /></div>}
               {mounted("planner") && <div hidden={id !== "planner"} id="planner"><EnclosurePlanner /></div>}
+              {mounted("lampen") && <div hidden={id !== "lampen"} id="lampen"><LampTracker /></div>}
               {mounted("sitter") && <div hidden={id !== "sitter"}><WeeklyCareSheet /></div>}
               {mounted("tools") && <div hidden={id !== "tools"} id="tools"><InteractiveChecklists /></div>}
             </div>}
