@@ -58,6 +58,7 @@ test("all Header and Footer internal hash links target existing section IDs or I
   walk(srcDir)
 
   const knownIds = new Set(["habitat", "diet", "behavior", "biology"])
+  const knownRoutes = new Set(["", "overview", "naturgeschichte", "genetik", "haltung", "gesundheit", "praxis"])
   for (const file of files) {
     const content = fs.readFileSync(file, "utf8")
     for (const match of content.matchAll(/\bid="([^"]+)"/g)) {
@@ -67,8 +68,14 @@ test("all Header and Footer internal hash links target existing section IDs or I
 
   for (const navFile of ["Header.tsx", "Footer.tsx"]) {
     const content = fs.readFileSync(path.join(srcDir, "components", navFile), "utf8")
-    for (const match of content.matchAll(/href:\s*"#([^"]+)"/g)) {
-      assert.ok(knownIds.has(match[1]), `${navFile} links to unknown anchor #${match[1]}`)
+    for (const match of content.matchAll(/href:\s*"#([^"]*)"/g)) {
+      const target = match[1]
+      if (target.startsWith("/")) {
+        const route = target.slice(1).split("#")[0]
+        assert.ok(knownRoutes.has(route), `${navFile} links to unknown route #${target}`)
+      } else {
+        assert.ok(knownIds.has(target), `${navFile} links to unknown anchor #${target}`)
+      }
     }
   }
 })
