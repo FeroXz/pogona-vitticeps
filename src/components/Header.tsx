@@ -1,19 +1,21 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Sun, Moon, Menu, X } from "lucide-react"
+import { Sun, Moon, Menu, X, Search } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { useLanguage } from "@/i18n/language-provider"
 
 interface HeaderProps {
   onNavigate: (href: string) => void
+  onOpenSearch: () => void
 }
 
-export function Header({ onNavigate }: HeaderProps) {
+export function Header({ onNavigate, onOpenSearch }: HeaderProps) {
   const { setTheme, resolvedTheme } = useTheme()
   const { lang, setLang, isDe } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState<string>("#taxonomy")
 
   const navItems = [
     { label: isDe ? "Taxonomie" : "Taxonomy", href: "#taxonomy" },
@@ -30,6 +32,32 @@ export function Header({ onNavigate }: HeaderProps) {
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const ids = ["taxonomy", "biology", "genetics", "care", "conservation"]
+    const map: Record<string, string> = {
+      taxonomy: "#taxonomy",
+      biology: "#habitat",
+      genetics: "#genetics",
+      care: "#care",
+      conservation: "#conservation",
+    }
+    const elements = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el))
+    if (!elements.length || typeof IntersectionObserver === "undefined") return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible[0]?.target.id && map[visible[0].target.id]) {
+          setActiveHref(map[visible[0].target.id])
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.25, 0.5] }
+    )
+    elements.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
   }, [])
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -67,19 +95,37 @@ export function Header({ onNavigate }: HeaderProps) {
             className="hidden xl:flex items-center gap-4"
             aria-label={isDe ? "Hauptbereiche" : "Primary sections"}
           >
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item.href)}
-                className="font-sans text-label-sm text-muted-foreground hover:text-foreground transition-colors duration-150 py-1 relative after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-accent after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-200"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeHref === item.href
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleLinkClick(e, item.href)}
+                  className={`font-sans text-label-sm transition-colors duration-150 py-1 relative after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-accent after:origin-left after:transition-transform after:duration-200 ${
+                    isActive
+                      ? "text-foreground after:scale-x-100"
+                      : "text-muted-foreground hover:text-foreground after:scale-x-0 hover:after:scale-x-100"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label={isDe ? "Suche öffnen (Strg+K)" : "Open search (Ctrl+K)"}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-warm/60 px-2.5 py-1.5 text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+            >
+              <Search className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.06em]">
+                {isDe ? "Suche" : "Search"}
+              </span>
+            </button>
             {/* Editorial DE / EN Language Switcher */}
             <div
               className="inline-flex items-center rounded-full border border-border bg-surface-warm/60 p-0.5 font-mono text-[11px] uppercase tracking-[0.06em]"

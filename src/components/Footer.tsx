@@ -40,9 +40,14 @@ export function Footer({ onNavigate }: FooterProps) {
         { num: "02b", label: "Genetik-Rechner", href: "#genetics" },
         { num: "02c", label: "Morphenlexikon", href: "#morphs" },
         { num: "03", label: "Haltungsparameter", href: "#care" },
+        { num: "03b", label: "Winterruhe & Kalender", href: "#brumation" },
+        { num: "03c", label: "Einzug & Geschlecht", href: "#arrival" },
         { num: "04", label: "Artenschutz & Verantwortung", href: "#conservation" },
         { num: "05", label: "Gesundheits-Check", href: "#health" },
-        { num: "06", label: "Fortpflanzung & Nachzucht", href: "#reproduction" },
+        { num: "05b", label: "Notfall-Kurzansicht", href: "#emergency" },
+        { num: "06", label: "Checklisten & Protokoll", href: "#tools" },
+        { num: "07", label: "Fortpflanzung & Nachzucht", href: "#reproduction" },
+        { num: "08", label: "Quellenbibliothek", href: "#sources" },
       ]
     : [
         { num: "01", label: "Taxonomy & Thermal Profile", href: "#taxonomy" },
@@ -53,9 +58,14 @@ export function Footer({ onNavigate }: FooterProps) {
         { num: "02b", label: "Genetics Calculator", href: "#genetics" },
         { num: "02c", label: "Morph Guide", href: "#morphs" },
         { num: "03", label: "Husbandry Specifications", href: "#care" },
+        { num: "03b", label: "Brumation & Calendar", href: "#brumation" },
+        { num: "03c", label: "Arrival & Sexing", href: "#arrival" },
         { num: "04", label: "Conservation & Ethics", href: "#conservation" },
         { num: "05", label: "Health Check", href: "#health" },
-        { num: "06", label: "Reproduction & Breeding", href: "#reproduction" },
+        { num: "05b", label: "Emergency Quick Card", href: "#emergency" },
+        { num: "06", label: "Checklists & Care Log", href: "#tools" },
+        { num: "07", label: "Reproduction & Breeding", href: "#reproduction" },
+        { num: "08", label: "Sources Library", href: "#sources" },
       ]
 
   const references = [

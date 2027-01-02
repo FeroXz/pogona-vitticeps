@@ -9,6 +9,15 @@ import { CareGuide } from "@/components/CareGuide"
 import { ConservationStatus } from "@/components/ConservationStatus"
 import { HealthAmpel } from "@/components/HealthAmpel"
 import { Reproduction } from "@/components/Reproduction"
+import { EmergencyCard } from "@/components/EmergencyCard"
+import { BrumationGuide } from "@/components/BrumationGuide"
+import { ArrivalTimeline } from "@/components/ArrivalTimeline"
+import { SexingGuide } from "@/components/SexingGuide"
+import { InteractiveChecklists } from "@/components/InteractiveChecklists"
+import { CareLog } from "@/components/CareLog"
+import { SourcesLibrary } from "@/components/SourcesLibrary"
+import { GlobalSearch } from "@/components/GlobalSearch"
+import { BackToTop } from "@/components/BackToTop"
 import { Footer } from "@/components/Footer"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider, useLanguage } from "@/i18n/language-provider"
@@ -23,6 +32,18 @@ function AppContent() {
   const { isDe } = useLanguage()
   const [guide, setGuide] = useState({ name: "Hypo", key: 0 })
   const [activeInfoTab, setActiveInfoTab] = useState<InfoTabId>("habitat")
+  const [searchOpen, setSearchOpen] = useState(false)
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault()
+        setSearchOpen((open) => !open)
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [])
 
   const navigateToSection = useCallback((href: string) => {
     const id = href.replace(/^#/, "")
@@ -69,7 +90,7 @@ function AppContent() {
       >
         {isDe ? "Zum Hauptinhalt springen" : "Skip to main content"}
       </a>
-      <Header onNavigate={navigateToSection} />
+      <Header onNavigate={navigateToSection} onOpenSearch={() => setSearchOpen(true)} />
       <main id="main-content">
         <Hero onNavigate={navigateToSection} />
         <TaxonomyCard />
@@ -80,11 +101,43 @@ function AppContent() {
         <Genetics onProfile={name => setGuide(prev => ({ name, key: prev.key + 1 }))} />
         <MorphGuide guide={guide} />
         <CareGuide />
+        <BrumationGuide />
+        <section id="arrival" className="editorial-section scroll-mt-16 bg-surface-warm/50">
+          <div className="editorial-container grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            <ArrivalTimeline />
+            <SexingGuide />
+          </div>
+        </section>
         <ConservationStatus />
         <HealthAmpel />
+        <EmergencyCard />
+        <section id="tools" className="editorial-section scroll-mt-16">
+          <div className="editorial-container space-y-10">
+            <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+              <div className="lg:col-span-7">
+                <p className="folio-kicker mb-3">{isDe ? "Praxis-Werkzeuge" : "Practical tools"}</p>
+                <h2 className="font-serif text-display-md text-foreground font-normal">
+                  {isDe ? "Checklisten & Pflegeprotokoll" : "Checklists & Care Log"}
+                </h2>
+              </div>
+              <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
+                {isDe
+                  ? "Alle Angaben werden ausschließlich lokal in deinem Browser gespeichert und lassen sich drucken oder als CSV exportieren."
+                  : "All data is saved strictly locally in your browser and can be printed or exported as CSV."}
+              </p>
+            </header>
+            <div className="grid lg:grid-cols-2 gap-8 items-start">
+              <InteractiveChecklists />
+              <CareLog />
+            </div>
+          </div>
+        </section>
         <Reproduction />
+        <SourcesLibrary />
       </main>
       <Footer onNavigate={navigateToSection} />
+      <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} onNavigate={navigateToSection} />
+      <BackToTop />
     </div>
   )
 }

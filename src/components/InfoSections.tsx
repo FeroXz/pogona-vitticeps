@@ -9,6 +9,7 @@ import { BehaviorPanel } from "./BehaviorPanel"
 import { RangeChart, type Range } from "./RangeChart"
 import { MovementChart } from "./MovementChart"
 import { EmbryoTimeline } from "./EmbryoTimeline"
+import { FoodQuickCheck } from "./FoodQuickCheck"
 import { getBiologyData } from "@/data/biology"
 import { sources } from "@/data/sources"
 import { useReveal } from "@/hooks/useReveal"
@@ -161,6 +162,8 @@ function DietPanel() {
 
   return (
     <div className="space-y-12">
+      <FoodQuickCheck />
+
       {/* Ontogenetic Diet Ratio Chart */}
       <div className="border-b border-border pb-10">
         <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
