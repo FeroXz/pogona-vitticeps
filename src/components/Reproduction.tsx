@@ -25,14 +25,19 @@ export function Reproduction() {
                   ? "Die Inkubation erfolgt bei 28–31 °C über 55–75 Tage. Temperaturen unterhalb 28 °C verlängern die Entwicklung und werden nicht empfohlen."
                   : "Incubation takes place at 28–31 °C for 55–75 days. Temperatures below 28 °C prolong development and are not recommended."}
               </p>
-              <div className="relative w-full h-6 bg-border/50 rounded-tight overflow-hidden" aria-hidden="true">
+              <div
+                className="relative w-full h-6 bg-border/50 rounded-tight overflow-hidden"
+                role="img"
+                aria-label={isDe ? "Bruttemperaturskala: 28 bis 31 °C normaler Brutbereich, ab 32 °C Geschlechtsumkehr bei ZZ möglich" : "Incubation temperature scale: 28 to 31 °C normal range, 32 °C and above ZZ sex reversal possible"}
+              >
                 <div className="absolute inset-y-0 left-0 w-1/2 bg-forest/70" />
                 <div className="absolute inset-y-0 right-0 w-1/3 bg-accent" />
               </div>
-              <div className="relative h-4 text-[11px] text-muted-foreground font-mono mt-1">
+              <div className="relative h-4 text-[11px] text-muted-foreground font-mono mt-1 tabular">
                 <span className="absolute left-0">28 °C</span>
                 <span className="absolute left-1/2 -translate-x-1/2">31 °C</span>
-                <span className="absolute left-2/3 text-accent">≥32 °C</span>
+                <span className="absolute left-2/3 -translate-x-1/2 text-accent">≥32 °C</span>
+                <span className="absolute right-0">34 °C</span>
               </div>
               <p className="mt-2 text-caption text-muted-foreground">
                 {isDe ? "Grün: Brutbereich · Rot: Geschlechtsumkehr bei ZZ möglich" : "Green: incubation range · Red: ZZ sex reversal possible"}
@@ -50,15 +55,15 @@ export function Reproduction() {
             <h4 className="font-serif text-heading-md text-foreground">
               {isDe ? "Nest & Eiablage" : "Nest & laying"}
             </h4>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
                 { value: "11–30", label: isDe ? "Eier pro Gelege" : "Eggs per clutch" },
                 { value: isDe ? "55–75 Tage" : "55–75 days", label: isDe ? "Inkubationsdauer" : "Incubation period" },
                 { value: isDe ? "mehrere" : "several", label: isDe ? "Gelege pro Saison" : "Clutches per season" },
               ].map(({ value, label }, i) => (
                 <div key={i} className="border-t border-border pt-4">
-                  <span className="text-[2rem] font-serif text-accent block tabular-nums">{value}</span>
-                  <p className="text-xs uppercase tracking-[0.1em] text-muted-foreground mt-0.5">{label}</p>
+                  <span className="text-[1.75rem] font-serif text-accent block tabular-nums leading-tight">{value}</span>
+                  <p className="text-xs uppercase tracking-[0.1em] text-muted-foreground mt-1">{label}</p>
                 </div>
               ))}
             </div>

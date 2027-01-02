@@ -2,6 +2,7 @@
 
 import { FieldNotes } from "./FieldNotes"
 import { HumidityCycle } from "./HumidityCycle"
+import { PhotoperiodChart } from "./PhotoperiodChart"
 
 import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
@@ -46,7 +47,7 @@ export function CareGuide() {
       detailsTitle: isDe ? "Einrichtungs-Hinweise" : "Setup notes",
       detailsContent: (
         <div className="space-y-2 text-body-sm">
-          <p><strong className="text-foreground">{isDe ? "Rückwand:" : "Rear wall:"}</strong> {isDe ? "Eine strukturierte Korkwand schafft zusätzliche Kletterflächen." : "3D background (cork, foam-cement) for climbing enrichment."}</p>
+          <p><strong className="text-foreground">{isDe ? "Rückwand:" : "Rear wall:"}</strong> {isDe ? "Eine strukturierte Rückwand aus Kork oder Felsoptik schafft zusätzliche Kletterflächen." : "A textured cork or rock-style background provides extra climbing surfaces."}</p>
           <p><strong className="text-foreground">{isDe ? "Bodengrund:" : "Substrate:"}</strong> {isDe ? "Sand-Lehm (70/30) oder Excavator Clay, 10–15 cm Tiefe zum Graben." : "Sand-loam (70/30) or Excavator clay, 10–15 cm depth for burrowing."}</p>
           <p><strong className="text-foreground">{isDe ? "Sonnenplatz:" : "Basking platform:"}</strong> {isDe ? "Flacher Stein (Schiefer/Flagstone) unter Wärmelampe — Oberfläche 40–45 °C." : "Flat stone (slate/flagstone) under heat lamp — surface 40–45 °C."}</p>
           <p><strong className="text-foreground">{isDe ? "UVB-Platz:" : "UVB perch:"}</strong> {isDe ? "Ast oder Korkröhre im herstellerspezifischen Abstand." : "Branch or cork tube at manufacturer-specified distance."}</p>
@@ -185,6 +186,7 @@ export function CareGuide() {
         </div>
 
         <HumidityCycle />
+        <PhotoperiodChart />
 
         {/* Substrate Selection Table */}
         <div className="py-14 border-b border-border">
@@ -229,7 +231,7 @@ export function CareGuide() {
           <h3 className="font-serif text-display-sm text-foreground font-normal mb-6">
             {isDe ? "Einrichtungs- & Anreicherungs-Checkliste" : "Furniture & Enrichment Checklist"}
           </h3>
-          <dl className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+          <dl className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
             {furniture.map((item, idx) => (
               <div key={item.item} className="border-t border-border pt-4">
                 <span className="font-mono text-[11px] text-muted-foreground tabular">
@@ -312,18 +314,18 @@ function LightingGradient() {
       <div
         className="flex h-3 rounded-full overflow-hidden border border-border/50"
         role="img"
-        aria-label={isDe ? "Temperaturgradient: warmer Sonnenplatz, kühleres Versteck" : "Temperature gradient: warmer basking spot, cooler hide"}
+        aria-label={isDe ? "Temperaturgradient: warmer Sonnenplatz (40–45 °C), kühlerer Bereich (24–28 °C)" : "Temperature gradient: warmer basking spot (40–45 °C), cooler area (24–28 °C)"}
       >
-        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-orange-600" style={{ width: "65%" }} />
-        <div className="bg-blue-400" style={{ width: "35%" }} />
+        <div className="bg-gradient-to-r from-accent via-ochre to-ochre/70" style={{ width: "65%" }} />
+        <div className="bg-forest/50" style={{ width: "35%" }} />
       </div>
       <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
-        <span>{isDe ? "Sonnenplatz" : "Basking spot"}</span>
-        <span>{isDe ? "Abkühlender Bereich" : "Cool area"}</span>
+        <span>{isDe ? "Sonnenplatz (40–45 °C)" : "Basking spot (40–45 °C)"}</span>
+        <span>{isDe ? "Abkühlender Bereich (24–28 °C)" : "Cool area (24–28 °C)"}</span>
       </div>
       <p className="text-caption text-muted-foreground leading-relaxed">
         {isDe
-          ? "Messen Sie die Oberflächentemperatur mit einem Infrarot-Thermometer. Der Gradient zeigt, wozu Schatten- und Versteckplätze dienen."
+          ? "Miss die Oberflächentemperatur mit einem Infrarot-Thermometer. Der Gradient zeigt, wozu Schatten- und Versteckplätze dienen."
           : "Measure surface temperature with an IR thermometer. The gradient shows why shaded retreats exist."}
       </p>
     </div>

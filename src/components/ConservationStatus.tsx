@@ -162,6 +162,8 @@ export function ConservationStatus() {
                     <span
                       className={`font-mono text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 rounded-tight border shrink-0 ${
                         t.severity === "Medium" || t.severity === "Mittel"
+                          ? "border-[#cc785c]/60 text-[#cc785c] bg-[#cc785c]/10"
+                          : t.severity === "Low–Medium" || t.severity === "Gering–Mittel"
                           ? "border-[#ddaa61]/50 text-[#ddaa61] bg-[#ddaa61]/10"
                           : "border-white/15 text-[#b5b0a6]"
                       }`}

@@ -7,7 +7,10 @@ import { Badge } from "@/components/ui/badge"
 import { getDietData, limitedGreens, plantSources, plantWarningGroups } from "@/data/diet"
 import { BehaviorPanel } from "./BehaviorPanel"
 import { RangeChart, type Range } from "./RangeChart"
+import { MovementChart } from "./MovementChart"
+import { EmbryoTimeline } from "./EmbryoTimeline"
 import { getBiologyData } from "@/data/biology"
+import { sources } from "@/data/sources"
 import { useReveal } from "@/hooks/useReveal"
 import { useLanguage } from "@/i18n/language-provider"
 
@@ -19,11 +22,11 @@ interface InfoSectionsProps {
 }
 
 const dietShift = [
-  { stage: "0–3 months", insect: 80, plant: 20 },
-  { stage: "3–6 months", insect: 60, plant: 40 },
-  { stage: "6–12 months", insect: 40, plant: 60 },
-  { stage: "12–18 months", insect: 30, plant: 70 },
-  { stage: "Adult (18+ mo)", insect: 20, plant: 80 },
+  { de: "0–3 Monate", en: "0–3 months", insect: 80, plant: 20 },
+  { de: "3–6 Monate", en: "3–6 months", insect: 60, plant: 40 },
+  { de: "6–12 Monate", en: "6–12 months", insect: 40, plant: 60 },
+  { de: "12–18 Monate", en: "12–18 months", insect: 30, plant: 70 },
+  { de: "Adult (ab 18 Mon.)", en: "Adult (18+ mo)", insect: 20, plant: 80 },
 ] as const
 
 const microhabitatsDe = [
@@ -146,6 +149,8 @@ function HabitatPanel() {
             : "The sources differ and do not all measure at the same spot. Surfaces under the lamp get hotter than the air, so check the basking spot with an infrared thermometer."}
         </figcaption>
       </figure>
+
+      <MovementChart />
     </div>
   )
 }
@@ -184,10 +189,10 @@ function DietPanel() {
         <div className="space-y-3.5">
           {dietShift.map((row) => (
             <div
-              key={row.stage}
+              key={row.en}
               className="grid sm:grid-cols-[140px_1fr_100px] items-center gap-2 sm:gap-5"
             >
-              <span className="font-mono text-data-sm text-foreground">{isDe ? row.stage.replace("months", "Monate").replace("Adult (18+ mo)", "Adult (ab 18 Mon.)") : row.stage}</span>
+              <span className="font-mono text-data-sm text-foreground">{isDe ? row.de : row.en}</span>
               <div className="flex h-6 w-full rounded-tight overflow-hidden border border-border/60 bg-surface-warm">
                 <div
                   className="bg-accent h-full transition-all duration-500"
@@ -209,30 +214,36 @@ function DietPanel() {
       </div>
 
       {/* Wild-Diät: Anzahl der Beutetiere und Trockenmasse */}
-      <section className="my-8 border-l-2 border-accent pl-4">
-        <h3 className="folio-kicker mb-4">
-          {isDe ? "Freilandnahrung: Anzahl und Trockenmasse" : "Wild diet: count and dry matter"}
+      <figure className="my-8 border border-border rounded-xl p-5 sm:p-6 bg-surface">
+        <h3 className="folio-kicker mb-5">
+          {isDe ? "Freilandnahrung: Anzahl und Trockenmasse (n = 14)" : "Wild diet: count and dry matter (n = 14)"}
         </h3>
-        <div className="flex gap-6 items-start">
-          <div className="max-w-48 flex-1">
-            <div className="h-4 bg-accent rounded-tight" style={{ width: "95%" }} aria-hidden="true" />
-            <p className="mt-1 text-[10px] font-mono text-muted-foreground">
-              {isDe ? "Nach Anzahl · 95 % Termiten" : "By count · 95 % termites"}
-            </p>
-          </div>
-          <div className="max-w-48 flex-1">
-            <div className="h-4 bg-forest rounded-tight" style={{ width: "16%" }} aria-hidden="true" />
-            <p className="mt-1 text-[10px] font-mono text-muted-foreground">
-              {isDe ? "Trockenmasse · 16 % Pflanzenmaterial" : "Dry matter · 16 % plant matter"}
-            </p>
-          </div>
+        <div className="space-y-4">
+          {[
+            { de: "Nach Anzahl · geflügelte Termiten", en: "By count · winged termites", pct: 95, color: "bg-accent" },
+            { de: "Trockenmasse · Tiere gesamt", en: "Dry matter · animals total", pct: 61, color: "bg-ochre" },
+            { de: "Trockenmasse · Pflanzenmaterial", en: "Dry matter · plant matter", pct: 16, color: "bg-forest" },
+          ].map((row) => (
+            <div key={row.en}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-body-sm">
+                <span className="text-foreground">{isDe ? row.de : row.en}</span>
+                <span className="font-mono tabular text-foreground">{row.pct} %</span>
+              </div>
+              <div className="relative h-2.5 mt-1.5 rounded-full bg-foreground/10 overflow-hidden" aria-hidden="true">
+                <div className={`absolute inset-y-0 left-0 rounded-full ${row.color}`} style={{ width: `${row.pct}%` }} />
+              </div>
+            </div>
+          ))}
         </div>
-        <p className="mt-3 text-caption text-muted-foreground max-w-[100ch] mx-auto leading-relaxed">
+        <figcaption className="mt-4 text-caption text-muted-foreground max-w-[78ch] leading-relaxed">
           {isDe
-            ? "In einer australischen Freilandstudie entfielen rund 95 Prozent der gezählten Beutetiere auf geflügelte Termiten. An der Trockenmasse hatten Tiere insgesamt 61 Prozent Anteil und Pflanzen 16 Prozent. Untersucht wurden 14 Bartagamen. Die Stichprobe zeigt, wie Bartagamen ein zeitweises reiches Angebot nutzen – ganzjährige Futterquoten lassen sich daraus nicht ableiten."
-            : "In an Australian field study, winged termites accounted for about 95 percent of individual prey counted. By dry matter, animals made up 61 percent and plants 16 percent. The study examined 14 dragons. The sample illustrates how dragons exploit a seasonal abundance of food. It cannot establish a year-round feeding ratio."}
-        </p>
-      </section>
+            ? "Zählen und Wiegen ergeben unterschiedliche Bilder: Die Stichprobe zeigt, wie Bartagamen ein zeitweise reiches Termitenangebot nutzen – ganzjährige Futterquoten lassen sich daraus nicht ableiten."
+            : "Counting and weighing produce different pictures: this sample illustrates how dragons exploit a seasonal abundance of termites rather than a year-round feeding ratio."}{" "}
+          <a className="underline underline-offset-4 text-foreground/80 hover:text-accent" href={sources.wildDiet[1]} target="_blank" rel="noopener noreferrer">
+            {sources.wildDiet[0]}
+          </a>
+        </figcaption>
+      </figure>
 
       {/* Plant Foods */}
       <div>
@@ -450,6 +461,8 @@ function BiologyPanel() {
         </aside>
       </div>
 
+      <EmbryoTimeline />
+
       <div>
         <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-2">
           {isDe ? "Krankheiten und Warnzeichen" : "Common Health Reference"}
@@ -458,7 +471,7 @@ function BiologyPanel() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-border font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-                <th className="py-3 pr-5 font-normal">{isDe ? "Krankheit" : "Condition"}</th>
+                <th className="py-3 pr-5 font-normal min-w-[180px]">{isDe ? "Krankheit" : "Condition"}</th>
                 <th className="py-3 pr-5 font-normal">{isDe ? "Ursache" : "Cause"}</th>
                 <th className="py-3 pr-5 font-normal">{isDe ? "Klinische Anzeichen" : "Clinical Signs"}</th>
                 <th className="py-3 font-normal">{isDe ? "Vorbeugung" : "Prevention"}</th>
@@ -467,7 +480,7 @@ function BiologyPanel() {
             <tbody className="divide-y divide-border/70 text-body-sm align-top">
               {healthIssues.map((item) => (
                 <tr key={item.name}>
-                  <td className="py-4 pr-5 font-serif text-[1.05rem] text-foreground whitespace-nowrap">
+                  <td className="py-4 pr-5 font-serif text-[1.05rem] text-foreground">
                     {item.name}
                   </td>
                   <td className="py-4 pr-5 text-muted-foreground">{item.cause}</td>

@@ -41,6 +41,8 @@ export function Footer({ onNavigate }: FooterProps) {
         { num: "02c", label: "Morphenlexikon", href: "#morphs" },
         { num: "03", label: "Haltungsparameter", href: "#care" },
         { num: "04", label: "Artenschutz & Verantwortung", href: "#conservation" },
+        { num: "05", label: "Gesundheits-Check", href: "#health" },
+        { num: "06", label: "Fortpflanzung & Nachzucht", href: "#reproduction" },
       ]
     : [
         { num: "01", label: "Taxonomy & Thermal Profile", href: "#taxonomy" },
@@ -52,6 +54,8 @@ export function Footer({ onNavigate }: FooterProps) {
         { num: "02c", label: "Morph Guide", href: "#morphs" },
         { num: "03", label: "Husbandry Specifications", href: "#care" },
         { num: "04", label: "Conservation & Ethics", href: "#conservation" },
+        { num: "05", label: "Health Check", href: "#health" },
+        { num: "06", label: "Reproduction & Breeding", href: "#reproduction" },
       ]
 
   const references = [

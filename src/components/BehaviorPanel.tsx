@@ -63,12 +63,12 @@ export function BehaviorPanel() {
             <h3 className="folio-kicker mb-0">{isDe ? "Zwei Verhaltensweisen vergleichen" : "Compare two behaviours"}</h3>
           </div>
           <div className="flex gap-4 flex-wrap">
-            <select value={compA ?? ""} onChange={e => setCompA(e.target.value || undefined)}
+            <select value={compA ?? ""} aria-label={isDe ? "Verhalten A wählen" : "Choose behaviour A"} onChange={e => setCompA(e.target.value || undefined)}
               className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
               <option value="" disabled>{isDe ? "Verhalten A wählen" : "Choose behaviour A"}</option>
               {behaviors.map(b => <option key={b.de[0]} value={b.de[0]}>{b[lang][0]}</option>)}
             </select>
-            <select value={compB ?? ""} onChange={e => setCompB(e.target.value || undefined)}
+            <select value={compB ?? ""} aria-label={isDe ? "Verhalten B wählen" : "Choose behaviour B"} onChange={e => setCompB(e.target.value || undefined)}
               className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
               <option value="" disabled>{isDe ? "Verhalten B wählen" : "Choose behaviour B"}</option>
               {behaviors.map(b => <option key={b.de[0]} value={b.de[0]}>{b[lang][0]}</option>)}

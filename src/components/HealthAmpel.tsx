@@ -70,17 +70,35 @@ const items: HealthItem[] = [
 
 export function HealthAmpel() {
   const { isDe, lang } = useLanguage()
+  const highCount = items.filter((item) => item.high).length
+  const mediumCount = items.length - highCount
 
   return (
     <section id="health" className="my-12 border-y border-border/60 py-8 bg-surface">
-      <div className="max-w-3xl mx-auto px-5 sm:px-8">
+      <div className="editorial-container">
         <h2 className="folio-kicker text-center mb-6 text-accent">
           {isDe ? "Gesundheits-Check" : "Health check"}
         </h2>
-        <p className="text-center text-muted-foreground mb-8 max-w-xl mx-auto">
+        <p className="text-center text-muted-foreground mb-6 max-w-xl mx-auto">
           {isDe ? "Prüfe dein Tier täglich auf diese Warnsignale. Bei hoher Dringlichkeit sofort tierärztlichen Rat einholen." : "Check your dragon daily for these warning signs. At high severity contact a vet immediately."}
         </p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+        <div className="max-w-md mx-auto mb-8">
+          <div className="flex h-3 w-full rounded-full overflow-hidden border border-border/60" role="img" aria-label={isDe ? `${highCount} Warnzeichen mit hoher und ${mediumCount} mit mittlerer Dringlichkeit` : `${highCount} high-severity and ${mediumCount} medium-severity warning signs`}>
+            <div className="bg-accent h-full" style={{ width: `${(highCount / items.length) * 100}%` }} />
+            <div className="bg-ochre/80 h-full" style={{ width: `${(mediumCount / items.length) * 100}%` }} />
+          </div>
+          <div className="flex justify-between mt-2 font-mono text-[11px] text-muted-foreground tabular">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+              {highCount} {isDe ? "hoch" : "high"}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-ochre/80" aria-hidden="true" />
+              {mediumCount} {isDe ? "mittel" : "medium"}
+            </span>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item, i) => (
             <div
               key={i}

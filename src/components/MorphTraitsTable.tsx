@@ -31,11 +31,11 @@ export function MorphTraitsTable() {
         {isDe ? "Merkmals-Tabelle" : "Traits table"}
       </h3>
       <div className="flex gap-4 flex-wrap">
-        <select value={first} onChange={e => setFirst(e.target.value)} className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
+        <select value={first} onChange={e => setFirst(e.target.value)} aria-label={isDe ? "Morph A wählen" : "Choose morph A"} className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
           <option value="">{isDe ? "Morph A wählen" : "Morph A"}</option>
           {profiles.map(p => <option key={p.name} value={p.name}>{p.name}</option>)}
         </select>
-        <select value={second} onChange={e => setSecond(e.target.value)} className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
+        <select value={second} onChange={e => setSecond(e.target.value)} aria-label={isDe ? "Morph B wählen" : "Choose morph B"} className="min-w-[200px] rounded-lg border border-foreground/25 bg-surface px-2 py-2 text-base sm:text-body-sm">
           <option value="">{isDe ? "Morph B wählen" : "Morph B"}</option>
           {profiles.map(p => <option key={p.name} value={p.name}>{p.name}</option>)}
         </select>
@@ -54,17 +54,17 @@ export function MorphTraitsTable() {
             </caption>
             <thead>
               <tr>
-                <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{isDe ? "Merkmal" : "Trait"}</th>
-                <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{a ? a.name : "—"}</th>
-                <th className="w-1/4 min-w-[140px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{b ? b.name : "—"}</th>
+                <th className="w-1/5 min-w-[120px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{isDe ? "Merkmal" : "Trait"}</th>
+                <th className="w-2/5 min-w-[160px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{a ? a.name : "—"}</th>
+                <th className="w-2/5 min-w-[160px] p-4 border-b border-border bg-surface-warm font-serif text-heading-md">{b ? b.name : "—"}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-border/70">
               {rowLabels.map((label, i) => (
                 <tr key={label}>
-                  <th className="p-4 font-serif text-heading-md">{label}</th>
-                  <td className="p-4 text-body-sm">{cell(a, traitKeys[i])}</td>
-                  <td className="p-4 text-body-sm">{cell(b, traitKeys[i])}</td>
+                  <th scope="row" className="p-4 font-serif text-heading-md align-top">{label}</th>
+                  <td className="p-4 text-body-sm align-top">{cell(a, traitKeys[i])}</td>
+                  <td className="p-4 text-body-sm align-top">{cell(b, traitKeys[i])}</td>
                 </tr>
               ))}
             </tbody>
