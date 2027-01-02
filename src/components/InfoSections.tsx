@@ -1,4 +1,5 @@
-"use client"
+import { linkTo } from "@/lib/paths"
+import { Plate } from "./Plate"
 
 import { FieldNotes, ResearchNote } from "./FieldNotes"
 import type { Chapter } from "@/lib/navigation"
@@ -42,16 +43,16 @@ function HabitatPanel() {
     <div className="space-y-12">
       <figure>
         <div className="overflow-hidden rounded-lg">
-          <img
+          <Plate name="habitat"><img
             src={habitatPlate}
             width={1344} height={756}
             alt={isDe
               ? "Minimalistische Wasserfarben-und-Tusche-Illustration von zentraler australischer Trockenlandschaft mit rotem Terracotta-Boden, Spinifex, Sandsteinfelsen und Mallee-Eukalypten"
               : "Minimalist watercolor-and-ink illustration of central Australian arid scrubland with red terracotta earth, spinifex grass, sandstone rock outcrop, and mallee eucalyptus"}
             className="w-full h-auto max-h-[420px] object-cover object-center plate-surface"
-            loading="lazy"
+            loading="eager" fetchPriority="high"
             decoding="async"
-          />
+          /></Plate>
         </div>
         <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-4 border-t border-border/70 pt-2.5">
           <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
@@ -216,7 +217,7 @@ function DietPanel({ initial, chapter }: { initial: string, chapter: Chapter }) 
             ? "Prüfe Salatmischungen, Küchenreste und selbst gepflückte Kräuter vor dem Füttern. Achte auch auf Pflanzen in Reichweite deiner Bartagame. Die Liste zeigt Beispiele und ist nicht vollständig."
             : "Check salad mixes, kitchen scraps and freshly picked greens before feeding. Check plants within reach of your dragon too. This list gives examples and is not exhaustive."}
         </p>
-        <p className="mt-4"><a className="text-accent underline" href="#/gesundheit#emergency">
+        <p className="mt-4"><a className="text-accent underline" href={linkTo("#emergency", lang)}>
           {isDe ? "Bei Verdacht auf Vergiftung sofort eine reptilienkundige Praxis anrufen · Notfallkarte" : "Suspected poisoning? Call a reptile vet immediately · Emergency card"}
         </a></p>
         {plantWarningGroups.map((group) => (

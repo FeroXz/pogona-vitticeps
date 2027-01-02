@@ -1,3 +1,4 @@
+import { linkTo } from "@/lib/paths"
 import { pages } from "@/lib/navigation"
 
 import { Sun, Moon, ArrowUpRight } from "lucide-react"
@@ -75,7 +76,7 @@ export function Footer({ onNavigate }: FooterProps) {
               {contentsLinks.map((item) => (
                 <li key={item.label}>
                   <a
-                    href={item.href}
+                    href={linkTo(item.href, lang)}
                     onClick={(e) => {
                       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
                   e.preventDefault()

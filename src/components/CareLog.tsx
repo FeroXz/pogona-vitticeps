@@ -31,6 +31,7 @@ function loadProfiles(): AnimalProfile[] {
 }
 
 function hasRecovery() {
+  if (typeof window === "undefined") return false
   try { return !!localStorage.getItem(recoveryKey) } catch { return false }
 }
 

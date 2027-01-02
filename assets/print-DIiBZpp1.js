@@ -1,0 +1,1 @@
+function e(e){let t=document.getElementById(e);if(!t)return;let n=()=>{t.removeAttribute(`data-print`),window.removeEventListener(`afterprint`,n)};document.querySelectorAll(`[data-print]`).forEach(e=>e.removeAttribute(`data-print`)),t.setAttribute(`data-print`,``),window.addEventListener(`afterprint`,n);try{window.print()}catch(e){throw n(),e}}export{e as t};

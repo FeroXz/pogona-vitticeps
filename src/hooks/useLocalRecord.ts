@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type SetStateAction } from "react"
 // Never write a fallback over unreadable storage or save merely because a page mounted.
 export function useLocalRecord<T>(key: string, initial: () => T, fallback: T) {
   const [loaded] = useState(() => {
+    if (typeof window === "undefined") return { value: fallback, failed: false }
     try { return { value: initial(), failed: false } }
     catch { return { value: fallback, failed: true } }
   })

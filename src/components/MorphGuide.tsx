@@ -1,3 +1,4 @@
+import { linkTo } from "@/lib/paths"
 import { MorphComparison } from "./MorphComparison"
 import { MorphTraitsTable } from "./MorphTraitsTable"
 import { useState } from "react"
@@ -81,7 +82,7 @@ function PunnettSquare() {
 }
 
 export function MorphGuide({ guide, chapter }: { chapter: string, guide: { name: string, key: string } }) {
-  const { isDe: de } = useLanguage()
+  const { isDe: de, lang } = useLanguage()
   const k = de ? 0 : 1
   return (
     <section id="morphs" className="editorial-section scroll-mt-16" aria-labelledby={chapter === "morphs" ? "guide-title" : undefined}>
@@ -94,8 +95,8 @@ export function MorphGuide({ guide, chapter }: { chapter: string, guide: { name:
             : "Compare scalation, pigmentation and pattern. The profiles distinguish research findings, breeder models and trade names. Photos alone often cannot establish an animal’s genotype."}
         </p>
         <div className="mt-6 flex flex-wrap gap-5 text-body-sm underline underline-offset-4">
-          <a href="#inheritance">{de ? "Zum interaktiven Kreuzungsschema" : "Explore the Punnett square"}</a>
-          <a href="#genetics">{de ? "Zum Genetik-Rechner" : "Go to calculator"}</a>
+          <a href={linkTo("#inheritance", lang)}>{de ? "Zum interaktiven Kreuzungsschema" : "Explore the Punnett square"}</a>
+          <a href={linkTo("#genetics", lang)}>{de ? "Zum Genetik-Rechner" : "Go to calculator"}</a>
         </div>
         <ProfileBrowser key={guide.key} initial={guide.name} />
         </>}

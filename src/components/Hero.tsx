@@ -1,4 +1,5 @@
-"use client"
+import { linkTo } from "@/lib/paths"
+import { Plate } from "./Plate"
 
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/i18n/language-provider"
@@ -8,7 +9,7 @@ interface HeroProps {
 }
 
 export function Hero({ onNavigate }: HeroProps) {
-  const { isDe } = useLanguage()
+  const { isDe, lang } = useLanguage()
   const heroPlate = `${import.meta.env.BASE_URL}images/hero-plate.jpg`
 
   const specimenLedger = isDe
@@ -54,16 +55,20 @@ export function Hero({ onNavigate }: HeroProps) {
             <nav aria-label={isDe ? "Schnellzugriff" : "Shortcuts"} className="grid grid-cols-2 gap-2 mt-6">
               {[["diet", "Futtercheck", "Food lookup"], ["care", "Haltung", "Husbandry"],
                 ["health", "Gesundheit", "Health"], ["genetics", "Genetik", "Genetics"]].map(([id, de, en]) =>
-                <button key={id} onClick={() => onNavigate("#" + id)}
+                <a key={id} href={linkTo("#" + id, lang)} onClick={e => {
+                  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+                  e.preventDefault()
+                  onNavigate("#" + id)
+                }}
                   className="flex items-center justify-between gap-1 py-3 px-3 text-body-sm rounded-lg border border-border hover:border-accent first:bg-accent first:text-accent-foreground">
                   {isDe ? de : en}<ArrowRight size={15} aria-hidden="true" />
-                </button>)}
+                </a>)}
             </nav>
           </div>
 
           <figure className="lg:col-span-6 animate-fade-in" style={{ animationDelay: "90ms" }}>
             <div className="relative overflow-hidden rounded-lg">
-              <img
+              <Plate name="hero"><img
                 src={heroPlate}
                 alt={
                   isDe
@@ -71,9 +76,9 @@ export function Hero({ onNavigate }: HeroProps) {
                     : "Scientific ink-and-watercolor illustration of an adult Pogona vitticeps perched on weathered eucalyptus driftwood over red spinifex sand"
                 }
                 className="w-full h-auto aspect-[3/2] object-cover plate-surface"
-                loading="eager"
+                width={1248} height={832} loading="eager" fetchPriority="high"
                 decoding="async"
-              />
+              /></Plate>
             </div>
             <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-border/70 pt-2.5">
               <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">

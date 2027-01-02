@@ -16,19 +16,8 @@ const STORAGE_KEY = "pogona-lang"
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-function getInitialLanguage(): Language {
-  if (typeof window === "undefined") return "de"
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (stored === "en" || stored === "de") return stored
-  } catch {
-    // Ignore storage access errors
-  }
-  return "de"
-}
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>(getInitialLanguage)
+export function LanguageProvider({ children, initial }: { children: React.ReactNode, initial: Language }) {
+  const [lang, setLangState] = useState(initial)
 
   const setLang = useCallback((next: Language) => {
     setLangState(next)
@@ -45,10 +34,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title =
-      lang === "de"
-        ? "Pogona vitticeps — Naturkundlicher Feldführer"
-        : "Pogona vitticeps — Naturalist Field Guide"
   }, [lang])
 
   return (

@@ -1,8 +1,8 @@
 @import "@fontsource-variable/newsreader";
 @import "@fontsource-variable/newsreader/wght-italic.css";
 @import "@fontsource-variable/geist";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+
 
 @tailwind base;
 @tailwind components;
@@ -149,8 +149,8 @@
 
   /* Minimal editorial reveal */
   .reveal {
-    opacity: 0;
-    transform: translateY(14px);
+    opacity: 1;
+    transform: none;
     transition: opacity 0.55s cubic-bezier(0.2, 0, 0, 1), transform 0.55s cubic-bezier(0.2, 0, 0, 1);
   }
   .reveal.active {

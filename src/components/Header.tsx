@@ -1,4 +1,4 @@
-"use client"
+import { linkTo } from "@/lib/paths"
 
 import { useEffect, useState } from "react"
 import { Sun, Moon, Menu, X, Search } from "lucide-react"
@@ -61,7 +61,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
       <div className="editorial-container">
         <div className="flex items-center justify-between gap-2 h-16">
           <a
-            href="#/"
+            href={linkTo("#/", lang)}
             onClick={(e) => handleLinkClick(e, "#/")}
             className="flex items-baseline gap-2.5 group shrink-0"
             aria-label={isDe ? "Pogona vitticeps — Übersicht" : "Pogona vitticeps — Overview"}
@@ -83,7 +83,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
               return (
                 <a
                   key={item.id}
-                  href={item.href}
+                  href={linkTo(item.href, lang)}
                   aria-current={isActive ? "page" : undefined}
                   onClick={(e) => handleLinkClick(e, item.href)}
                   className={`font-sans text-label-sm transition-colors duration-150 py-1 relative after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-accent after:origin-left after:transition-transform after:duration-200 ${
@@ -197,7 +197,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
               {navItems.map((item, idx) => (
                 <a
                   key={item.id}
-                  href={item.href}
+                  href={linkTo(item.href, lang)}
                   aria-current={activePage === item.id ? "page" : undefined}
                   onClick={(e) => handleLinkClick(e, item.href)}
                   className={`flex items-baseline justify-between py-3 transition-colors ${

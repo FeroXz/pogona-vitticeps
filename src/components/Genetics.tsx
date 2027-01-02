@@ -1,3 +1,4 @@
+import { linkTo } from "@/lib/paths"
 import { printSection } from "@/lib/print"
 import { useMemo, useState } from "react"
 import { ArrowLeftRight, RotateCcw, TriangleAlert, X } from "lucide-react"
@@ -103,7 +104,7 @@ export function Genetics({ onProfile }: { onProfile: (name: string) => void }) {
           {de ? "Wähle die Merkmale beider Eltern. Die Schnellauswahl ergänzt Kombinationen. Die Chancen pro Jungtier aktualisieren sich sofort. „Frei“ setzt voraus, dass das Tier diese Variante nicht trägt. Bei fehlenden Angaben wähle „Unbekannt“."
             : "Select both parents’ traits. Quick add fills in combinations. Odds update instantly for each offspring. “Clear” assumes the animal has no copy of that variant. Choose “Unknown” if you lack information."}
         </p>
-        <a href="#morphs" className="inline-block mt-4 text-body-sm underline underline-offset-4">
+        <a href={linkTo("#morphs", lang)} className="inline-block mt-4 text-body-sm underline underline-offset-4">
           {de ? "Zum Morphenlexikon und Kreuzungsschema" : "Explore the morph guide and Punnett square"}
         </a>
         <div className="flex flex-wrap gap-2 items-center my-7">
@@ -148,7 +149,7 @@ export function Genetics({ onProfile }: { onProfile: (name: string) => void }) {
               <div key={locus.id} className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 items-center py-3 border-b border-border">
                 <div className="col-span-2 sm:col-span-1 flex sm:block items-baseline justify-between gap-2">
                   <a className="text-body-sm font-semibold underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
-                    href={"#/genetik#morphs?item=" + encodeURIComponent(locus.name)} onClick={e => {
+                    href={linkTo("#morphs?item=" + encodeURIComponent(locus.name), lang)} onClick={e => {
                       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
                       e.preventDefault()
                       onProfile(locus.name)

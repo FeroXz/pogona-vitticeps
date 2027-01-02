@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /pogona-vitticeps/
+Sitemap: https://feroxz.github.io/pogona-vitticeps/sitemap.xml
