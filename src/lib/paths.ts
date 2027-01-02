@@ -18,13 +18,13 @@ const slugs: Record<Chapter, string> = {
   "morph-traits": "merkmale", sexing: "geschlecht", reproduction: "fortpflanzung",
   "care-log": "pflegeprotokoll", planner: "terrarienplaner", sitter: "urlaubsblatt", tools: "checklisten",
   sources: "quellen", notes: "feldnotizen", conservation: "artenschutz", glossary: "glossar", quiz: "quiz",
-  compare: "futtervergleich", dashboard: "tier-dashboard", lampen: "lampen",
+  compare: "futtervergleich", dashboard: "tier-dashboard", lampen: "lampen", favorites: "favoriten",
 }
 
 const englishSlugs: Partial<Record<Chapter, string>> = {
   taxonomy: "facts", diet: "food-lookup", care: "enclosure", health: "warning-signs",
   genetics: "calculator", biology: "anatomy", feeding: "life-stages", arrival: "quarantine",
-  compare: "food-comparison", dashboard: "dashboard", lampen: "lamps",
+  compare: "food-comparison", dashboard: "dashboard", lampen: "lamps", favorites: "favorites",
 }
 
 export const routes = pages.flatMap(page => page.chapters.map(([id]) => id)).filter(id => id !== "directory")

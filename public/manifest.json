@@ -1,0 +1,68 @@
+{
+  "name": "Pogona vitticeps — Digitaler Feldführer",
+  "short_name": "Bartagame-Feldführer",
+  "description": "Nachschlagewerk zur Haltung, Ernährung, Biologie und Artenschutz der Zentralbartagame (Pogona vitticeps) mit Futtercheck, Terrarienplaner, Morphenlexikon, Quiz und Pflegeprotokoll. Wissenschaftlich fundiert auf Deutsch und Englisch.",
+  "start_url": "/pogona-vitticeps/de/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#FAF9F5",
+  "background_color": "#FAF9F5",
+  "lang": "de",
+  "dir": "ltr",
+  "scope": "/pogona-vitticeps/",
+  "icons": [
+    {
+      "src": "/pogona-vitticeps/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pogona-vitticeps/images/guide-preview.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/pogona-vitticeps/images/hero-1248.webp",
+      "sizes": "1248x832",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Startseite des Bartagamen-Feldführers mit Bartagamen-Illustration"
+    },
+    {
+      "src": "/pogona-vitticeps/images/habitat-1344.webp",
+      "sizes": "1344x756",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Lebensraum-Kapitel mit Temperaturzonen und Verbreitungskarte"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Futtercheck",
+      "short_name": "Futter",
+      "description": "Pflanzen und Futterinsekten für Bartagamen prüfen",
+      "url": "/pogona-vitticeps/de/ernaehrung/futtercheck/",
+      "icons": [{ "src": "/pogona-vitticeps/favicon.svg", "sizes": "64x64", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Notfallkarte",
+      "short_name": "Notfall",
+      "description": "Warnzeichen und tierärztliche Kontakte zum Ausdrucken",
+      "url": "/pogona-vitticeps/de/gesundheit/notfallkarte/",
+      "icons": [{ "src": "/pogona-vitticeps/favicon.svg", "sizes": "64x64", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Pflegeprotokoll",
+      "short_name": "Protokoll",
+      "description": "Gewichte und Haltungsdaten Ihrer Bartagamen erfassen",
+      "url": "/pogona-vitticeps/de/meine-tiere/pflegeprotokoll/",
+      "icons": [{ "src": "/pogona-vitticeps/favicon.svg", "sizes": "64x64", "type": "image/svg+xml" }]
+    }
+  ],
+  "categories": ["reference", "education", "lifestyle"],
+  "related_applications": []
+}

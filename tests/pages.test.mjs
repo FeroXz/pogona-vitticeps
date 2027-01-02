@@ -9,7 +9,7 @@ const urls = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[
 
 test("all localized chapters are complete, distinct and cross-linked", () => {
   const titles = new Set(), descriptions = new Set()
-  assert.equal(new Set(urls).size, 76)
+  assert.equal(new Set(urls).size, 84)
   for (const url of urls) {
     assert.ok(url.startsWith(base))
     const path = url.slice(base.length)

@@ -10,6 +10,7 @@
     />
     <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="/pogona-vitticeps/manifest.json" />
     <title>Pogona vitticeps — Naturkundlicher Feldführer</title>
     <script>
       (function () {
@@ -26,5 +27,12 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/pogona-vitticeps/sw.js", { scope: "/pogona-vitticeps/" })
+          .then(() => {})
+          .catch(() => {})
+      }
+    </script>
   </body>
 </html>

@@ -1,6 +1,7 @@
 import { linkTo } from "@/lib/paths"
 import { MorphComparison } from "./MorphComparison"
 import { MorphTraitsTable } from "./MorphTraitsTable"
+import { FavoriteButton } from "./FavoriteButton"
 import { useState } from "react"
 import { useLanguage } from "@/i18n/language-provider"
 import { basics, groups, profiles, references, type Profile } from "@/data/morphs"
@@ -157,8 +158,13 @@ function ProfileBrowser({ initial }: { initial: string }) {
         </button>}
       </div>
       {selected ? <article className="min-w-0 bg-surface-warm p-5 sm:p-8 rounded-3xl border border-border" data-morph={selected.name}>
-        <p className="folio-kicker">{groups[selected.group][k]} · {selected.model[k]}</p>
-        <h3 className="font-serif text-display-sm mt-4 mb-3 break-words">{selected.name}</h3>
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <p className="folio-kicker">{groups[selected.group][k]} · {selected.model[k]}</p>
+            <h3 className="font-serif text-display-sm mt-4 mb-3 break-words">{selected.name}</h3>
+          </div>
+          <FavoriteButton kind="morph" key={selected.name} label={selected.name} className="ml-2" />
+        </div>
         <MorphComparison name={selected.name} />
         <p className="text-body leading-relaxed">{selected.look[k]}</p>
         <h4 className="font-serif text-heading-lg mt-5 mb-1">{de ? "Genetische Einordnung" : "Genetic interpretation"}</h4>

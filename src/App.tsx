@@ -86,6 +86,9 @@ const AnimalDashboard = import.meta.env.SSR
 const LampTracker = import.meta.env.SSR
   ? (await import("@/components/LampTracker")).LampTracker
   : lazy(() => import("@/components/LampTracker").then(m => ({ default: m.LampTracker })))
+const FavoritesPage = import.meta.env.SSR
+  ? (await import("@/components/FavoritesPage")).FavoritesPage
+  : lazy(() => import("@/components/FavoritesPage").then(m => ({ default: m.FavoritesPage })))
 
 function AppContent({ initialHash }: { initialHash: string }) {
   const { isDe, lang, setLang } = useLanguage()
@@ -225,13 +228,14 @@ function AppContent({ initialHash }: { initialHash: string }) {
               {mounted("sitter") && <div hidden={id !== "sitter"}><WeeklyCareSheet /></div>}
               {mounted("tools") && <div hidden={id !== "tools"} id="tools"><InteractiveChecklists /></div>}
             </div>}
-            {["arrival", "sexing", "quiz", "glossary", "notes"].includes(id) &&
+            {["arrival", "sexing", "quiz", "glossary", "notes", "favorites"].includes(id) &&
               <div className="editorial-container py-8 max-w-4xl">
                 {id === "arrival" && <ArrivalTimeline />}
                 {id === "sexing" && <SexingGuide />}
                 {id === "quiz" && <Quiz />}
                 {id === "glossary" && <Glossary />}
                 {id === "notes" && <NoteSearch />}
+                {id === "favorites" && <FavoritesPage />}
               </div>}
           </div>
           </Suspense>

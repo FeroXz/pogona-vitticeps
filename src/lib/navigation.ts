@@ -36,7 +36,7 @@ export const pages = [
   { id: "wissen", de: "Wissen", en: "Research", chapters: [
     ["sources", "Quellen & Studien", "Sources"], ["notes", "Feldnotizen", "Field notes"],
     ["conservation", "Artenschutz", "Conservation"], ["glossary", "Glossar", "Glossary"],
-    ["quiz", "Quiz", "Quiz"],
+    ["quiz", "Quiz", "Quiz"], ["favorites", "Favoriten", "Favorites"],
   ] },
 ] as const
 export type PageId = typeof pages[number]["id"]
