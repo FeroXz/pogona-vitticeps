@@ -8,6 +8,8 @@ import { InfoSections, type InfoTabId } from "@/components/InfoSections"
 import { MorphGuide } from "@/components/MorphGuide"
 import { Genetics } from "@/components/Genetics"
 import { CareGuide } from "@/components/CareGuide"
+import { EnclosurePlanner } from "@/components/EnclosurePlanner"
+import { WeeklyCareSheet } from "@/components/WeeklyCareSheet"
 import { ConservationStatus } from "@/components/ConservationStatus"
 import { HealthAmpel } from "@/components/HealthAmpel"
 import { Reproduction } from "@/components/Reproduction"
@@ -48,6 +50,7 @@ const ANCHOR_TO_PAGE: Record<string, PageId> = {
   inheritance: "genetik",
   "morph-traits": "genetik",
   care: "haltung",
+  planner: "haltung",
   brumation: "haltung",
   arrival: "haltung",
   health: "gesundheit",
@@ -240,12 +243,34 @@ function AppContent() {
               }
               links={[
                 { label: isDe ? "Haltungsparameter" : "Husbandry", href: "#care" },
+                { label: isDe ? "Planer & Urlaubsblatt" : "Planner & sitter sheet", href: "#planner" },
                 { label: isDe ? "Winterruhe & Kalender" : "Brumation", href: "#brumation" },
                 { label: isDe ? "Einzug & Geschlecht" : "Arrival & sexing", href: "#arrival" },
               ]}
               onNavigate={navigateToSection}
             />
             <CareGuide />
+            <section id="planner" className="editorial-section scroll-mt-16">
+              <div className="editorial-container space-y-10">
+                <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+                  <div className="lg:col-span-7">
+                    <p className="folio-kicker mb-3">{isDe ? "Planen & Drucken" : "Plan & print"}</p>
+                    <h2 className="font-serif text-display-md text-foreground font-normal">
+                      {isDe ? "Terrarien-Planer & Urlaubsblatt" : "Enclosure Planner & Sitter Sheet"}
+                    </h2>
+                  </div>
+                  <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
+                    {isDe
+                      ? "Prüfe Maße und Grundfläche schematisch oder drucke einen Wochen-Futterplan für deine Urlaubsvertretung."
+                      : "Check dimensions and floor area visually or print a weekly feeding plan for your holiday sitter."}
+                  </p>
+                </header>
+                <div className="space-y-8">
+                  <EnclosurePlanner />
+                  <WeeklyCareSheet />
+                </div>
+              </div>
+            </section>
             <BrumationGuide />
             <section id="arrival" className="editorial-section scroll-mt-16 bg-surface-warm/50">
               <div className="editorial-container grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
