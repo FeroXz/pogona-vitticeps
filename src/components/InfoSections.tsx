@@ -18,17 +18,11 @@ import { useLanguage } from "@/i18n/language-provider"
 export type InfoTabId = "habitat" | "diet" | "behavior" | "biology"
 
 interface InfoSectionsProps {
+  detail: string
+  revision: number
   activeTab: InfoTabId
   onTabChange: (tab: InfoTabId) => void
 }
-
-const dietShift = [
-  { de: "0–3 Monate", en: "0–3 months", insect: 80, plant: 20 },
-  { de: "3–6 Monate", en: "3–6 months", insect: 60, plant: 40 },
-  { de: "6–12 Monate", en: "6–12 months", insect: 40, plant: 60 },
-  { de: "12–18 Monate", en: "12–18 months", insect: 30, plant: 70 },
-  { de: "Adult (ab 18 Mon.)", en: "Adult (18+ mo)", insect: 20, plant: 80 },
-] as const
 
 const microhabitatsDe = [
   "Trockene Lichtungen", "Windgeschützte Verstecke", "Sonnige Aussichtspunkte",
@@ -156,65 +150,24 @@ function HabitatPanel() {
   )
 }
 
-function DietPanel() {
+function DietPanel({ initial }: { initial: string }) {
   const { lang, isDe } = useLanguage()
   const { plantFoods, animalFoods, supplements, feedingSchedule, toxicFoods } = getDietData(lang)
 
   return (
     <div className="space-y-12">
-      <FoodQuickCheck />
+      <FoodQuickCheck initial={initial} />
 
-      {/* Ontogenetic Diet Ratio Chart */}
-      <div className="border-b border-border pb-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
-          <div>
-            <h3 className="font-serif text-display-sm text-foreground font-normal">
-              {isDe ? "Wie sich die Ernährung mit dem Alter verändert" : "Ontogenetic Diet Shift"}
-            </h3>
-            <p className="text-body-sm text-muted-foreground mt-1">
-              {isDe
-                ? "Die Balken illustrieren den Wandel vom insektenreichen Jungtierfutter zur pflanzenbetonten Kost. Die Prozentwerte sind Beispiele, keine festen Rationen."
-                : "Young dragons eat more insects. Adults generally eat more greens. Percentages illustrate this shift and are not prescribed rations."}
-            </p>
-          </div>
-          <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
-            <span className="inline-flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-tight bg-accent" aria-hidden="true" />
-              {isDe ? "Insekten" : "Insects"}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-tight bg-forest" aria-hidden="true" />
-              {isDe ? "Pflanzen" : "Plants"}
-            </span>
-          </div>
-        </div>
-
-        <div className="space-y-3.5">
-          {dietShift.map((row) => (
-            <div
-              key={row.en}
-              className="grid sm:grid-cols-[140px_1fr_100px] items-center gap-2 sm:gap-5"
-            >
-              <span className="font-mono text-data-sm text-foreground">{isDe ? row.de : row.en}</span>
-              <div className="flex h-6 w-full rounded-tight overflow-hidden border border-border/60 bg-surface-warm">
-                <div
-                  className="bg-accent h-full transition-all duration-500"
-                  style={{ width: `${row.insect}%` }}
-                  aria-hidden="true"
-                />
-                <div
-                  className="bg-forest h-full transition-all duration-500"
-                  style={{ width: `${row.plant}%` }}
-                  aria-hidden="true"
-                />
-              </div>
-              <span className="font-mono text-[11px] text-muted-foreground sm:text-right tabular">
-                {row.insect}% / {row.plant}%
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <section className="space-y-4">
+        <h3 className="font-serif text-display-sm">{isDe ? "Ernährung im Lebensverlauf" : "Diet across life stages"}</h3>
+        <p>{isDe ? "Jungtiere fressen vergleichsweise viele Insekten. Mit dem Wachstum nimmt der Pflanzenanteil zu. Entscheidend für die Portionen sind auch Aktivität und Körperzustand." : "Juveniles eat proportionally more insects. The plant share increases as they grow. Activity and body condition also matter when choosing portions."}</p>
+        <ol className="grid gap-3 sm:grid-cols-2">
+          {feedingSchedule.map(row => <li key={row.age} className="border-l-2 border-forest pl-4">
+            <strong>{row.age}</strong><p>{row.offer}</p>
+          </li>)}
+        </ol>
+        <a className="inline-block underline" href={sources.nutritionReview[1]}>{isDe ? "Veterinärmedizinische Übersicht" : "Veterinary review"} · {sources.nutritionReview[0]}</a>{" · "}<a className="underline" href={sources.rspca[1]}>RSPCA</a>
+      </section>
 
       {/* Wild-Diät: Anzahl der Beutetiere und Trockenmasse */}
       <figure className="my-8 border border-border rounded-xl p-5 sm:p-6 bg-surface">
@@ -372,8 +325,8 @@ function DietPanel() {
             </dl>
             <p className="mt-4 text-caption text-muted-foreground leading-relaxed">
               {isDe
-                ? "Forschungsüberblick: Eine geeignete UVB-Versorgung unterstützt die körpereigene Vitamin-D₃-Bildung zuverlässiger als orale Gaben allein. Nährstoffprofile von Futterinsekten hängen stark vom Aufwertungsfutter (Gut-Loading) ab."
-                : "Research context: Adequate UVB exposure supports physiological vitamin D₃ levels more reliably than oral supplementation alone. Feeder insect nutrient profiles depend strongly on gut-loading diets."}{" "}
+                ? "Forschungsüberblick: Eine geeignete UVB-Versorgung unterstützt die körpereigene Vitamin-D₃-Bildung zuverlässiger als orale Gaben allein. Das Futter während der Aufzucht kann die Nährstoffzusammensetzung von Futterinsekten verändern."
+                : "Research context: Adequate UVB exposure supports physiological vitamin D₃ levels more reliably than oral supplementation alone. Rearing diets can affect the nutrient composition of feeder insects."}{" "}
               <a className="underline underline-offset-4 text-foreground/80" href={sources.uvbD3[1]} target="_blank" rel="noopener noreferrer">{sources.uvbD3[0]}</a>
               {" · "}
               <a className="underline underline-offset-4 text-foreground/80" href={sources.nutritionReview[1]} target="_blank" rel="noopener noreferrer">{sources.nutritionReview[0]}</a>
@@ -491,8 +444,8 @@ function BiologyPanel() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/70 text-body-sm align-top">
-              {healthIssues.map((item) => (
-                <tr key={item.name}>
+              {healthIssues.map((item, index) => (
+                <tr id={"biology-" + index} key={item.name}>
                   <td className="py-4 pr-5 font-serif text-[1.05rem] text-foreground">
                     {item.name}
                   </td>
@@ -509,7 +462,7 @@ function BiologyPanel() {
   )
 }
 
-export function InfoSections({ activeTab, onTabChange }: InfoSectionsProps) {
+export function InfoSections({ activeTab, onTabChange, detail, revision }: InfoSectionsProps) {
   const { isDe } = useLanguage()
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
   const tabs = (isDe ? tabsDe : tabsEn) as Array<{ id: InfoTabId; label: string }>
@@ -541,15 +494,15 @@ export function InfoSections({ activeTab, onTabChange }: InfoSectionsProps) {
         >
           <TabsList className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-1" aria-label={isDe ? "Kapitel zur Naturgeschichte" : "Natural history chapters"}>
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.id} value={tab.id}>
+              <TabsTrigger className="max-sm:whitespace-normal max-sm:tracking-normal max-sm:break-words" key={tab.id} value={tab.id}>
                 {tab.label}
               </TabsTrigger>
             ))}
           </TabsList>
 
           <TabsContent value="habitat"><ResearchNote chapter="habitat" /><HabitatPanel /><FieldNotes chapter="habitat" /></TabsContent>
-          <TabsContent value="diet"><ResearchNote chapter="diet" /><DietPanel /><FieldNotes chapter="diet" /></TabsContent>
-          <TabsContent value="behavior"><BehaviorPanel /><ResearchNote chapter="behavior" /><FieldNotes chapter="behavior" /></TabsContent>
+          <TabsContent value="diet"><ResearchNote chapter="diet" /><DietPanel key={detail + ":" + revision} initial={detail} /><FieldNotes chapter="diet" /></TabsContent>
+          <TabsContent value="behavior"><BehaviorPanel key={detail + ":" + revision} /><ResearchNote chapter="behavior" /><FieldNotes chapter="behavior" /></TabsContent>
           <TabsContent value="biology"><ResearchNote chapter="biology" /><BiologyPanel /><FieldNotes chapter="biology" /></TabsContent>
         </Tabs>
       </div>

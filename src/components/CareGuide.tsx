@@ -50,7 +50,7 @@ export function CareGuide() {
         <div className="space-y-2 text-body-sm">
           <p><strong className="text-foreground">{isDe ? "Rückwand:" : "Rear wall:"}</strong> {isDe ? "Eine strukturierte Rückwand aus Kork oder Felsoptik schafft zusätzliche Kletterflächen." : "A textured cork or rock-style background provides extra climbing surfaces."}</p>
           <p><strong className="text-foreground">{isDe ? "Bodengrund:" : "Substrate:"}</strong> {isDe ? "Sand-Lehm (70/30) oder Excavator Clay, 10–15 cm Tiefe zum Graben." : "Sand-loam (70/30) or Excavator clay, 10–15 cm depth for burrowing."}</p>
-          <p><strong className="text-foreground">{isDe ? "Sonnenplatz:" : "Basking platform:"}</strong> {isDe ? "Flacher Stein (Schiefer/Flagstone) unter Wärmelampe — Oberfläche 40–45 °C." : "Flat stone (slate/flagstone) under heat lamp — surface 40–45 °C."}</p>
+          <p><strong className="text-foreground">{isDe ? "Sonnenplatz:" : "Basking platform:"}</strong> {isDe ? "Flacher Stein (Schiefer/Flagstone) unter Wärmelampe — Oberfläche mit IR-Thermometer prüfen." : "Flat stone (slate/flagstone) under heat lamp — check the surface with an IR thermometer."}</p>
           <p><strong className="text-foreground">{isDe ? "UVB-Platz:" : "UVB perch:"}</strong> {isDe ? "Ast oder Korkröhre im herstellerspezifischen Abstand." : "Branch or cork tube at manufacturer-specified distance."}</p>
           <p><strong className="text-foreground">{isDe ? "Verstecke:" : "Hides:"}</strong> {isDe ? "Mindestens zwei (warm und kühl), plus Feuchtversteck mit feuchtem Sphagnum." : "Minimum two (warm and cool), plus a humid hide with damp sphagnum."}</p>
           <p><strong className="text-foreground">{isDe ? "Wasser & Futter:" : "Water & feeding:"}</strong> {isDe ? "Flache Keramikschale, täglich wechseln; niedrige Schale für Grünfutter." : "Shallow ceramic bowl changed daily; low dish for greens."}</p>
@@ -327,14 +327,14 @@ function LightingGradient() {
       <div
         className="flex h-3 rounded-full overflow-hidden border border-border/50"
         role="img"
-        aria-label={isDe ? "Temperaturgradient: warmer Sonnenplatz (40–45 °C), kühlerer Bereich (24–28 °C)" : "Temperature gradient: warmer basking spot (40–45 °C), cooler area (24–28 °C)"}
+        aria-label={isDe ? "Temperaturgradient: heißes Ende (38–42 °C, RSPCA), kühlerer Bereich (22–26 °C)" : "Temperature gradient: hot end (38–42 °C, RSPCA), cooler area (22–26 °C)"}
       >
         <div className="bg-gradient-to-r from-accent via-ochre to-ochre/70" style={{ width: "65%" }} />
         <div className="bg-forest/50" style={{ width: "35%" }} />
       </div>
       <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
-        <span>{isDe ? "Sonnenplatz (40–45 °C)" : "Basking spot (40–45 °C)"}</span>
-        <span>{isDe ? "Abkühlender Bereich (24–28 °C)" : "Cool area (24–28 °C)"}</span>
+        <span>{isDe ? "Heißes Ende (38–42 °C, RSPCA)" : "Hot end (38–42 °C, RSPCA)"}</span>
+        <span>{isDe ? "Abkühlender Bereich (22–26 °C)" : "Cool area (22–26 °C)"}</span>
       </div>
       <p className="text-caption text-muted-foreground leading-relaxed">
         {isDe

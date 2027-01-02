@@ -18,7 +18,7 @@ export function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => { document.getElementById("main-content")?.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "auto" }) }}
       aria-label={isDe ? "Nach oben scrollen" : "Back to top"}
       className="fixed bottom-5 right-5 z-30 inline-flex items-center justify-center w-11 h-11 rounded-full border border-border bg-surface/95 text-foreground shadow-md hover:border-accent hover:text-accent transition-colors print:hidden"
     >

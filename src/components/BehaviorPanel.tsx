@@ -42,7 +42,7 @@ export function BehaviorPanel() {
             const [title, observation, meaning] = item[lang]
             const [label, href] = sources[item.source]
             return (
-              <article key={item.de[0]} className="min-w-0 py-6 border-b border-border/80 pl-4 border-l-2 border-l-transparent hover:border-l-accent transition-colors">
+              <article id={"behavior-" + behaviors.indexOf(item)} key={item.de[0]} className="min-w-0 py-6 border-b border-border/80 pl-4 border-l-2 border-l-transparent hover:border-l-accent transition-colors">
                 <p className="folio-kicker mb-2 flex items-center gap-1.5">
                   <Badge variant="default">{topics[item.topic][lang]}</Badge>
                 </p>

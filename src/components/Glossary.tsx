@@ -66,8 +66,8 @@ const terms: Term[] = [
   },
   {
     term: "Photoperiode",
-    de: "Tägliche Beleuchtungsdauer (Tag-/Nacht-Verhältnis), z. B. 14 h Licht im Sommer und 10 h im Winter.",
-    en: "Daily duration of light versus darkness, e.g. 14 h daylight in summer and 10 h in winter.",
+    de: "Tägliche Beleuchtungsdauer (Tag-/Nacht-Verhältnis), z. B. 12 h Licht und 12 h Dunkelheit.",
+    en: "Daily duration of light versus darkness, e.g. 12 h light and 12 h darkness.",
   },
   {
     term: "Pleurodont",

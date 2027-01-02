@@ -1,26 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { printSection } from "@/lib/print"
+import { useMemo, useRef, useState } from "react"
 import { Download, Plus, Trash2, Upload, UserPlus } from "lucide-react"
 import { useLanguage } from "@/i18n/language-provider"
 
-interface LogEntry {
-  id: string
-  date: string
-  weight: number | null
-  note: string
-}
+import { keys, parseBackup, recoveryKey, replaceBackup, snapshot, validProfiles, type AnimalProfile, type Backup, type LogEntry } from "@/lib/backup"
+import { useLocalRecord } from "@/hooks/useLocalRecord"
 
-interface AnimalProfile {
-  id: string
-  name: string
-  morph: string
-  hatchDate: string
-  entries: LogEntry[]
+function today() {
+  const d = new Date()
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 }
-
-const LEGACY_KEY = "pogona-care-log-v1"
-const STORAGE_KEY = "pogona-care-profiles-v2"
-const CHECKLISTS_KEY = "pogona-checklists-v1"
-const SITTER_KEY = "pogona-sitter-sheet-v1"
 
 function createDefaultProfile(entries: LogEntry[] = []): AnimalProfile {
   return {
@@ -33,47 +22,41 @@ function createDefaultProfile(entries: LogEntry[] = []): AnimalProfile {
 }
 
 function loadProfiles(): AnimalProfile[] {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      const parsed = JSON.parse(saved)
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed
-    }
-    const legacy = localStorage.getItem(LEGACY_KEY)
-    if (legacy) {
-      const legacyEntries = JSON.parse(legacy)
-      if (Array.isArray(legacyEntries)) {
-        return [createDefaultProfile(legacyEntries)]
-      }
-    }
-  } catch {
-    // Ignore invalid storage
-  }
-  return [createDefaultProfile()]
+  const saved = localStorage.getItem(keys.profiles)
+  const profiles = saved === null
+    ? [createDefaultProfile(JSON.parse(localStorage.getItem("pogona-care-log-v1") ?? "[]"))]
+    : JSON.parse(saved)
+  if (!validProfiles(profiles)) throw Error("Invalid profiles")
+  return profiles
+}
+
+function hasRecovery() {
+  try { return !!localStorage.getItem(recoveryKey) } catch { return false }
 }
 
 export function CareLog() {
   const { isDe } = useLanguage()
-  const [profiles, setProfiles] = useState<AnimalProfile[]>(loadProfiles)
-  const [activeId, setActiveId] = useState<string>(() => loadProfiles()[0]?.id ?? "default")
+  const [profiles, setProfiles, failed] = useLocalRecord(keys.profiles, loadProfiles, [createDefaultProfile()])
+  const [activeId, setActiveId] = useState(profiles[0].id)
+  const [pending, setPending] = useState<Backup | null>(null)
+  const [canRestore, setCanRestore] = useState(hasRecovery)
   const [showAddProfile, setShowAddProfile] = useState(false)
   const [newName, setNewName] = useState("")
   const [newMorph, setNewMorph] = useState("")
   const [newHatch, setNewHatch] = useState("")
   const [statusMsg, setStatusMsg] = useState("")
 
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10))
+  const [date, setDate] = useState(today)
   const [weight, setWeight] = useState("")
   const [note, setNote] = useState("")
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles))
-    } catch {
-      // Ignore storage errors
-    }
-  }, [profiles])
+  function switchProfile(id: string) {
+    setActiveId(id)
+    setWeight("")
+    setNote("")
+    setDate(today())
+  }
 
   const activeProfile = profiles.find((p) => p.id === activeId) ?? profiles[0]
   const entries = useMemo(() => activeProfile?.entries ?? [], [activeProfile])
@@ -91,7 +74,7 @@ export function CareLog() {
       entries: [],
     }
     setProfiles((prev) => [...prev, created])
-    setActiveId(id)
+    switchProfile(id)
     setNewName("")
     setNewMorph("")
     setNewHatch("")
@@ -100,9 +83,11 @@ export function CareLog() {
 
   const removeActiveProfile = () => {
     if (profiles.length <= 1) return
+    if (!window.confirm(isDe ? `„${activeProfile.name}“ mit allen ${entries.length} Einträgen löschen?` : `Delete ${activeProfile.name} and all ${entries.length} entries?`)) return
+    if (failed || !saveRecovery()) return
     const remaining = profiles.filter((p) => p.id !== activeProfile.id)
     setProfiles(remaining)
-    setActiveId(remaining[0].id)
+    switchProfile(remaining[0].id)
   }
 
   const addEntry = (e: React.FormEvent) => {
@@ -131,6 +116,7 @@ export function CareLog() {
   }
 
   const removeEntry = (entryId: string) => {
+    if (failed || !window.confirm(isDe ? "Diesen Eintrag löschen?" : "Delete this entry?") || !saveRecovery()) return
     setProfiles((prev) =>
       prev.map((p) =>
         p.id === activeProfile.id ? { ...p, entries: p.entries.filter((item) => item.id !== entryId) } : p
@@ -140,10 +126,11 @@ export function CareLog() {
 
   const exportCsv = () => {
     const header = isDe ? "Tier,Datum,Gewicht (g),Notiz" : "Animal,Date,Weight (g),Note"
-    const safeName = activeProfile.name.replace(/"/g, '""')
+    const asText = (value: string) => /^[\s]*[=+@-]/.test(value) ? "'" + value : value
+    const safeName = asText(activeProfile.name).replace(/"/g, '""')
     const rows = [...entries]
       .sort((a, b) => a.date.localeCompare(b.date))
-      .map((item) => `"${safeName}",${item.date},${item.weight ?? ""},"${item.note.replace(/"/g, '""')}"`)
+      .map((item) => `"${safeName}",${item.date},${item.weight ?? ""},"${asText(item.note).replace(/"/g, '""')}"`)
     const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" })
     const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
@@ -154,20 +141,11 @@ export function CareLog() {
   }
 
   const exportJsonBackup = () => {
-    let checklists = {}
-    let sitter = {}
-    try {
-      checklists = JSON.parse(localStorage.getItem(CHECKLISTS_KEY) || "{}")
-      sitter = JSON.parse(localStorage.getItem(SITTER_KEY) || "{}")
-    } catch {
-      // Ignore parse errors
-    }
-    const payload = {
-      version: 2,
-      exportedAt: new Date().toISOString(),
-      profiles,
-      checklists,
-      sitter,
+    let payload: Backup
+    try { payload = snapshot(localStorage, profiles) }
+    catch {
+      setStatusMsg(isDe ? "Backup unvollständig. Lokale Daten prüfen." : "Incomplete backup. Check local data.")
+      return
     }
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" })
     const url = URL.createObjectURL(blob)
@@ -179,30 +157,52 @@ export function CareLog() {
     setStatusMsg(isDe ? "JSON-Backup heruntergeladen." : "JSON backup downloaded.")
   }
 
-  const importJsonBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result))
-        if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
-          setProfiles(parsed.profiles)
-          setActiveId(parsed.profiles[0].id)
-        }
-        if (parsed.checklists && typeof parsed.checklists === "object") {
-          localStorage.setItem(CHECKLISTS_KEY, JSON.stringify(parsed.checklists))
-        }
-        if (parsed.sitter && typeof parsed.sitter === "object") {
-          localStorage.setItem(SITTER_KEY, JSON.stringify(parsed.sitter))
-        }
-        setStatusMsg(isDe ? "Backup erfolgreich importiert." : "Backup imported successfully.")
-      } catch {
-        setStatusMsg(isDe ? "Ungültige Backup-Datei." : "Invalid backup file.")
-      }
+  function saveRecovery() {
+    try {
+      localStorage.setItem(recoveryKey, JSON.stringify(snapshot(localStorage, profiles)))
+      setCanRestore(true)
+      return true
+    } catch {
+      setStatusMsg(isDe ? "Sicherung fehlgeschlagen. Nichts gelöscht." : "Backup failed. Nothing deleted.")
+      return false
     }
-    reader.readAsText(file)
+  }
+
+  async function importJsonBackup(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
     e.target.value = ""
+    if (!file) return
+    setPending(null)
+    setStatusMsg("")
+    try {
+      if (file.size > 10 * 1024 * 1024) throw Error()
+      setPending(parseBackup(await file.text()))
+    } catch {
+      setStatusMsg(isDe ? "Ungültiges Backup. Erwartet wird Version 2 bis 10 MB." : "Invalid backup. Expected version 2 up to 10 MB.")
+    }
+  }
+
+  function previewRecovery() {
+    try {
+      setPending(parseBackup(localStorage.getItem(recoveryKey) ?? ""))
+      setStatusMsg("")
+    } catch {
+      setStatusMsg(isDe ? "Sicherung nicht lesbar." : "Cannot read recovery copy.")
+    }
+  }
+
+  function applyImport(next: Backup) {
+    try {
+      replaceBackup(localStorage, next, snapshot(localStorage, profiles))
+      window.dispatchEvent(new Event("pogona-restored"))
+      switchProfile(next.profiles[0].id)
+      setShowAddProfile(false)
+      setPending(null)
+      setCanRestore(true)
+      setStatusMsg(isDe ? "Import abgeschlossen. Der vorherige Stand ist gesichert." : "Imported. The previous data is backed up.")
+    } catch {
+      setStatusMsg(isDe ? "Import abgebrochen. Lokale Daten und Speicherplatz prüfen." : "Import stopped. Check local data and free storage.")
+    }
   }
 
   const chartData = useMemo(() => {
@@ -234,8 +234,9 @@ export function CareLog() {
   }, [chartData])
 
   return (
-    <div className="border border-border rounded-2xl bg-surface p-5 sm:p-8">
-      <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+    <div id="care-log" className="min-w-0 border border-border rounded-2xl bg-surface p-5 sm:p-8">
+      <h2 className="hidden print:block">{isDe ? "Tierarztbericht" : "Veterinary report"} · {activeProfile.name}</h2>
+      <div className="flex flex-wrap items-start justify-between gap-4 mb-5 print:hidden">
         <div>
           <p className="folio-kicker mb-1">{isDe ? "Lokal · mehrere Profile" : "Local · multi-profile"}</p>
           <h3 className="font-serif text-heading-lg text-foreground">
@@ -248,6 +249,7 @@ export function CareLog() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
+          <button type="button" className="rounded-full border border-foreground/25 px-3 py-1.5 text-caption" onClick={() => printSection("care-log")}>{isDe ? "Tierarztbericht drucken" : "Print vet report"}</button>
           {entries.length > 0 && (
             <button
               type="button"
@@ -278,8 +280,22 @@ export function CareLog() {
         </div>
       </div>
 
+      {failed && <p role="alert" className="print:hidden mb-4">{isDe ? "Lokale Profile nicht lesbar oder nicht gespeichert. Änderungen können verloren gehen." : "Local profiles unavailable or unsaved. Changes may be lost."}</p>}
+      {canRestore && <button className="underline text-body-sm mb-4 print:hidden" onClick={previewRecovery}>
+        {isDe ? "Letzten gesicherten Stand ansehen" : "Preview recovery copy"}
+      </button>}
+      {pending && <section className="mb-4 p-4 bg-surface-warm rounded-xl space-y-3 print:hidden" aria-live="polite">
+        <h4 className="font-serif text-heading-md">{isDe ? "Sicherung prüfen" : "Review backup"}</h4>
+        <p className="break-words">{new Date(pending.exportedAt).toLocaleString(isDe ? "de-DE" : "en-GB")} · {pending.profiles.map(p => p.name).join(", ")}</p>
+        <p>{pending.profiles.length} {isDe ? "Profile" : "profiles"} · {pending.profiles.reduce((n, p) => n + p.entries.length, 0)} {isDe ? "Einträge" : "entries"}</p>
+        <p>{isDe ? "Ersetzt alle Profile, Checklisten und das Urlaubsblatt. Der aktuelle Stand ersetzt die bisherige lokale Sicherung." : "Replaces all profiles, checklists and sitter details. Current data replaces the previous local recovery copy."}</p>
+        <div className="flex flex-wrap gap-4">
+          <button className="underline" onClick={() => setPending(null)}>{isDe ? "Abbrechen" : "Cancel"}</button>
+          <button disabled={failed} className="btn btn-primary" onClick={() => applyImport(pending)}>{isDe ? "Daten ersetzen" : "Replace data"}</button>
+        </div>
+      </section>}
       {statusMsg && (
-        <p role="status" className="mb-4 text-caption text-forest font-medium">
+        <p role="status" className="print:hidden mb-4 text-body-sm font-medium">
           {statusMsg}
         </p>
       )}
@@ -291,7 +307,7 @@ export function CareLog() {
             key={p.id}
             type="button"
             aria-pressed={p.id === activeProfile.id}
-            onClick={() => setActiveId(p.id)}
+            onClick={() => switchProfile(p.id)}
             className="rounded-full border border-foreground/25 px-3.5 py-1.5 text-body-sm hover:border-foreground aria-pressed:bg-foreground aria-pressed:text-background transition-colors"
           >
             {p.name}
@@ -308,7 +324,7 @@ export function CareLog() {
         {profiles.length > 1 && (
           <button
             type="button"
-            onClick={removeActiveProfile}
+            disabled={failed} onClick={removeActiveProfile}
             className="ml-auto text-caption text-muted-foreground hover:text-accent underline underline-offset-4"
           >
             {isDe ? "Profil löschen" : "Delete profile"}
@@ -324,6 +340,7 @@ export function CareLog() {
             maxLength={40}
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
+            aria-label={isDe ? "Tiername" : "Animal name"}
             placeholder={isDe ? "Name (Pflichtfeld)" : "Name (required)"}
             className="rounded-lg border border-foreground/25 bg-background px-3 py-2 text-body-sm"
           />
@@ -332,6 +349,7 @@ export function CareLog() {
             maxLength={40}
             value={newMorph}
             onChange={(e) => setNewMorph(e.target.value)}
+            aria-label="Morph"
             placeholder={isDe ? "Morph (optional)" : "Morph (optional)"}
             className="rounded-lg border border-foreground/25 bg-background px-3 py-2 text-body-sm"
           />
@@ -358,7 +376,7 @@ export function CareLog() {
         </p>
       )}
 
-      <form onSubmit={addEntry} className="grid sm:grid-cols-[150px_130px_1fr_auto] gap-3 mb-6 print:hidden">
+      <form onSubmit={addEntry} className="grid sm:grid-cols-[1fr_1fr] [&_label]:min-w-0 gap-3 mb-6 print:hidden">
         <label className="block">
           <span className="sr-only">{isDe ? "Datum" : "Date"}</span>
           <input
@@ -460,7 +478,7 @@ export function CareLog() {
                   <td className="py-2.5 text-right print:hidden">
                     <button
                       type="button"
-                      onClick={() => removeEntry(entry.id)}
+                      disabled={failed} onClick={() => removeEntry(entry.id)}
                       aria-label={isDe ? "Eintrag löschen" : "Delete entry"}
                       className="p-1 text-muted-foreground hover:text-accent"
                     >

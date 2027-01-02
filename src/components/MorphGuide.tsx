@@ -80,7 +80,7 @@ function PunnettSquare() {
   )
 }
 
-export function MorphGuide({ guide }: { guide: { name: string, key: number } }) {
+export function MorphGuide({ guide }: { guide: { name: string, key: string } }) {
   const { isDe: de } = useLanguage()
   const k = de ? 0 : 1
   return (

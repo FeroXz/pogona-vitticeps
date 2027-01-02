@@ -34,7 +34,20 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false)
+        document.getElementById("menu-trigger")?.focus()
+      }
+    }
+    window.addEventListener("keydown", escape)
+    return () => window.removeEventListener("keydown", escape)
+  }, [mobileOpen])
+
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
     e.preventDefault()
     onNavigate(href)
     setMobileOpen(false)
@@ -58,7 +71,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
             aria-label={isDe ? "Pogona vitticeps — Übersicht" : "Pogona vitticeps — Overview"}
           >
             <span className="species-italic text-[1.2rem] text-foreground tracking-[-0.01em] group-hover:text-accent transition-colors">
-              Pogona vitticeps
+              <span className="max-[420px]:hidden">Pogona vitticeps</span><span className="hidden max-[420px]:inline text-base">P. vitticeps</span>
             </span>
             <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
               {isDe ? "Feldführer" : "Field Guide"}
@@ -92,7 +105,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={onOpenSearch}
+              onClick={() => { setMobileOpen(false); onOpenSearch() }}
               aria-label={isDe ? "Suche öffnen (Strg+K)" : "Open search (Ctrl+K)"}
               className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-warm/60 px-2.5 py-1.5 text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
             >
@@ -167,7 +180,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
                   ? "Menü öffnen"
                   : "Open navigation menu"
               }
-              aria-expanded={mobileOpen}
+              id="menu-trigger" aria-controls={mobileOpen ? "mobile-menu" : undefined} aria-expanded={mobileOpen}
               className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
             >
               {mobileOpen ? (
@@ -181,7 +194,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
 
         {mobileOpen && (
           <nav
-            className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border py-4 animate-fade-in"
+            id="mobile-menu" className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border py-4 animate-fade-in"
             aria-label={isDe ? "Mobile Navigation" : "Mobile navigation"}
           >
             <div className="flex flex-col divide-y divide-border/60">

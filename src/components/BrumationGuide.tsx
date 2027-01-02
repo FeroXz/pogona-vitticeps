@@ -38,7 +38,7 @@ export function BrumationGuide() {
         {
           step: "02",
           title: "Schrittweise Absenkung",
-          text: "Beleuchtungsdauer und Temperaturen langsam über mehrere Tage bis Wochen reduzieren (z. B. Richtung Winterplan 10 h Licht). Fütterung einstellen, damit keine unverdaute Nahrung im Darm verbleibt.",
+          text: "Kläre vorab mit der reptilienkundigen Praxis, ob und wie du Licht, Temperatur und Fütterung für dieses Tier anpassen solltest.",
         },
         {
           step: "03",
@@ -60,7 +60,7 @@ export function BrumationGuide() {
         {
           step: "02",
           title: "Gradual reduction",
-          text: "Lower photoperiod and temperatures gradually over days to weeks (towards the 10 h winter schedule). Stop feeding so undigested food does not remain in the gut.",
+          text: "Discuss with a reptile vet whether and how to adjust light, temperature and feeding for this individual.",
         },
         {
           step: "03",

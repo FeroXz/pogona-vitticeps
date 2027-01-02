@@ -124,8 +124,8 @@ const questions: Question[] = [
   {
     topicDe: "Biologie",
     topicEn: "Biology",
-    qDe: "Wie wirkt sich eine sehr hohe Bruttemperatur (≥ 32 °C) bei Pogona vitticeps aus?",
-    qEn: "What can very high incubation temperatures (≥ 32 °C) cause in Pogona vitticeps?",
+    qDe: "Wie wirkt sich eine sehr hohe Bruttemperatur bei Pogona vitticeps aus?",
+    qEn: "What can very high incubation temperatures cause in Pogona vitticeps?",
     optionsDe: [
       "Gar keinen Einfluss",
       "ZZ-Embryonen können sich zu fruchtbaren Weibchen entwickeln",

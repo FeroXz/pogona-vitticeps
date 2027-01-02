@@ -1,4 +1,4 @@
-"use client"
+import { sources } from "@/data/sources"
 
 import { getTaxonomyData } from "@/data/taxonomy"
 import { useReveal } from "@/hooks/useReveal"
@@ -17,10 +17,10 @@ export function TaxonomyCard() {
   const { taxonomy, quickFacts, temperatureZones } = getTaxonomyData(lang)
 
   const thermalBands = [
-    { label: isDe ? "Nachtabsenkung" : "Night drop", range: "18–22 °C", from: 18, to: 22, color: "bg-forest/65" },
-    { label: isDe ? "Kühle Zone" : "Cool zone", range: "24–28 °C", from: 24, to: 28, color: "bg-forest/40" },
-    { label: isDe ? "Warme Zone" : "Warm air", range: "35–38 °C", from: 35, to: 38, color: "bg-ochre/75" },
-    { label: isDe ? "Sonnenplatz" : "Basking", range: "40–45 °C", from: 40, to: 45, color: "bg-accent" },
+    { label: isDe ? "Nachtminimum" : "Night minimum", range: "20–22 °C", from: 20, to: 22, color: "bg-forest/65" },
+    { label: isDe ? "Kühle Zone" : "Cool zone", range: "22–26 °C", from: 22, to: 26, color: "bg-forest/40" },
+    { label: isDe ? "Warme Seite (VCA)" : "Warm end (VCA)", range: "32–38 °C", from: 32, to: 38, color: "bg-ochre/75" },
+    { label: isDe ? "Heißes Ende" : "Hot end", range: "38–42 °C", from: 38, to: 42, color: "bg-accent" },
   ]
 
   return (
@@ -93,8 +93,8 @@ export function TaxonomyCard() {
 
               <p className="mb-5 text-body-sm leading-relaxed text-muted-foreground">
                 {isDe
-                  ? "Eine Bartagame steuert ihre Körpertemperatur, indem sie den Platz wechselt. Am Sonnenplatz zählt die Oberfläche, auf der sie liegt. In der kühlen Zone misst du die Luft in Körperhöhe. Beide Bereiche müssen gleichzeitig erreichbar sein. Die Nachtwerte gelten erst nach dem Abschalten der Beleuchtung."
-                  : "A dragon regulates body temperature by moving between locations. Measure the surface it rests on at the basking site and the air at body height on the cool side. Both areas must be accessible at the same time. Night readings apply after lights out."}
+                  ? "Eine Bartagame steuert ihre Körpertemperatur, indem sie den Platz wechselt. Die Werte folgen der RSPCA. Zum Vergleich ist die abweichende VCA-Angabe für die warme Seite eingezeichnet. Sie ist kein zusätzlicher Messpunkt. Prüfe Oberflächen zusätzlich per Infrarotthermometer. Diese Werte sind keine Körpertemperaturen. In der kühlen Zone misst du die Luft in Körperhöhe. Beide Bereiche müssen gleichzeitig erreichbar sein. Die Nachtwerte gelten erst nach dem Abschalten der Beleuchtung."
+                  : "A dragon regulates body temperature by moving between locations. The chart follows RSPCA guidance. The VCA warm-end range is shown for comparison and does not represent an extra measuring point. Check surfaces separately with an infrared thermometer and cool-side air at body height. These are not body temperatures. Both areas must be accessible at the same time. Night readings apply after lights out."}{" "}<a className="underline" href={sources.rspca[1]}>RSPCA</a> · <a className="underline" href={sources.housing[1]}>VCA</a>
               </p>
               <div className="relative h-8 w-full bg-surface rounded-tight border border-border overflow-hidden">
                 {thermalBands.map((band) => (

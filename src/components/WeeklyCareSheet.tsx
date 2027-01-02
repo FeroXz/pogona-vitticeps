@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react"
+import { printSection } from "@/lib/print"
+import { keys, validSitter } from "@/lib/backup"
+import { useLocalRecord } from "@/hooks/useLocalRecord"
+import { useState } from "react"
 import { Printer } from "lucide-react"
 import { useLanguage } from "@/i18n/language-provider"
 
@@ -12,35 +15,25 @@ interface SitterInfo {
   note: string
 }
 
-const STORAGE_KEY = "pogona-sitter-sheet-v1"
 
 const defaultInfo: SitterInfo = {
   name: "",
-  lights: "07:00 – 21:00",
+  lights: "07:00 – 19:00",
   vet: "",
   emergency: "",
   note: "",
 }
 
+function loadRecord() {
+  const data = JSON.parse(localStorage.getItem(keys.sitter) ?? "{}")
+  if (!validSitter(data)) throw Error("Invalid local data")
+  return { ...defaultInfo, ...data }
+}
+
 export function WeeklyCareSheet() {
   const { isDe } = useLanguage()
   const [stage, setStage] = useState<AgeStage>("adult")
-  const [info, setInfo] = useState<SitterInfo>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? { ...defaultInfo, ...JSON.parse(saved) } : defaultInfo
-    } catch {
-      return defaultInfo
-    }
-  })
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(info))
-    } catch {
-      // Ignore storage errors
-    }
-  }, [info])
+  const [info, setInfo, failed] = useLocalRecord<SitterInfo>(keys.sitter, loadRecord, defaultInfo)
 
   const days = isDe
     ? ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
@@ -133,7 +126,8 @@ export function WeeklyCareSheet() {
   ]
 
   return (
-    <div className="border border-border rounded-2xl bg-surface p-5 sm:p-8">
+    <div id="sitter" className="border border-border rounded-2xl bg-surface p-5 sm:p-8">
+      {failed && <p role="alert">{isDe ? "Lokale Daten nicht lesbar oder nicht gespeichert. Änderungen können verloren gehen." : "Local data unavailable or unsaved. Changes may be lost."}</p>}
       <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
         <div>
           <p className="folio-kicker mb-1">{isDe ? "Druckbares Urlaubsblatt" : "Printable sitter sheet"}</p>
@@ -143,7 +137,7 @@ export function WeeklyCareSheet() {
         </div>
         <button
           type="button"
-          onClick={() => window.print()}
+          onClick={() => printSection("sitter")}
           className="inline-flex items-center gap-1.5 rounded-full border border-foreground/25 px-3.5 py-1.5 text-body-sm hover:border-foreground print:hidden"
         >
           <Printer className="h-3.5 w-3.5" aria-hidden="true" />
@@ -163,6 +157,7 @@ export function WeeklyCareSheet() {
             placeholder={isDe ? "z. B. Smaug" : "e.g. Smaug"}
             className="mt-1 w-full rounded-lg border border-foreground/25 bg-background px-3 py-1.5 text-body-sm"
           />
+          <span className="hidden print:block whitespace-pre-wrap">{info.name || "—"}</span>
         </label>
         <label className="block">
           <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
@@ -174,6 +169,7 @@ export function WeeklyCareSheet() {
             onChange={(e) => setInfo({ ...info, lights: e.target.value })}
             className="mt-1 w-full rounded-lg border border-foreground/25 bg-background px-3 py-1.5 text-body-sm font-mono tabular"
           />
+          <span className="hidden print:block whitespace-pre-wrap">{info.lights || "—"}</span>
         </label>
         <label className="block">
           <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
@@ -186,6 +182,7 @@ export function WeeklyCareSheet() {
             placeholder={isDe ? "Praxis & Nummer" : "Clinic & phone"}
             className="mt-1 w-full rounded-lg border border-foreground/25 bg-background px-3 py-1.5 text-body-sm"
           />
+          <span className="hidden print:block whitespace-pre-wrap">{info.vet || "—"}</span>
         </label>
         <label className="block">
           <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
@@ -198,6 +195,7 @@ export function WeeklyCareSheet() {
             placeholder={isDe ? "Klinik & Nummer" : "Clinic & phone"}
             className="mt-1 w-full rounded-lg border border-foreground/25 bg-background px-3 py-1.5 text-body-sm"
           />
+          <span className="hidden print:block whitespace-pre-wrap">{info.emergency || "—"}</span>
         </label>
       </div>
 
@@ -215,6 +213,7 @@ export function WeeklyCareSheet() {
         ))}
       </div>
 
+      <p className="hidden print:block">{stageButtons.find(b => b.id === stage)?.label}</p>
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-body-sm">
           <thead>
@@ -251,6 +250,7 @@ export function WeeklyCareSheet() {
           placeholder={isDe ? "z. B. Lieblingsecke, Supplement-Plan mit Tierarzt abgestimmt …" : "e.g. Favourite perch, vet-approved supplement schedule …"}
           className="mt-1 w-full rounded-lg border border-foreground/25 bg-background px-3 py-2 text-body-sm"
         />
+        <span className="hidden print:block whitespace-pre-wrap">{info.note || "—"}</span>
       </label>
 
       <p className="mt-3 text-caption text-muted-foreground">

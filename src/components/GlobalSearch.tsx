@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Search, X, ArrowRight } from "lucide-react"
 import { behaviors } from "@/data/behavior"
 import { getBiologyData } from "@/data/biology"
@@ -30,23 +30,21 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
     onClose()
   }
 
-  useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 20)
+  const dialog = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const element = dialog.current
+    if (!element || !open) return
+    const opener = document.activeElement
+    element.showModal()
+    inputRef.current?.focus()
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      element.close()
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true })
+      document.body.style.overflow = previous
     }
   }, [open])
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setQuery("")
-        onClose()
-      }
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [open, onClose])
 
   const index = useMemo<SearchItem[]>(() => {
     const items: SearchItem[] = []
@@ -54,7 +52,7 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
 
     const sectionItems: [string, string, string, string][] = isDe
       ? [
-          ["Taxonomie & Temperaturprofil", "Systematik, Steckbrief und Zonen von 18–45 °C", "#taxonomy", "Bereich"],
+          ["Taxonomie & Temperaturprofil", "Systematik, Steckbrief und Zonen von 20–42 °C", "#taxonomy", "Bereich"],
           ["Lebensraum & Klima", "Australisches Inland, Tagesstrecken, Temperaturvergleich", "#habitat", "Bereich"],
           ["Ernährung & Futter-Schnellcheck", "Pflanzen, Insekten, Giftpflanzen und Fütterungsplan", "#diet", "Bereich"],
           ["Verhalten & Signale", "Schwarzer Bart, Kopfnicken, Winken, Vergleich", "#behavior", "Bereich"],
@@ -75,7 +73,7 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
           ["Quellenbibliothek", "Alle Studien, Leitlinien und Links gesammelt", "#sources", "Bereich"],
         ]
       : [
-          ["Taxonomy & Thermal Profile", "Systematics, species card and 18–45 °C zones", "#taxonomy", "Section"],
+          ["Taxonomy & Thermal Profile", "Systematics, species card and 20–42 °C zones", "#taxonomy", "Section"],
           ["Habitat & Climate", "Australian interior, daily movement, temp comparison", "#habitat", "Section"],
           ["Diet & Quick Food Check", "Plants, insects, toxic plants and feeding schedule", "#diet", "Section"],
           ["Behavior & Signals", "Black beard, head bobbing, arm waving, comparison", "#behavior", "Section"],
@@ -106,7 +104,7 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
         category: "Morph",
         title: p.name,
         snippet: p.look[k].slice(0, 110) + "…",
-        href: "#morphs",
+        href: "#morphs?item=" + encodeURIComponent(p.name),
       })
     }
 
@@ -116,7 +114,7 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
         category: isDe ? "Verhalten" : "Behavior",
         title: b[lang][0],
         snippet: b[lang][1],
-        href: "#behavior",
+        href: "#behavior?item=" + behaviors.indexOf(b),
       })
     }
 
@@ -174,11 +172,12 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
         category: isDe ? "Gesundheit" : "Health",
         title: h.name,
         snippet: h.signs,
-        href: "#health",
+        href: "#biology?item=" + healthIssues.indexOf(h),
       })
     }
 
-    return items
+    return items.map(item => item.href === "#diet" && !item.id.startsWith("sec-")
+      ? { ...item, href: "#diet?item=" + encodeURIComponent(item.title) } : item)
   }, [lang, isDe])
 
   const results = useMemo(() => {
@@ -191,14 +190,29 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
           item.snippet.toLowerCase().includes(term) ||
           item.category.toLowerCase().includes(term)
       )
-      .slice(0, 24)
+      .sort((a, b) => Number(b.title.toLowerCase().startsWith(term)) - Number(a.title.toLowerCase().startsWith(term)))
   }, [index, query])
 
   if (!open) return null
 
   return (
-    <div
-      className="fixed inset-0 z-[200] flex items-start justify-center bg-black/55 backdrop-blur-[2px] p-4 pt-[10vh]"
+    <dialog
+      ref={dialog}
+      onCancel={e => { e.preventDefault(); handleClose() }}
+      onKeyDown={e => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Enter") return
+        const buttons = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("li button"))
+        if (!buttons.length) return
+        const i = buttons.indexOf(document.activeElement as HTMLButtonElement)
+        if (e.key === "Enter") {
+          if (e.target === inputRef.current) { e.preventDefault(); buttons[0].click() }
+          return
+        }
+        e.preventDefault()
+        if (i === 0 && e.key === "ArrowUp") inputRef.current?.focus()
+        else buttons[i < 0 && e.key === "ArrowUp" ? buttons.length - 1 : (i + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length].focus()
+      }}
+      className="fixed inset-0 m-0 w-full max-w-none h-dvh max-h-none text-foreground z-[200] flex items-start justify-center bg-black/55 backdrop-blur-[2px] p-4 pt-[10vh]"
       role="dialog"
       aria-modal="true"
       aria-label={isDe ? "Globale Suche" : "Global search"}
@@ -211,11 +225,12 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
           <Search className="h-5 w-5 text-muted-foreground shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <input
             ref={inputRef}
+            aria-label={isDe ? "Suchbegriff" : "Search query"}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={isDe ? "Suche nach Themen, Morphen, Futter, Giftpflanzen, Krankheiten …" : "Search sections, morphs, foods, toxic plants, health …"}
-            className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
           <button
             type="button"
@@ -263,9 +278,9 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
 
         <div className="flex items-center justify-between border-t border-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground bg-surface-warm/50">
           <span>{isDe ? "Esc zum Schließen" : "Esc to close"}</span>
-          <span>{results.length} {isDe ? "Ergebnisse" : "results"}</span>
+          <span role="status">{results.length} {isDe ? "Ergebnisse" : "results"}</span>
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }

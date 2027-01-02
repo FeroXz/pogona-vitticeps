@@ -1,3 +1,4 @@
+import { ReadingTools } from "@/components/ReadingTools"
 import { useCallback, useEffect, useState } from "react"
 import { Header } from "@/components/Header"
 import { Hero } from "@/components/Hero"
@@ -48,11 +49,14 @@ const ANCHOR_TO_PAGE: Record<string, PageId> = {
   behavior: "naturgeschichte",
   biology: "naturgeschichte",
   genetics: "genetik",
+  "genetic-results": "genetik",
   morphs: "genetik",
   inheritance: "genetik",
   "morph-traits": "genetik",
   care: "haltung",
   planner: "haltung",
+  sitter: "haltung",
+  "care-log": "praxis",
   brumation: "haltung",
   arrival: "haltung",
   health: "gesundheit",
@@ -93,9 +97,12 @@ function parseHash(rawHash: string): { page: PageId; anchor: string } {
 
 function AppContent() {
   const { isDe } = useLanguage()
-  const [guide, setGuide] = useState({ name: "Hypo", key: 0 })
-  const [activeInfoTab, setActiveInfoTab] = useState<InfoTabId>("habitat")
-  const [activePage, setActivePage] = useState<PageId>(() => parseHash(window.location.hash).page)
+  const [locationHash, setLocationHash] = useState(window.location.hash)
+  const [route, query] = locationHash.split("?")
+  const { page: activePage, anchor } = parseHash(route)
+  const activeInfoTab = isInfoTab(anchor) ? anchor : "habitat"
+  const detail = new URLSearchParams(query).get("item") ?? ""
+  const [revision, setRevision] = useState(0)
   const [searchOpen, setSearchOpen] = useState(false)
 
   useEffect(() => {
@@ -109,61 +116,49 @@ function AppContent() {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [])
 
-  const scrollToAnchor = useCallback((anchor: string) => {
-    if (!anchor) {
-      window.scrollTo({ top: 0, behavior: "smooth" })
-      return
-    }
-    const targetId = isInfoTab(anchor) ? "biology" : anchor
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" })
-      })
-    })
+  const navigateToSection = useCallback((href: string) => {
+    const [path, params] = href.split("?")
+    const { page, anchor } = parseHash(path)
+    const next = (page === "overview" ? (anchor ? "#" + anchor : "#/") :
+      "#/" + page + (anchor ? "#" + anchor : "")) + (params ? "?" + params : "")
+    if (window.location.hash !== next) window.history.pushState(null, "", next)
+    setLocationHash(next)
+    setRevision(n => n + 1)
   }, [])
 
-  const navigateToSection = useCallback((href: string) => {
-    const { page, anchor } = parseHash(href)
-    if (isInfoTab(anchor)) {
-      setActiveInfoTab(anchor)
-    }
-    setActivePage(page)
-
-    const nextHash =
-      page === "overview"
-        ? anchor
-          ? `#${anchor}`
-          : "#/"
-        : anchor
-        ? `#/${page}#${anchor}`
-        : `#/${page}`
-
-    window.history.replaceState(null, "", nextHash)
-    scrollToAnchor(anchor)
-  }, [scrollToAnchor])
+  useEffect(() => {
+    const sync = () => setLocationHash(window.location.hash)
+    window.addEventListener("hashchange", sync)
+    return () => window.removeEventListener("hashchange", sync)
+  }, [])
 
   useEffect(() => {
-    const handleHash = () => {
-      const { page, anchor } = parseHash(window.location.hash)
-      setActivePage(page)
-      if (isInfoTab(anchor)) {
-        setActiveInfoTab(anchor)
-      }
-      if (anchor) {
-        scrollToAnchor(anchor)
-      } else {
-        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
-      }
-    }
-    handleHash()
-    window.addEventListener("hashchange", handleHash)
-    return () => window.removeEventListener("hashchange", handleHash)
-  }, [scrollToAnchor])
+    if (!locationHash && revision === 0 && window.scrollY === 0) return
+    if (isInfoTab(anchor) && document.activeElement?.getAttribute("role") === "tab" && document.activeElement.getAttribute("aria-selected") === "true" && !detail) return
+    const frame = requestAnimationFrame(() => {
+      const section = isInfoTab(anchor) ? "biology" : anchor
+      const id = detail && anchor === "diet" ? "food-check"
+        : detail && (anchor === "behavior" || anchor === "biology") ? anchor + "-" + detail
+        : section
+      const target = document.getElementById(id) ?? document.getElementById(section) ?? document.getElementById("main-content")
+      if (!target) return
+      target.tabIndex = -1
+      target.focus({ preventScroll: true })
+      if (anchor) target.scrollIntoView({ behavior: "instant", block: "start" })
+      else window.scrollTo({ top: 0, behavior: "instant" })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [locationHash, revision, anchor, detail])
 
   return (
     <div className="paper-grain min-h-screen bg-background text-foreground font-sans antialiased flex flex-col">
       <a
         href="#main-content"
+        onClick={e => {
+          e.preventDefault()
+          document.getElementById("main-content")?.focus()
+          window.scrollTo({ top: 0, behavior: "instant" })
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:rounded-full focus:bg-accent focus:text-accent-foreground focus:font-sans focus:text-label"
       >
         {isDe ? "Zum Hauptinhalt springen" : "Skip to main content"}
@@ -171,7 +166,7 @@ function AppContent() {
 
       <Header activePage={activePage} onNavigate={navigateToSection} onOpenSearch={() => setSearchOpen(true)} />
 
-      <main id="main-content" className="flex-1">
+      <main tabIndex={-1} id="main-content" className="flex-1">
         {activePage === "overview" && (
           <>
             <Hero onNavigate={navigateToSection} />
@@ -200,9 +195,12 @@ function AppContent() {
             />
             <InfoSections
               activeTab={activeInfoTab}
-              onTabChange={(tab) => {
-                setActiveInfoTab(tab)
-                window.history.replaceState(null, "", `#/naturgeschichte#${tab}`)
+              detail={detail}
+              revision={revision}
+              onTabChange={tab => {
+                const next = "#/naturgeschichte#" + tab
+                if (window.location.hash !== next) window.history.pushState(null, "", next)
+                setLocationHash(next)
               }}
             />
           </>
@@ -227,12 +225,9 @@ function AppContent() {
               onNavigate={navigateToSection}
             />
             <Genetics
-              onProfile={(name) => {
-                setGuide((prev) => ({ name, key: prev.key + 1 }))
-                navigateToSection("#morphs")
-              }}
+              onProfile={name => navigateToSection("#morphs?item=" + encodeURIComponent(name))}
             />
-            <MorphGuide guide={guide} />
+            <MorphGuide guide={{ name: detail || "Hypo", key: locationHash + revision }} />
           </>
         )}
 
@@ -377,6 +372,7 @@ function AppContent() {
 
       <Footer onNavigate={navigateToSection} />
       <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} onNavigate={navigateToSection} />
+      <ReadingTools page={activePage} onNavigate={navigateToSection} />
       <BackToTop />
     </div>
   )

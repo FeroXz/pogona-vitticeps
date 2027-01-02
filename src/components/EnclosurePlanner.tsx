@@ -1,3 +1,4 @@
+import { printSection } from "@/lib/print"
 import { useState } from "react"
 import { useLanguage } from "@/i18n/language-provider"
 
@@ -41,7 +42,7 @@ export function EnclosurePlanner() {
   const drawH = Math.round(safeW * scale)
 
   return (
-    <div className="border border-border rounded-2xl bg-surface p-5 sm:p-8">
+    <div id="floor-plan" className="border border-border rounded-2xl bg-surface p-5 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
         <div>
           <p className="folio-kicker mb-1">{isDe ? "Interaktiver Planer" : "Interactive planner"}</p>
@@ -50,6 +51,7 @@ export function EnclosurePlanner() {
           </h3>
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
+          <button className="underline text-body-sm" onClick={() => printSection("floor-plan")}>{isDe ? "Grundriss drucken" : "Print layout"}</button>
           {presets.map((p) => (
             <button
               key={p.l}
@@ -249,7 +251,7 @@ export function EnclosurePlanner() {
             />
             {/* Labels */}
             <text x={drawW * 0.22} y={drawH * 0.4} textAnchor="middle" fontSize="10" fill="rgb(var(--fg))" fontFamily="monospace">
-              40–45°C
+              {isDe ? "IR-Messung" : "IR check"}
             </text>
             <text x={drawW * 0.36} y={drawH * 0.09} textAnchor="middle" fontSize="9" fill="rgb(var(--ochre))" fontFamily="monospace">
               UVB T5 HO

@@ -60,16 +60,16 @@ const quickFactsData: Record<Language, FactItem[]> = {
 
 const temperatureZonesData: Record<Language, TempZone[]> = {
   de: [
-    { zone: 'Sonnenplatz', temp: '40–45 °C', note: 'Mit IR-Thermometer messen' },
-    { zone: 'Warme Zone', temp: '35–38 °C', note: 'Lufttemperatur unter Spot' },
-    { zone: 'Kühle Zone', temp: '24–28 °C', note: 'Gegenüberliegende Seite' },
-    { zone: 'Nachtabsenkung', temp: '18–22 °C', note: 'Tiefstwert vor dem Einschalten prüfen' },
+    { zone: 'Heißes Ende', temp: '38–42 °C', note: 'RSPCA · Oberfläche separat kontrollieren' },
+    { zone: 'Warme Seite (VCA)', temp: '32–38 °C', note: 'Alternativer Richtwert der VCA' },
+    { zone: 'Kühle Zone', temp: '22–26 °C', note: 'Gegenüberliegende Seite' },
+    { zone: 'Nachtminimum', temp: '20–22 °C', note: 'Tiefstwert vor dem Einschalten prüfen' },
   ],
   en: [
-    { zone: 'Basking surface', temp: '40–45 °C', note: 'Measured with IR thermometer' },
-    { zone: 'Warm air', temp: '35–38 °C', note: 'Under basking lamp' },
-    { zone: 'Cool air', temp: '24–28 °C', note: 'Opposite end' },
-    { zone: 'Night drop', temp: '18–22 °C', note: 'Check the minimum before lights come on' },
+    { zone: 'Hot end', temp: '38–42 °C', note: 'RSPCA · check surface separately' },
+    { zone: 'Warm end (VCA)', temp: '32–38 °C', note: 'Alternative guidance from VCA' },
+    { zone: 'Cool end', temp: '22–26 °C', note: 'Opposite end' },
+    { zone: 'Night minimum', temp: '20–22 °C', note: 'Check the minimum before lights come on' },
   ],
 }
 

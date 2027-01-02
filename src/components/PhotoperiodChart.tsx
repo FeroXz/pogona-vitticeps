@@ -1,10 +1,8 @@
 import { useLanguage } from "@/i18n/language-provider"
 
-// Directly reflects the daylight LED schedule documented in src/data/care.ts
-const cycles = [
-  { de: "Sommer", en: "Summer", light: 14, dark: 10 },
-  { de: "Winter", en: "Winter", light: 10, dark: 14 },
-] as const
+import { sources } from "@/data/sources"
+
+const cycles = [{ de: "Beispiel", en: "Example", light: 12, dark: 12 }]
 
 export function PhotoperiodChart() {
   const { isDe } = useLanguage()
@@ -65,8 +63,9 @@ export function PhotoperiodChart() {
 
       <figcaption className="mt-4 text-body-sm text-muted-foreground max-w-[70ch]">
         {isDe
-          ? "Entspricht den Angaben zur Tageslicht-LED in der Beleuchtungs-Übersicht (Sommer 14 h / Winter 10 h). Nachts bleibt das Terrarium dunkel."
-          : "Matches the daylight LED schedule in the lighting specification (Summer 14 h / Winter 10 h). Keep the enclosure dark at night."}
+          ? "Die RSPCA nennt als Beispiel 12 Stunden Licht und 12 Stunden Dunkelheit. Saisonale Änderungen individuell abstimmen."
+          : "The RSPCA gives an example of 12 hours of light and 12 hours of darkness. Tailor seasonal changes to the individual."}{" "}
+        <a className="underline" href={sources.rspca[1]}>{sources.rspca[0]}</a>
       </figcaption>
     </figure>
   )

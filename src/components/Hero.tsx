@@ -66,6 +66,7 @@ export function Hero({ onNavigate }: HeroProps) {
               <a
                 href="#care"
                 onClick={(e) => {
+                  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
                   e.preventDefault()
                   onNavigate("#care")
                 }}

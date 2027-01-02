@@ -48,6 +48,7 @@ export function SubpageHeader({ kicker, title, description, links = [], onNaviga
                 key={link.href}
                 href={link.href}
                 onClick={(e) => {
+                  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
                   e.preventDefault()
                   onNavigate(link.href)
                 }}

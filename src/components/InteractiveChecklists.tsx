@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react"
+import { printSection } from "@/lib/print"
+import { keys, validChecks } from "@/lib/backup"
+import { useLocalRecord } from "@/hooks/useLocalRecord"
+import { useState } from "react"
 import { Check, Printer, RotateCcw } from "lucide-react"
 import { getConservationData } from "@/data/conservation"
 import { getCareData } from "@/data/care"
@@ -6,7 +9,6 @@ import { useLanguage } from "@/i18n/language-provider"
 
 type TabKey = "purchase" | "arrival" | "hygiene"
 
-const STORAGE_KEY = "pogona-checklists-v1"
 
 const arrivalItems = {
   de: [
@@ -31,25 +33,16 @@ const arrivalItems = {
   ],
 }
 
+function loadRecord() {
+  const data = JSON.parse(localStorage.getItem(keys.checklists) ?? "{}")
+  if (!validChecks(data)) throw Error("Invalid local data")
+  return data
+}
+
 export function InteractiveChecklists() {
   const { lang, isDe } = useLanguage()
   const [tab, setTab] = useState<TabKey>("purchase")
-  const [checked, setChecked] = useState<Record<string, boolean>>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : {}
-    } catch {
-      return {}
-    }
-  })
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(checked))
-    } catch {
-      // Ignore storage quota / privacy mode errors
-    }
-  }, [checked])
+  const [checked, setChecked, failed] = useLocalRecord<Record<string, boolean>>(keys.checklists, loadRecord, {})
 
   const { purchasingChecklist } = getConservationData(lang)
   const { dosAndDonts } = getCareData(lang)
@@ -78,6 +71,7 @@ export function InteractiveChecklists() {
   }
 
   const resetCurrent = () => {
+    if (!window.confirm(isDe ? "Diese Checkliste zurücksetzen?" : "Reset this checklist?")) return
     setChecked((prev) => {
       const next = { ...prev }
       current.items.forEach((_, idx) => {
@@ -88,7 +82,8 @@ export function InteractiveChecklists() {
   }
 
   return (
-    <div className="border border-border rounded-2xl bg-surface p-5 sm:p-8">
+    <div id="checklists" className="border border-border rounded-2xl bg-surface p-5 sm:p-8">
+      {failed && <p role="alert">{isDe ? "Lokale Daten nicht lesbar oder nicht gespeichert. Änderungen können verloren gehen." : "Local data unavailable or unsaved. Changes may be lost."}</p>}
       <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
         <div>
           <p className="folio-kicker mb-1">{isDe ? "Interaktiv · lokal gespeichert" : "Interactive · saved locally"}</p>
@@ -99,7 +94,7 @@ export function InteractiveChecklists() {
         <div className="flex flex-wrap gap-2 print:hidden">
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => printSection("checklists")}
             className="inline-flex items-center gap-1.5 rounded-full border border-foreground/25 px-3.5 py-1.5 text-body-sm hover:border-foreground"
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
@@ -117,13 +112,12 @@ export function InteractiveChecklists() {
         </div>
       </div>
 
-      <div role="tablist" aria-label={isDe ? "Checkliste wählen" : "Select checklist"} className="flex flex-wrap gap-2 mb-5 print:hidden">
+      <div role="group" aria-label={isDe ? "Checkliste wählen" : "Select checklist"} className="flex flex-wrap gap-2 mb-5 print:hidden">
         {(Object.keys(lists) as TabKey[]).map((key) => (
           <button
             key={key}
             type="button"
-            role="tab"
-            aria-selected={tab === key}
+            aria-pressed={tab === key}
             onClick={() => setTab(key)}
             className={`rounded-full px-4 py-1.5 text-body-sm border transition-colors ${
               tab === key
@@ -163,7 +157,7 @@ export function InteractiveChecklists() {
                 />
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
+                  className={`peer-focus-visible:ring-2 peer-focus-visible:ring-accent mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
                     isChecked
                       ? "bg-forest border-forest text-forest-foreground"
                       : "border-foreground/30 bg-background"

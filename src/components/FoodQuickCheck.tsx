@@ -15,9 +15,9 @@ interface FoodEntry {
   reason: string
 }
 
-export function FoodQuickCheck() {
+export function FoodQuickCheck({ initial = "" }: { initial?: string }) {
   const { lang, isDe } = useLanguage()
-  const [query, setQuery] = useState("")
+  const [query, setQuery] = useState(initial)
   const [filter, setFilter] = useState<Filter>("all")
 
   const entries = useMemo<FoodEntry[]>(() => {
@@ -118,7 +118,7 @@ export function FoodQuickCheck() {
   }
 
   return (
-    <div className="border border-border rounded-2xl bg-surface p-5 sm:p-7">
+    <div id="food-check" className="border border-border rounded-2xl bg-surface p-5 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
         <div>
           <p className="folio-kicker mb-1">{isDe ? "Schnellcheck" : "Quick check"}</p>

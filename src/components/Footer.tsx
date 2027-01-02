@@ -111,7 +111,8 @@ export function Footer({ onNavigate }: FooterProps) {
                   <a
                     href={item.href}
                     onClick={(e) => {
-                      e.preventDefault()
+                      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
+                  e.preventDefault()
                       onNavigate(item.href)
                     }}
                     className="group flex items-baseline gap-3 text-body-sm text-foreground/85 hover:text-accent transition-colors"

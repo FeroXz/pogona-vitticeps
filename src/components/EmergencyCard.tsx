@@ -1,3 +1,4 @@
+import { printSection } from "@/lib/print"
 import { Printer, TriangleAlert } from "lucide-react"
 import { sources } from "@/data/sources"
 import { useLanguage } from "@/i18n/language-provider"
@@ -62,7 +63,7 @@ export function EmergencyCard() {
           </div>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => printSection("emergency")}
             className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-surface px-4 py-2 text-body-sm text-foreground hover:border-accent print:hidden"
           >
             <Printer className="h-4 w-4" aria-hidden="true" />

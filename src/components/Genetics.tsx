@@ -1,3 +1,4 @@
+import { printSection } from "@/lib/print"
 import { useMemo, useState } from "react"
 import { ArrowLeftRight, RotateCcw, TriangleAlert, X } from "lucide-react"
 import { useLanguage } from "@/i18n/language-provider"
@@ -147,7 +148,11 @@ export function Genetics({ onProfile }: { onProfile: (name: string) => void }) {
               <div key={locus.id} className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 items-center py-3 border-b border-border">
                 <div className="col-span-2 sm:col-span-1 flex sm:block items-baseline justify-between gap-2">
                   <a className="text-body-sm font-semibold underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
-                    href="#morphs" onClick={() => onProfile(locus.name)}>{locus.name}</a>
+                    href={"#/genetik#morphs?item=" + encodeURIComponent(locus.name)} onClick={e => {
+                      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+                      e.preventDefault()
+                      onProfile(locus.name)
+                    }}>{locus.name}</a>
                   <div className="text-xs text-muted-foreground">{modes[locus.mode]}
                     {(locus.id === "stripe" || locus.id === "lines") && (de ? " (Annahme)" : " (assumed)")}
                   </div>
@@ -192,6 +197,8 @@ export function Genetics({ onProfile }: { onProfile: (name: string) => void }) {
           </div>
           <div className="min-w-0 scroll-mt-20 rounded-3xl bg-surface-warm border border-border p-5 sm:p-7" id="genetic-results">
             <h3 className="font-serif text-heading-lg">{de ? "Mögliche Nachkommen" : "Possible offspring"}</h3>
+            {traits.length > 0 && <button className="underline text-body-sm print:hidden" onClick={() => printSection("genetic-results")}>{de ? "Ergebnisseite drucken" : "Print results page"}</button>}
+            <p className="hidden print:block">{genotype ? (de ? "Genotypen" : "Genotypes") : (de ? "Morphen" : "Morphs")} · {currentPage + 1} / {Math.max(1, Math.ceil(rows.length / pageSize))} {search}</p>
             <p role="status" className="text-body-sm text-muted-foreground mt-2">
               {traits.length ? (de ? `${allRows.length} ${allRows.length === 1 ? "Kombination" : "Kombinationen"} · pro Jungtier` : `${allRows.length} ${allRows.length === 1 ? "combination" : "combinations"} · per offspring`)
                 : (de ? "Wähle ein Merkmal oder lade eine Beispielpaarung." : "Choose a trait or load an example pairing.")}
