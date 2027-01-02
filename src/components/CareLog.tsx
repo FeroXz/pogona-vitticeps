@@ -5,6 +5,7 @@ import { useLanguage } from "@/i18n/language-provider"
 
 import { keys, parseBackup, recoveryKey, replaceBackup, snapshot, validProfiles, type AnimalProfile, type Backup, type LogEntry } from "@/lib/backup"
 import { useLocalRecord } from "@/hooks/useLocalRecord"
+import { WeightCurve } from "./WeightCurve"
 
 function today() {
   const d = new Date()
@@ -36,7 +37,7 @@ function hasRecovery() {
 }
 
 export function CareLog() {
-  const { isDe } = useLanguage()
+  const { lang, isDe } = useLanguage()
   const [profiles, setProfiles, failed] = useLocalRecord(keys.profiles, loadProfiles, [createDefaultProfile()])
   const [activeId, setActiveId] = useState(profiles[0].id)
   const [pending, setPending] = useState<Backup | null>(null)
@@ -205,34 +206,6 @@ export function CareLog() {
       setStatusMsg(isDe ? "Import abgebrochen. Lokale Daten und Speicherplatz prüfen." : "Import stopped. Check local data and free storage.")
     }
   }
-
-  const chartData = useMemo(() => {
-    return entries
-      .filter((e): e is LogEntry & { weight: number } => e.weight !== null)
-      .sort((a, b) => a.date.localeCompare(b.date))
-  }, [entries])
-
-  const sparkline = useMemo(() => {
-    if (chartData.length < 2) return null
-    const weights = chartData.map((d) => d.weight)
-    const minW = Math.min(...weights)
-    const maxW = Math.max(...weights)
-    const span = maxW - minW || 10
-    const pad = span * 0.15
-    const yMin = Math.max(0, minW - pad)
-    const yMax = maxW + pad
-    const w = 480
-    const h = 110
-    const px = 16
-    const py = 12
-    const points = chartData.map((d, i) => {
-      const x = px + (i / (chartData.length - 1)) * (w - px * 2)
-      const y = h - py - ((d.weight - yMin) / (yMax - yMin)) * (h - py * 2)
-      return { x, y, ...d }
-    })
-    const polyline = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")
-    return { points, polyline, minW, maxW, w, h }
-  }, [chartData])
 
   return (
     <div id="care-log" className="min-w-0 border border-border rounded-2xl bg-surface p-5 sm:p-8">
@@ -418,38 +391,7 @@ export function CareLog() {
         </button>
       </form>
 
-      {sparkline && (
-        <figure className="mb-6 rounded-xl border border-border/80 bg-surface-warm/50 p-4">
-          <div className="flex justify-between font-mono text-[11px] text-muted-foreground mb-2 tabular">
-            <span>
-              {isDe ? "Gewichtsverlauf" : "Weight trend"} · {activeProfile.name}
-            </span>
-            <span>
-              {sparkline.minW} g — {sparkline.maxW} g
-            </span>
-          </div>
-          <svg
-            viewBox={`0 0 ${sparkline.w} ${sparkline.h}`}
-            className="w-full h-28 overflow-visible"
-            role="img"
-            aria-label={isDe ? "Gewichtsverlauf in Gramm" : "Weight trend in grams"}
-          >
-            <polyline
-              fill="none"
-              stroke="rgb(var(--accent))"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              points={sparkline.polyline}
-            />
-            {sparkline.points.map((p) => (
-              <circle key={p.id} cx={p.x} cy={p.y} r="4" className="fill-surface stroke-accent" strokeWidth="2">
-                <title>{`${p.date}: ${p.weight} g`}</title>
-              </circle>
-            ))}
-          </svg>
-        </figure>
-      )}
+      <WeightCurve entries={entries} lang={lang} />
 
       {entries.length === 0 ? (
         <p className="text-body-sm text-muted-foreground py-4 text-center border-t border-border/60">

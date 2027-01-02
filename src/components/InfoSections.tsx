@@ -9,6 +9,8 @@ import { getDietData, limitedGreens, plantSources, plantWarningGroups } from "@/
 import { BehaviorPanel } from "./BehaviorPanel"
 import { RangeChart, type Range } from "./RangeChart"
 import { MovementChart } from "./MovementChart"
+import { AnatomyDiagram } from "./AnatomyDiagram"
+import { DistributionMap } from "./DistributionMap"
 import { EmbryoTimeline } from "./EmbryoTimeline"
 import { FoodQuickCheck } from "./FoodQuickCheck"
 import { getBiologyData } from "@/data/biology"
@@ -110,6 +112,8 @@ function HabitatPanel() {
           ))}
         </div>
       </div>
+
+      <DistributionMap />
 
       <figure className="mt-8 border border-border rounded-xl p-4 sm:p-6 bg-surface">
         <p className="folio-kicker mb-5">
@@ -381,10 +385,12 @@ function BiologyPanel({ conditions }: { conditions: boolean }) {
   return (
     <div className="space-y-12">
       {!conditions ? <>
-      <div className="grid lg:grid-cols-12 gap-12">
+      <AnatomyDiagram />
+
+      <div className="mt-10 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-7">
           <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
-            {isDe ? "Anatomie & Physiologie" : "Anatomy & Physiology"}
+            {isDe ? "Anatomie im Detail" : "Anatomy in detail"}
           </h3>
           <dl className="divide-y divide-border/80">
             {anatomy.map((item) => (

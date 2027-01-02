@@ -3,6 +3,8 @@
 import { FieldNotes } from "./FieldNotes"
 import { HumidityCycle } from "./HumidityCycle"
 import { PhotoperiodChart } from "./PhotoperiodChart"
+import { TerrariumSection } from "./TerrariumSection"
+import { UvbDistribution } from "./UvbDistribution"
 import { sources } from "@/data/sources"
 
 import { Badge } from "@/components/ui/badge"
@@ -54,6 +56,7 @@ export function CareGuide({ chapter }: { chapter: string }) {
           <p><strong className="text-foreground">{isDe ? "UVB-Platz:" : "UVB perch:"}</strong> {isDe ? "Ast oder Korkröhre im herstellerspezifischen Abstand." : "Branch or cork tube at manufacturer-specified distance."}</p>
           <p><strong className="text-foreground">{isDe ? "Verstecke:" : "Hides:"}</strong> {isDe ? "Mindestens zwei (warm und kühl), plus Feuchtversteck mit feuchtem Sphagnum." : "Minimum two (warm and cool), plus a humid hide with damp sphagnum."}</p>
           <p><strong className="text-foreground">{isDe ? "Wasser & Futter:" : "Water & feeding:"}</strong> {isDe ? "Flache Keramikschale, täglich wechseln; niedrige Schale für Grünfutter." : "Shallow ceramic bowl changed daily; low dish for greens."}</p>
+          <TerrariumSection />
         </div>
       ),
     },
@@ -83,6 +86,7 @@ export function CareGuide({ chapter }: { chapter: string }) {
           <p><strong className="text-foreground">{isDe ? "Steuerung:" : "Control:"}</strong> {isDe ? "Dimm-Thermostat für Wärmespot; digitaler Timer für Photoperiode." : "Dimming thermostat for basking lamp; digital timer for photoperiod."}</p>
           <p><strong className="text-foreground">{isDe ? "Messung:" : "Measurement:"}</strong> {isDe ? "IR-Thermometer für Oberflächentemperaturen; Fühler für Lufttemperaturen." : "IR thermometer for surface temps; probe for air temps."}</p>
           <LightingGradient />
+          <UvbDistribution />
         </div>
       ),
     },
