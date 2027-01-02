@@ -70,6 +70,8 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
           ["Fortpflanzung & Nachzucht", "Bruttemperatur, Geschlechtsumkehr, Gelege", "#reproduction", "Bereich"],
           ["Notfall-Kurzansicht", "Sofort handeln, Transport, Infos für die Tierarztpraxis", "#emergency", "Bereich"],
           ["Checklisten & Pflegeprotokoll", "Abhakbare Listen und lokales Gewichtstagebuch", "#tools", "Bereich"],
+          ["Wissens-Quiz", "8 interaktive Fragen mit Erklärungen", "#quiz", "Lernen"],
+          ["Fachbegriff-Glossar", "Acrodont, Brumation, Dysecdysis, Het, ZZ/ZW …", "#glossary", "Nachschlagen"],
           ["Quellenbibliothek", "Alle Studien, Leitlinien und Links gesammelt", "#sources", "Bereich"],
         ]
       : [
@@ -89,6 +91,8 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
           ["Reproduction & Breeding", "Incubation temperature, sex reversal, clutches", "#reproduction", "Section"],
           ["Emergency Quick Card", "Act fast, transport, what to tell the vet", "#emergency", "Section"],
           ["Checklists & Care Log", "Interactive checklists and local weight diary", "#tools", "Section"],
+          ["Bearded Dragon Quiz", "8 interactive questions with explanations", "#quiz", "Learn"],
+          ["Glossary", "Acrodont, brumation, dysecdysis, het, ZZ/ZW …", "#glossary", "Reference"],
           ["Sources Library", "All studies, guidelines and links in one place", "#sources", "Section"],
         ]
 

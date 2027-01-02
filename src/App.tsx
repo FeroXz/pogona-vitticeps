@@ -19,6 +19,8 @@ import { ArrivalTimeline } from "@/components/ArrivalTimeline"
 import { SexingGuide } from "@/components/SexingGuide"
 import { InteractiveChecklists } from "@/components/InteractiveChecklists"
 import { CareLog } from "@/components/CareLog"
+import { Quiz } from "@/components/Quiz"
+import { Glossary } from "@/components/Glossary"
 import { SourcesLibrary } from "@/components/SourcesLibrary"
 import { GlobalSearch } from "@/components/GlobalSearch"
 import { BackToTop } from "@/components/BackToTop"
@@ -57,6 +59,9 @@ const ANCHOR_TO_PAGE: Record<string, PageId> = {
   emergency: "gesundheit",
   reproduction: "gesundheit",
   tools: "praxis",
+  learn: "praxis",
+  quiz: "praxis",
+  glossary: "praxis",
   conservation: "praxis",
   sources: "praxis",
 }
@@ -316,6 +321,7 @@ function AppContent() {
               }
               links={[
                 { label: isDe ? "Checklisten & Protokoll" : "Tools & log", href: "#tools" },
+                { label: isDe ? "Quiz & Glossar" : "Quiz & glossary", href: "#learn" },
                 { label: isDe ? "Artenschutz" : "Conservation", href: "#conservation" },
                 { label: isDe ? "Quellenbibliothek" : "Sources library", href: "#sources" },
               ]}
@@ -339,6 +345,27 @@ function AppContent() {
                 <div className="grid lg:grid-cols-2 gap-8 items-start">
                   <InteractiveChecklists />
                   <CareLog />
+                </div>
+              </div>
+            </section>
+            <section id="learn" className="editorial-section scroll-mt-16 bg-surface-warm/50">
+              <div className="editorial-container space-y-10">
+                <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+                  <div className="lg:col-span-7">
+                    <p className="folio-kicker mb-3">{isDe ? "Lernen & Nachschlagen" : "Learn & reference"}</p>
+                    <h2 className="font-serif text-display-md text-foreground font-normal">
+                      {isDe ? "Wissens-Quiz & Fachbegriff-Glossar" : "Quiz & Glossary"}
+                    </h2>
+                  </div>
+                  <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
+                    {isDe
+                      ? "Teste dein Wissen zu Ernährung, Haltung, Verhalten und Genetik oder schlage wichtige Fachbegriffe kurz nach."
+                      : "Test your knowledge of diet, husbandry, behaviour and genetics, or quickly look up key terms."}
+                  </p>
+                </header>
+                <div className="grid lg:grid-cols-2 gap-8 items-start">
+                  <Quiz />
+                  <Glossary />
                 </div>
               </div>
             </section>
