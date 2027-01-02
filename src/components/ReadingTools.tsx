@@ -1,18 +1,9 @@
 import { useEffect, useRef } from "react"
 import { List, TriangleAlert } from "lucide-react"
 import { useLanguage } from "@/i18n/language-provider"
-import type { PageId } from "./SectionDirectory"
+import type { pages } from "@/lib/navigation"
 
-const chapters = {
-  overview: [["taxonomy", "Steckbrief", "Facts"], ["directory", "Kapitel", "Chapters"]],
-  naturgeschichte: [["habitat", "Lebensraum", "Habitat"], ["diet", "Ernährung", "Diet"], ["behavior", "Verhalten", "Behavior"], ["biology", "Biologie", "Biology"]],
-  genetik: [["genetics", "Genetik-Rechner", "Calculator"], ["morphs", "Morphenlexikon", "Morphs"], ["inheritance", "Kreuzungsschema", "Punnett square"], ["morph-traits", "Merkmale", "Traits"]],
-  haltung: [["care", "Haltung", "Husbandry"], ["planner", "Planer", "Planner"], ["sitter", "Urlaubsblatt", "Sitter sheet"], ["brumation", "Winterruhe", "Brumation"], ["arrival", "Einzug", "Arrival"]],
-  gesundheit: [["health", "Warnzeichen", "Warning signs"], ["emergency", "Notfallkarte", "Emergency"], ["reproduction", "Fortpflanzung", "Breeding"]],
-  praxis: [["tools", "Checklisten", "Checklists"], ["care-log", "Pflegeprotokoll", "Care log"], ["quiz", "Quiz", "Quiz"], ["glossary", "Glossar", "Glossary"], ["conservation", "Artenschutz", "Conservation"], ["sources", "Quellen", "Sources"]],
-}
-
-export function ReadingTools({ page, onNavigate }: { page: PageId, onNavigate: (href: string) => void }) {
+export function ReadingTools({ page, onNavigate }: { page: typeof pages[number], onNavigate: (href: string) => void }) {
   const { isDe } = useLanguage()
   const progress = useRef<HTMLDivElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
@@ -47,7 +38,7 @@ export function ReadingTools({ page, onNavigate }: { page: PageId, onNavigate: (
       }}>
         <summary className="cursor-pointer list-none rounded-full border border-border bg-surface shadow-md p-3" aria-label={isDe ? "Kapitelmenü" : "Chapter menu"}><List size={18} /></summary>
         <nav aria-label={isDe ? "Auf dieser Seite" : "On this page"} className="absolute left-0 bottom-14 w-60 max-h-[60dvh] overflow-auto rounded-xl border border-border bg-surface p-2 shadow-lg">
-          {chapters[page].map(([id, de, en]) => <button key={id} className="block p-3 text-left w-full hover:bg-surface-warm" onClick={() => {
+          {page.chapters.map(([id, de, en]) => <button key={id} className="block p-3 text-left w-full hover:bg-surface-warm" onClick={() => {
             if (menu.current) menu.current.open = false
             onNavigate("#" + id)
           }}>{isDe ? de : en}</button>)}

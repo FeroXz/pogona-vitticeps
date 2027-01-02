@@ -199,6 +199,47 @@ main [id]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 #main-content:focus { box-shadow: none; }
 main :is(tr[id], article[id]):focus { background-color: rgb(var(--accent) / 0.1); }
 body:has(dialog[open]) { overscroll-behavior: none; }
+.chapter-links {
+  @apply flex flex-wrap gap-2;
+}
+.chapter-links a {
+  @apply inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-surface px-4 text-body-sm hover:border-accent;
+}
+.chapter-links [aria-current] {
+  @apply bg-foreground text-background border-foreground;
+}
+.chapter-body .editorial-section { padding-block: 2rem; border-top: 0; }
+.chapter-body :is(h1,h2,h3,h4,summary), main h1 { overflow-wrap: anywhere; hyphens: auto; }
+.chapter-body [hidden] { display: none !important; }
+.chapter-body [id^="behavior-"] summary { list-style: disclosure-closed; }
+.chapter-body [id^="behavior-"][open] summary { list-style: disclosure-open; }
+@media screen and (max-width: 639px) {
+  .chapter-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .375rem; }
+  .chapter-links a { padding: .35rem; text-align: center; border-radius: .65rem; line-height: 1.2; hyphens: auto; }
+  .chapter-body .editorial-section { padding-block: 1.25rem; }
+  .chapter-body :is(input,textarea,select) { font-size: 16px; max-width: 100%; }
+  .chapter-body button { min-height: 42px; }
+  #care-log td button { min-width: 44px; }
+  #care-log td:last-child { text-align: right; }
+  #care-log td:last-child::before { display: none; }
+  .chapter-body .mobile-rows { min-width: 0; }
+  .mobile-rows, .mobile-rows tbody, .mobile-rows tr, .mobile-rows td { display: block; width: 100%; }
+  .mobile-rows thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .mobile-rows tbody th { display: block; padding: 0; }
+  #morph-traits .mobile-rows tr { padding-inline: 1rem; }
+  .mobile-rows tr { padding: .875rem 0; }
+  .mobile-rows td { padding: .25rem 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .mobile-rows td:first-child { font-size: 1.1rem; font-weight: 500; }
+  .mobile-rows td:not(:first-child)::before {
+    content: attr(data-label); display: block; font-size: .75rem; font-weight: 600; color: rgb(var(--fg));
+  }
+  #hero h1 { font-size: clamp(2.1rem, 9.5vw, 3.5rem); }
+  #hero h1 span { font-size: .82em; }
+  #hero .editorial-container { padding-inline: 1rem; }
+  .chapter-body .editorial-container { padding-inline: 1rem; }
+  .chapter-body :is(#food-check,#care-log,#sitter,#checklists,#floor-plan) { padding: 1rem; }
+  .paper-grain > footer { padding-bottom: 6rem; }
+}
 @page { size: A4; margin: 14mm; }
 @media print {
   .paper-grain > header, footer, .paper-grain::after, .print\:hidden, dialog,

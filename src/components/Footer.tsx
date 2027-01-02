@@ -1,4 +1,4 @@
-"use client"
+import { pages } from "@/lib/navigation"
 
 import { Sun, Moon, ArrowUpRight } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
@@ -30,43 +30,9 @@ export function Footer({ onNavigate }: FooterProps) {
   const { lang, setLang, isDe } = useLanguage()
   const { ref, isVisible } = useReveal<HTMLElement>()
 
-  const contentsLinks = isDe
-    ? [
-        { num: "01", label: "Taxonomie & Temperaturprofil", href: "#taxonomy" },
-        { num: "02", label: "Lebensraum & Klima", href: "#habitat" },
-        { num: "02", label: "Ernährung & Fütterung", href: "#diet" },
-        { num: "02", label: "Verhalten & Signale", href: "#behavior" },
-        { num: "02", label: "Anatomie & Gesundheit", href: "#biology" },
-        { num: "02b", label: "Genetik-Rechner", href: "#genetics" },
-        { num: "02c", label: "Morphenlexikon", href: "#morphs" },
-        { num: "03", label: "Haltungsparameter", href: "#care" },
-        { num: "03b", label: "Winterruhe & Kalender", href: "#brumation" },
-        { num: "03c", label: "Einzug & Geschlecht", href: "#arrival" },
-        { num: "04", label: "Artenschutz & Verantwortung", href: "#conservation" },
-        { num: "05", label: "Gesundheits-Check", href: "#health" },
-        { num: "05b", label: "Notfall-Kurzansicht", href: "#emergency" },
-        { num: "06", label: "Checklisten & Protokoll", href: "#tools" },
-        { num: "07", label: "Fortpflanzung & Nachzucht", href: "#reproduction" },
-        { num: "08", label: "Quellenbibliothek", href: "#sources" },
-      ]
-    : [
-        { num: "01", label: "Taxonomy & Thermal Profile", href: "#taxonomy" },
-        { num: "02", label: "Natural Habitat", href: "#habitat" },
-        { num: "02", label: "Diet & Nutrition", href: "#diet" },
-        { num: "02", label: "Behavior & Signals", href: "#behavior" },
-        { num: "02", label: "Anatomy & Health", href: "#biology" },
-        { num: "02b", label: "Genetics Calculator", href: "#genetics" },
-        { num: "02c", label: "Morph Guide", href: "#morphs" },
-        { num: "03", label: "Husbandry Specifications", href: "#care" },
-        { num: "03b", label: "Brumation & Calendar", href: "#brumation" },
-        { num: "03c", label: "Arrival & Sexing", href: "#arrival" },
-        { num: "04", label: "Conservation & Ethics", href: "#conservation" },
-        { num: "05", label: "Health Check", href: "#health" },
-        { num: "05b", label: "Emergency Quick Card", href: "#emergency" },
-        { num: "06", label: "Checklists & Care Log", href: "#tools" },
-        { num: "07", label: "Reproduction & Breeding", href: "#reproduction" },
-        { num: "08", label: "Sources Library", href: "#sources" },
-      ]
+  const contentsLinks = pages.slice(1).map((p, index) => ({
+    num: String(index + 1).padStart(2, "0"), label: p[lang], href: "#/" + p.id,
+  }))
 
   const references = [
     { label: "§ 2 TierSchG", href: "https://www.gesetze-im-internet.de/tierschg/__2.html" },

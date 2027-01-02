@@ -215,7 +215,7 @@ export function WeeklyCareSheet() {
 
       <p className="hidden print:block">{stageButtons.find(b => b.id === stage)?.label}</p>
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse text-body-sm">
+        <table className="mobile-rows w-full text-left border-collapse text-body-sm">
           <thead>
             <tr className="border-b border-foreground/20 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
               <th className="py-2 pr-3 font-normal">{isDe ? "Tag" : "Day"}</th>
@@ -227,10 +227,10 @@ export function WeeklyCareSheet() {
           <tbody className="divide-y divide-border/70">
             {days.map((day, idx) => (
               <tr key={day}>
-                <td className="py-2.5 pr-3 font-mono font-medium text-accent whitespace-nowrap">{day}</td>
-                <td className="py-2.5 pr-3 text-foreground">{greensRotation[idx]}</td>
-                <td className="py-2.5 pr-3 text-muted-foreground">{insectPlan[stage][idx]}</td>
-                <td className="py-2.5 text-caption text-muted-foreground">
+                <td data-label={isDe ? "Tag" : "Day"} className="py-2.5 pr-3 font-mono font-medium text-accent whitespace-nowrap">{day}</td>
+                <td data-label={isDe ? "Pflanzenvorschlag" : "Greens idea"} className="py-2.5 pr-3 text-foreground">{greensRotation[idx]}</td>
+                <td data-label={isDe ? "Schwerpunkt" : "Focus"} className="py-2.5 pr-3 text-muted-foreground">{insectPlan[stage][idx]}</td>
+                <td data-label={isDe ? "Täglich" : "Daily"} className="py-2.5 text-caption text-muted-foreground">
                   {isDe ? "Wasser · Kot · Temp." : "Water · stool · temps"}
                 </td>
               </tr>

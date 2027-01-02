@@ -80,12 +80,13 @@ function PunnettSquare() {
   )
 }
 
-export function MorphGuide({ guide }: { guide: { name: string, key: string } }) {
+export function MorphGuide({ guide, chapter }: { chapter: string, guide: { name: string, key: string } }) {
   const { isDe: de } = useLanguage()
   const k = de ? 0 : 1
   return (
-    <section id="morphs" className="editorial-section scroll-mt-16" aria-labelledby="guide-title">
+    <section id="morphs" className="editorial-section scroll-mt-16" aria-labelledby={chapter === "morphs" ? "guide-title" : undefined}>
       <div className="editorial-container">
+        {chapter === "morphs" && <>
         <p className="folio-kicker mb-3">{de ? "02c · Genetik verstehen" : "02c · Understanding genetics"}</p>
         <h2 id="guide-title" className="font-serif text-display-md">{de ? "Morphenlexikon" : "Morph guide"}</h2>
         <p className="mt-4 max-w-[72ch] text-body text-muted-foreground">
@@ -97,8 +98,9 @@ export function MorphGuide({ guide }: { guide: { name: string, key: string } }) 
           <a href="#genetics">{de ? "Zum Genetik-Rechner" : "Go to calculator"}</a>
         </div>
         <ProfileBrowser key={guide.key} initial={guide.name} />
-        <PunnettSquare />
-        <MorphTraitsTable />
+        </>}
+        {chapter === "morph-traits" && <MorphTraitsTable />}
+        {chapter === "inheritance" && <><PunnettSquare />
 
         <h3 className="font-serif text-display-sm mt-14 mb-6">{de ? "Grundbegriffe der Genetik" : "Genetics essentials"}</h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-7">
@@ -112,6 +114,7 @@ export function MorphGuide({ guide }: { guide: { name: string, key: string } }) 
           <a href="https://www.genome.gov/genetics-glossary/Polygenic-Trait">NHGRI · Polygenic Trait</a>
           <a href={references.colour[1]}>{references.colour[0]}</a>
         </div>
+        </>}
       </div>
     </section>
   )

@@ -30,11 +30,11 @@ export function Hero({ onNavigate }: HeroProps) {
       ]
 
   return (
-    <section id="hero" className="bg-background pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 lg:pb-20">
+    <section id="hero" className="bg-background pt-6 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 lg:pb-20">
       <div className="editorial-container">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
           <div className="lg:col-span-6 animate-fade-in">
-            <p className="folio-kicker mb-6 flex items-center gap-3">
+            <p className="folio-kicker mb-3 flex items-center gap-3">
               <span className="inline-block w-6 h-px bg-accent" aria-hidden="true" />
               <span>
                 {isDe ? "Monografie Nr. 01 · Agamidae" : "Monograph No. 01 · Agamidae"}
@@ -48,33 +48,17 @@ export function Hero({ onNavigate }: HeroProps) {
               </span>
             </h1>
 
-            <p className="mt-6 text-body-lg text-muted-foreground max-w-[46ch] leading-[1.62]">
-              {isDe
-                ? "Warum wird der Bart manchmal schwarz? Wie findet die Bartagame in der Hitze Australiens den richtigen Platz? Dieser Feldführer verbindet Beobachtungen aus der Natur mit praktischen Hinweisen zu Futter, Terrarium und Gesundheit."
-                : "Why does the beard sometimes turn black? How does a dragon find the right spot in the Australian heat? This field guide connects observations from the wild with practical guidance on feeding, housing and health."}
+            <p className="mt-4 text-body text-muted-foreground max-w-[46ch]">
+              {isDe ? "Von der Lebensweise im australischen Inland bis zur Pflege im Terrarium." : "From life in the Australian interior to everyday care in the vivarium."}
             </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <button
-                type="button"
-                onClick={() => onNavigate("#taxonomy")}
-                className="btn btn-primary"
-              >
-                {isDe ? "Feldführer lesen" : "Read the Guide"}
-                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              </button>
-              <a
-                href="#care"
-                onClick={(e) => {
-                  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
-                  e.preventDefault()
-                  onNavigate("#care")
-                }}
-                className="editorial-link font-sans text-label font-medium py-1"
-              >
-                {isDe ? "Haltungsparameter" : "Husbandry Specifications"}
-              </a>
-            </div>
+            <nav aria-label={isDe ? "Schnellzugriff" : "Shortcuts"} className="grid grid-cols-2 gap-2 mt-6">
+              {[["diet", "Futtercheck", "Food lookup"], ["care", "Haltung", "Husbandry"],
+                ["health", "Gesundheit", "Health"], ["genetics", "Genetik", "Genetics"]].map(([id, de, en]) =>
+                <button key={id} onClick={() => onNavigate("#" + id)}
+                  className="flex items-center justify-between gap-1 py-3 px-3 text-body-sm rounded-lg border border-border hover:border-accent first:bg-accent first:text-accent-foreground">
+                  {isDe ? de : en}<ArrowRight size={15} aria-hidden="true" />
+                </button>)}
+            </nav>
           </div>
 
           <figure className="lg:col-span-6 animate-fade-in" style={{ animationDelay: "90ms" }}>

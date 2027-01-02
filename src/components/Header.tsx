@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Sun, Moon, Menu, X, Search } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { useLanguage } from "@/i18n/language-provider"
-import type { PageId } from "@/components/SectionDirectory"
+import { pages, type PageId } from "@/lib/navigation"
 
 interface HeaderProps {
   activePage: PageId
@@ -18,14 +18,9 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  const navItems: { id: PageId; label: string; href: string }[] = [
-    { id: "overview", label: isDe ? "Übersicht" : "Overview", href: "#/" },
-    { id: "naturgeschichte", label: isDe ? "Naturgeschichte" : "Natural History", href: "#/naturgeschichte" },
-    { id: "genetik", label: isDe ? "Genetik" : "Genetics", href: "#/genetik" },
-    { id: "haltung", label: isDe ? "Haltung" : "Husbandry", href: "#/haltung" },
-    { id: "gesundheit", label: isDe ? "Gesundheit" : "Health", href: "#/gesundheit" },
-    { id: "praxis", label: isDe ? "Praxis & Quellen" : "Tools & Sources", href: "#/praxis" },
-  ]
+  const navItems = pages.map(p => ({
+    id: p.id, label: p[lang], href: p.id === "overview" ? "#/" : "#/" + p.id,
+  }))
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12)
@@ -55,6 +50,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
 
   return (
     <header
+      onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMobileOpen(false) }}
       className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
         scrolled || mobileOpen
           ? "bg-background/95 backdrop-blur-sm border-b border-border"
@@ -63,7 +59,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
       aria-label={isDe ? "Hauptnavigation" : "Main navigation"}
     >
       <div className="editorial-container">
-        <div className="flex items-center justify-between gap-4 h-16">
+        <div className="flex items-center justify-between gap-2 h-16">
           <a
             href="#/"
             onClick={(e) => handleLinkClick(e, "#/")}
@@ -73,16 +69,16 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
             <span className="species-italic text-[1.2rem] text-foreground tracking-[-0.01em] group-hover:text-accent transition-colors">
               <span className="max-[420px]:hidden">Pogona vitticeps</span><span className="hidden max-[420px]:inline text-base">P. vitticeps</span>
             </span>
-            <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            <span className="hidden sm:inline xl:hidden font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
               {isDe ? "Feldführer" : "Field Guide"}
             </span>
           </a>
 
           <nav
-            className="hidden xl:flex items-center gap-5"
+            className="hidden xl:flex items-center gap-4"
             aria-label={isDe ? "Hauptbereiche" : "Primary sections"}
           >
-            {navItems.map((item) => {
+            {navItems.slice(1).map((item) => {
               const isActive = activePage === item.id
               return (
                 <a
@@ -102,15 +98,15 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
               onClick={() => { setMobileOpen(false); onOpenSearch() }}
               aria-label={isDe ? "Suche öffnen (Strg+K)" : "Open search (Ctrl+K)"}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-warm/60 px-2.5 py-1.5 text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-warm/60 px-2.5 py-2.5 text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
             >
               <Search className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-              <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.06em]">
+              <span className="hidden sm:inline xl:hidden font-mono text-[10px] uppercase tracking-[0.06em]">
                 {isDe ? "Suche" : "Search"}
               </span>
             </button>
@@ -124,7 +120,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
                 type="button"
                 onClick={() => setLang("de")}
                 aria-pressed={lang === "de"}
-                className={`px-2.5 py-1 rounded-full transition-colors duration-150 ${
+                className={`px-2 py-2 rounded-full transition-colors duration-150 ${
                   lang === "de"
                     ? "bg-foreground text-background font-medium"
                     : "text-muted-foreground hover:text-foreground"
@@ -136,7 +132,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
                 type="button"
                 onClick={() => setLang("en")}
                 aria-pressed={lang === "en"}
-                className={`px-2.5 py-1 rounded-full transition-colors duration-150 ${
+                className={`px-2 py-2 rounded-full transition-colors duration-150 ${
                   lang === "en"
                     ? "bg-foreground text-background font-medium"
                     : "text-muted-foreground hover:text-foreground"
@@ -159,7 +155,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
                   : "Switch to dark notebook theme"
               }
               aria-pressed={resolvedTheme === "dark"}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
             >
               {resolvedTheme === "dark" ? (
                 <Sun className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
@@ -181,7 +177,7 @@ export function Header({ activePage, onNavigate, onOpenSearch }: HeaderProps) {
                   : "Open navigation menu"
               }
               id="menu-trigger" aria-controls={mobileOpen ? "mobile-menu" : undefined} aria-expanded={mobileOpen}
-              className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
+              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-warm transition-colors duration-150"
             >
               {mobileOpen ? (
                 <X className="h-[18px] w-[18px]" strokeWidth={1.5} />

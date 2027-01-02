@@ -2,12 +2,12 @@ import { useState } from "react"
 import { behaviors, responses, routine, topics, type Topic } from "@/data/behavior"
 import { sources } from "@/data/sources"
 import { useLanguage } from "@/i18n/language-provider"
-import { Badge } from "@/components/ui/badge"
+
 import { BehaviorComparison } from "./BehaviorComparison"
 
 const filters = ["all", ...Object.keys(topics)] as ("all" | Topic)[]
 
-export function BehaviorPanel() {
+export function BehaviorPanel({ routineOnly }: { routineOnly: boolean }) {
   const { lang, isDe } = useLanguage()
   const [filter, setFilter] = useState<"all" | Topic>("all")
   const [compA, setCompA] = useState<string | undefined>()
@@ -16,7 +16,7 @@ export function BehaviorPanel() {
 
   return (
     <div className="space-y-12">
-      <section aria-labelledby="behavior-guide">
+      {!routineOnly ? <section aria-labelledby="behavior-guide">
         <h3 id="behavior-guide" className="font-serif text-display-sm text-foreground">
           {isDe ? "Was macht meine Bartagame gerade?" : "What is my dragon doing?"}
         </h3>
@@ -37,22 +37,19 @@ export function BehaviorPanel() {
         <p role="status" className="folio-kicker mt-6 pb-3 border-b border-foreground/20">
           {isDe ? `${visible.length} von ${behaviors.length} Verhaltensweisen` : `${visible.length} of ${behaviors.length} behaviours`}
         </p>
-        <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+        <div className="grid md:grid-cols-2 gap-x-12 gap-y-2 items-start">
           {visible.map(item => {
             const [title, observation, meaning] = item[lang]
             const [label, href] = sources[item.source]
             return (
-              <article id={"behavior-" + behaviors.indexOf(item)} key={item.de[0]} className="min-w-0 py-6 border-b border-border/80 pl-4 border-l-2 border-l-transparent hover:border-l-accent transition-colors">
-                <p className="folio-kicker mb-2 flex items-center gap-1.5">
-                  <Badge variant="default">{topics[item.topic][lang]}</Badge>
-                </p>
-                <h4 className="font-serif text-heading-lg text-foreground [overflow-wrap:anywhere]">{title}</h4>
+              <details id={"behavior-" + behaviors.indexOf(item)} key={item.de[0]} className="min-w-0 py-3 border-b border-border/80 pl-4 border-l-2 border-l-transparent hover:border-l-accent transition-colors">
+                <summary className="cursor-pointer font-serif text-heading-lg text-foreground [overflow-wrap:anywhere]">{title} · {topics[item.topic][lang]}</summary>
                 <p className="mt-2 text-body leading-relaxed">{observation}</p>
                 <p className="text-body-sm text-muted-foreground mt-2 leading-relaxed">{meaning}</p>
                 <a className="inline-block mt-3 text-body-sm underline underline-offset-4" href={href}>
                   {isDe ? "Quelle" : "Source"} · {label}
                 </a>
-              </article>
+              </details>
             )
           })}
         </div>
@@ -76,8 +73,7 @@ export function BehaviorPanel() {
           </div>
           {(compA || compB) && <BehaviorComparison selectedA={compA} selectedB={compB} />}
         </div>
-      </section>
-
+      </section> :
       <div className="grid lg:grid-cols-12 gap-12">
         <section className="lg:col-span-7">
           <h3 className="folio-kicker pb-3 border-b border-foreground/20">
@@ -113,7 +109,7 @@ export function BehaviorPanel() {
             ))}
           </div>
         </section>
-      </div>
+      </div>}
     </div>
   )
 }

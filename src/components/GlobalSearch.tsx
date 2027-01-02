@@ -1,3 +1,4 @@
+import { pages } from "@/lib/navigation"
 import { useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Search, X, ArrowRight } from "lucide-react"
 import { behaviors } from "@/data/behavior"
@@ -5,6 +6,20 @@ import { getBiologyData } from "@/data/biology"
 import { getDietData, limitedGreens, plantWarningGroups } from "@/data/diet"
 import { profiles } from "@/data/morphs"
 import { useLanguage } from "@/i18n/language-provider"
+
+const keywords: Record<string, [string, string]> = {
+  "care-log": ["Gewicht · Backup · CSV · Import & Export", "Weight · Backup · CSV · Import & export"],
+  lighting: ["LED · UVB · Photoperiode", "LED · UVB · Photoperiod"],
+  climate: ["Temperatur & Luftfeuchtigkeit", "Temperature & humidity"],
+  biology: ["Organe & Embryonalentwicklung", "Organs & embryo development"],
+  planner: ["Grundriss & Maße", "Floor plan & dimensions"],
+  sitter: ["Wochenplan & Futterplan", "Weekly feeding plan"],
+  diet: ["Futter & Giftpflanzen", "Food & toxic plants"],
+  conditions: ["Symptome & Vorbeugung", "Symptoms & prevention"],
+  sources: ["Literatur & DOI", "References & DOI"],
+  tools: ["Kauf & Einzug", "Purchase & arrival"],
+  brumation: ["Jahreskalender", "Seasonal calendar"],
+}
 
 interface SearchItem {
   id: string
@@ -50,52 +65,11 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
     const items: SearchItem[] = []
     const k = lang === "de" ? 0 : 1
 
-    const sectionItems: [string, string, string, string][] = isDe
-      ? [
-          ["Taxonomie & Temperaturprofil", "Systematik, Steckbrief und Zonen von 20–42 °C", "#taxonomy", "Bereich"],
-          ["Lebensraum & Klima", "Australisches Inland, Tagesstrecken, Temperaturvergleich", "#habitat", "Bereich"],
-          ["Ernährung & Futter-Schnellcheck", "Pflanzen, Insekten, Giftpflanzen und Fütterungsplan", "#diet", "Bereich"],
-          ["Verhalten & Signale", "Schwarzer Bart, Kopfnicken, Winken, Vergleich", "#behavior", "Bereich"],
-          ["Anatomie, Gesundheit & Embryo-Zeitleiste", "Organe, Krankheiten, Entwicklung im Ei", "#biology", "Bereich"],
-          ["Genetik-Rechner", "Interaktiver Rechner für 9 Genorte", "#genetics", "Bereich"],
-          ["Morphenlexikon", "42 Profile mit Bild- und Merkmalsvergleich", "#morphs", "Bereich"],
-          ["Haltungsparameter & Beleuchtung", "Terrarium, UVB, Luftfeuchte, Photoperiode", "#care", "Bereich"],
-          ["Terrarien-Planer & Urlaubsblatt", "Grundfläche, Volumen, 2D-Skizze, 7-Tage-Futterplan", "#planner", "Werkzeug"],
-          ["Winterruhe & Jahreskalender", "Phasenplan und 12-Monats-Übersicht", "#brumation", "Bereich"],
-          ["Einzug, Quarantäne & Geschlechtsbestimmung", "Zeitstrahl und sachliche Hinweise", "#arrival", "Bereich"],
-          ["Artenschutz & Kauf-Checkliste", "IUCN LC, Bedrohungen, verantwortungsvolle Haltung", "#conservation", "Bereich"],
-          ["Gesundheits-Check (Ampel)", "8 Warnsignale nach Dringlichkeit", "#health", "Bereich"],
-          ["Fortpflanzung & Nachzucht", "Bruttemperatur, Geschlechtsumkehr, Gelege", "#reproduction", "Bereich"],
-          ["Notfall-Kurzansicht", "Sofort handeln, Transport, Infos für die Tierarztpraxis", "#emergency", "Bereich"],
-          ["Checklisten & Pflegeprotokoll", "Abhakbare Listen und lokales Gewichtstagebuch", "#tools", "Bereich"],
-          ["Wissens-Quiz", "8 interaktive Fragen mit Erklärungen", "#quiz", "Lernen"],
-          ["Fachbegriff-Glossar", "Acrodont, Brumation, Dysecdysis, Het, ZZ/ZW …", "#glossary", "Nachschlagen"],
-          ["Quellenbibliothek", "Alle Studien, Leitlinien und Links gesammelt", "#sources", "Bereich"],
-        ]
-      : [
-          ["Taxonomy & Thermal Profile", "Systematics, species card and 20–42 °C zones", "#taxonomy", "Section"],
-          ["Habitat & Climate", "Australian interior, daily movement, temp comparison", "#habitat", "Section"],
-          ["Diet & Quick Food Check", "Plants, insects, toxic plants and feeding schedule", "#diet", "Section"],
-          ["Behavior & Signals", "Black beard, head bobbing, arm waving, comparison", "#behavior", "Section"],
-          ["Anatomy, Health & Embryo Timeline", "Organs, diseases, development in the egg", "#biology", "Section"],
-          ["Genetics Calculator", "Interactive 9-locus calculator", "#genetics", "Section"],
-          ["Morph Guide", "42 profiles with visual & trait comparison", "#morphs", "Section"],
-          ["Husbandry & Lighting", "Enclosure, UVB, humidity, photoperiod", "#care", "Section"],
-          ["Enclosure Planner & Sitter Sheet", "Floor area, volume, 2D plan, 7-day feeding sheet", "#planner", "Tool"],
-          ["Brumation & Seasonal Calendar", "Phase guide and 12-month overview", "#brumation", "Section"],
-          ["Arrival, Quarantine & Sexing", "Timeline and objective sexing notes", "#arrival", "Section"],
-          ["Conservation & Purchasing Checklist", "IUCN LC, threats, responsible keeping", "#conservation", "Section"],
-          ["Health Check", "8 warning signs by severity", "#health", "Section"],
-          ["Reproduction & Breeding", "Incubation temperature, sex reversal, clutches", "#reproduction", "Section"],
-          ["Emergency Quick Card", "Act fast, transport, what to tell the vet", "#emergency", "Section"],
-          ["Checklists & Care Log", "Interactive checklists and local weight diary", "#tools", "Section"],
-          ["Bearded Dragon Quiz", "8 interactive questions with explanations", "#quiz", "Learn"],
-          ["Glossary", "Acrodont, brumation, dysecdysis, het, ZZ/ZW …", "#glossary", "Reference"],
-          ["Sources Library", "All studies, guidelines and links in one place", "#sources", "Section"],
-        ]
-
-    for (const [title, snippet, href, category] of sectionItems) {
-      items.push({ id: `sec-${href}`, title, snippet, href, category })
+    for (const page of pages) {
+      for (const [id, de, en] of page.chapters) {
+        items.push({ id: "sec-" + id, title: isDe ? de : en, category: page[lang],
+          snippet: keywords[id]?.[k] ?? page[lang], href: "#" + id })
+      }
     }
 
     for (const p of profiles) {
@@ -172,7 +146,7 @@ export function GlobalSearch({ open, onClose, onNavigate }: GlobalSearchProps) {
         category: isDe ? "Gesundheit" : "Health",
         title: h.name,
         snippet: h.signs,
-        href: "#biology?item=" + healthIssues.indexOf(h),
+        href: "#conditions?item=" + healthIssues.indexOf(h),
       })
     }
 

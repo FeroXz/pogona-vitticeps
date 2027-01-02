@@ -177,7 +177,7 @@ export function FoodQuickCheck({ initial = "" }: { initial?: string }) {
               : "No match. Check spelling or positively identify any plant before feeding."}
           </p>
         ) : (
-          filtered.slice(0, 40).map((entry) => (
+          filtered.map((entry) => (
             <div key={entry.id} className="py-3 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="font-serif text-[1.05rem] text-foreground leading-snug">{entry.name}</p>
@@ -189,13 +189,6 @@ export function FoodQuickCheck({ initial = "" }: { initial?: string }) {
               <div className="shrink-0">{badgeFor(entry.status)}</div>
             </div>
           ))
-        )}
-        {filtered.length > 40 && (
-          <p className="py-3 text-center text-caption text-muted-foreground">
-            {isDe
-              ? `Zeige die ersten 40 von ${filtered.length} Treffern – Suche verfeinern.`
-              : `Showing first 40 of ${filtered.length} matches – refine your search.`}
-          </p>
         )}
       </div>
     </div>

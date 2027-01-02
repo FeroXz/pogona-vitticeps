@@ -23,7 +23,7 @@ export function MorphTraitsTable() {
   }
 
   return (
-    <section id="morph-traits" className="scroll-mt-24 mt-14 pt-9 border-t border-border/25">
+    <section id="morph-traits" className="scroll-mt-24 mt-2">
       <p className="folio-kicker mb-3">
         {isDe ? "Vergleich zweier Morphen" : "Comparison of two morphs"}
       </p>
@@ -48,7 +48,7 @@ export function MorphTraitsTable() {
         </p>
       ) : (
         <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
-          <table className="w-full min-w-[520px] table-fixed text-left [overflow-wrap:anywhere]">
+          <table className="mobile-rows w-full min-w-[520px] table-fixed text-left [overflow-wrap:anywhere]">
             <caption className="sr-only">
               {isDe ? "Vergleich der Merkmale von zwei ausgewählten Morphen" : "Comparison of traits of two selected morphs"}
             </caption>
@@ -63,8 +63,8 @@ export function MorphTraitsTable() {
               {rowLabels.map((label, i) => (
                 <tr key={label}>
                   <th scope="row" className="p-4 font-serif text-heading-md align-top">{label}</th>
-                  <td className="p-4 text-body-sm align-top">{cell(a, traitKeys[i])}</td>
-                  <td className="p-4 text-body-sm align-top">{cell(b, traitKeys[i])}</td>
+                  <td data-label={a?.name ?? "A"} className="p-4 text-body-sm align-top">{cell(a, traitKeys[i])}</td>
+                  <td data-label={b?.name ?? "B"} className="p-4 text-body-sm align-top">{cell(b, traitKeys[i])}</td>
                 </tr>
               ))}
             </tbody>

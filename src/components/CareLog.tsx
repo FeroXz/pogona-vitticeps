@@ -458,7 +458,7 @@ export function CareLog() {
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-body-sm">
+          <table className="mobile-rows w-full text-left border-collapse text-body-sm">
             <thead>
               <tr className="border-b border-border font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
                 <th className="py-2 pr-4 font-normal">{isDe ? "Datum" : "Date"}</th>
@@ -470,11 +470,11 @@ export function CareLog() {
             <tbody className="divide-y divide-border/60">
               {entries.map((entry) => (
                 <tr key={entry.id}>
-                  <td className="py-2.5 pr-4 font-mono tabular whitespace-nowrap">{entry.date}</td>
-                  <td className="py-2.5 pr-4 font-mono tabular whitespace-nowrap text-accent">
+                  <td data-label={isDe ? "Datum" : "Date"} className="py-2.5 pr-4 font-mono tabular whitespace-nowrap">{entry.date}</td>
+                  <td data-label={isDe ? "Gewicht" : "Weight"} className="py-2.5 pr-4 font-mono tabular whitespace-nowrap text-accent">
                     {entry.weight !== null ? `${entry.weight} g` : "—"}
                   </td>
-                  <td className="py-2.5 pr-4 text-foreground/90">{entry.note || "—"}</td>
+                  <td data-label={isDe ? "Notiz" : "Note"} className="py-2.5 pr-4 text-foreground/90">{entry.note || "—"}</td>
                   <td className="py-2.5 text-right print:hidden">
                     <button
                       type="button"

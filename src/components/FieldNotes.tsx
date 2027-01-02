@@ -344,11 +344,13 @@ export function NoteSearch() {
           value={query} onChange={(event) => setQuery(event.target.value)} />
       </label>
       <div role="status" className="text-body-sm text-muted-foreground mt-2">
+        {!term && (isDe ? "Durchsuche alle Kapitel oder öffne eine der ausgewählten Forschungsnotizen." : "Search all chapters or open one of the selected research notes.")}
         {term && (isDe ? `${results.length} Treffer in allen Kapiteln` : `${results.length} results across all chapters`)}
       </div>
       {term && <button type="button" className="text-body-sm underline underline-offset-4" onClick={() => setQuery("")}>
         {isDe ? "Suche zurücksetzen" : "Clear search"}
       </button>}
+      {!term && <NoteList notes={[...Object.values(studies), ...chapters.care.slice(0, 3)]} />}
       {results.length > 0 && <NoteList notes={results} search />}
     </div>
   )

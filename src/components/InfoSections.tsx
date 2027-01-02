@@ -1,7 +1,7 @@
 "use client"
 
-import { FieldNotes, NoteSearch, ResearchNote } from "./FieldNotes"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import { FieldNotes, ResearchNote } from "./FieldNotes"
+import type { Chapter } from "@/lib/navigation"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { getDietData, limitedGreens, plantSources, plantWarningGroups } from "@/data/diet"
@@ -12,17 +12,8 @@ import { EmbryoTimeline } from "./EmbryoTimeline"
 import { FoodQuickCheck } from "./FoodQuickCheck"
 import { getBiologyData } from "@/data/biology"
 import { sources } from "@/data/sources"
-import { useReveal } from "@/hooks/useReveal"
+
 import { useLanguage } from "@/i18n/language-provider"
-
-export type InfoTabId = "habitat" | "diet" | "behavior" | "biology"
-
-interface InfoSectionsProps {
-  detail: string
-  revision: number
-  activeTab: InfoTabId
-  onTabChange: (tab: InfoTabId) => void
-}
 
 const microhabitatsDe = [
   "Trockene Lichtungen", "Windgeschützte Verstecke", "Sonnige Aussichtspunkte",
@@ -41,20 +32,6 @@ const temperatureRanges: Range[] = [
   { de: "Kühles, schattiges Ende (RSPCA)", en: "Cool shaded end (RSPCA)", from: 22, to: 26, source: "rspca" },
   { de: "Nachts ohne Zusatzheizung möglich (VCA)", en: "Night without extra heat (VCA)", from: 18, to: 27, source: "housing" },
   { de: "Nachts nicht darunter (RSPCA)", en: "Night minimum (RSPCA)", from: 20, to: 22, source: "rspca" },
-]
-
-const tabsDe = [
-  { id: "habitat", label: "Lebensraum" },
-  { id: "diet", label: "Ernährung" },
-  { id: "behavior", label: "Verhalten" },
-  { id: "biology", label: "Gesundheit" },
-]
-
-const tabsEn = [
-  { id: "habitat", label: "Habitat" },
-  { id: "diet", label: "Diet & Nutrition" },
-  { id: "behavior", label: "Behavior" },
-  { id: "biology", label: "Anatomy & Health" },
 ]
 
 function HabitatPanel() {
@@ -150,13 +127,14 @@ function HabitatPanel() {
   )
 }
 
-function DietPanel({ initial }: { initial: string }) {
+function DietPanel({ initial, chapter }: { initial: string, chapter: Chapter }) {
   const { lang, isDe } = useLanguage()
   const { plantFoods, animalFoods, supplements, feedingSchedule, toxicFoods } = getDietData(lang)
 
   return (
     <div className="space-y-12">
-      <FoodQuickCheck initial={initial} />
+      {chapter === "diet" && <FoodQuickCheck initial={initial} />}
+      {chapter === "feeding" && <>
 
       <section className="space-y-4">
         <h3 className="font-serif text-display-sm">{isDe ? "Ernährung im Lebensverlauf" : "Diet across life stages"}</h3>
@@ -201,6 +179,8 @@ function DietPanel({ initial }: { initial: string }) {
         </figcaption>
       </figure>
 
+      </>}
+      {chapter === "plants" && <>
       {/* Plant Foods */}
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-foreground/20 mb-5">
@@ -222,6 +202,8 @@ function DietPanel({ initial }: { initial: string }) {
         </ul>
       </div>
 
+      </>}
+      {chapter === "unsafe-plants" && <>
       <section aria-labelledby="unsafe-plants" className="border-t border-border pt-7">
         <div className="flex flex-wrap items-baseline gap-3 justify-between">
           <h3 id="unsafe-plants" className="font-serif text-heading-lg text-foreground">
@@ -234,6 +216,9 @@ function DietPanel({ initial }: { initial: string }) {
             ? "Prüfe Salatmischungen, Küchenreste und selbst gepflückte Kräuter vor dem Füttern. Achte auch auf Pflanzen in Reichweite deiner Bartagame. Die Liste zeigt Beispiele und ist nicht vollständig."
             : "Check salad mixes, kitchen scraps and freshly picked greens before feeding. Check plants within reach of your dragon too. This list gives examples and is not exhaustive."}
         </p>
+        <p className="mt-4"><a className="text-accent underline" href="#/gesundheit#emergency">
+          {isDe ? "Bei Verdacht auf Vergiftung sofort eine reptilienkundige Praxis anrufen · Notfallkarte" : "Suspected poisoning? Call a reptile vet immediately · Emergency card"}
+        </a></p>
         {plantWarningGroups.map((group) => (
           <div key={group.de} className="mt-8">
             <h4 className="folio-kicker mb-3">{group[lang]}</h4>
@@ -271,6 +256,8 @@ function DietPanel({ initial }: { initial: string }) {
         </div>
       </section>
 
+      </>}
+      {chapter === "insects" && <>
       {/* Feeder Insects Table */}
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-foreground/20 mb-2">
@@ -280,7 +267,7 @@ function DietPanel({ initial }: { initial: string }) {
           <Badge variant="ochre">{isDe ? "Arten abwechseln" : "Rotate species"}</Badge>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="mobile-rows w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-border font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                 <th className="py-3 pr-4 font-normal">{isDe ? "Art" : "Species"}</th>
@@ -291,15 +278,15 @@ function DietPanel({ initial }: { initial: string }) {
             <tbody className="divide-y divide-border/70 text-body-sm">
               {animalFoods.map((item) => (
                 <tr key={item.name}>
-                  <td className="py-3.5 pr-4 font-serif text-[1.05rem] text-foreground whitespace-nowrap">
+                  <td data-label={isDe ? "Art" : "Species"} className="py-3.5 pr-4 font-serif text-[1.05rem] text-foreground whitespace-nowrap">
                     {item.name}
                   </td>
-                  <td className="py-3.5 pr-4 whitespace-nowrap">
+                  <td data-label={isDe ? "Rolle" : "Role"} className="py-3.5 pr-4 whitespace-nowrap">
                     <Badge variant={item.staple ? "spinifex" : "ochre"}>
                       {item.staple ? (isDe ? "Grundfutter" : "Staple") : (isDe ? "Nur als Leckerli" : "Treat / Limit")}
                     </Badge>
                   </td>
-                  <td className="py-3.5 text-muted-foreground">{item.notes}</td>
+                  <td data-label={isDe ? "Hinweise" : "Notes"} className="py-3.5 text-muted-foreground">{item.notes}</td>
                 </tr>
               ))}
             </tbody>
@@ -307,9 +294,10 @@ function DietPanel({ initial }: { initial: string }) {
         </div>
       </div>
 
-      {/* Reference Accordions */}
-      <Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="supplements">
+      </>}
+      {["supplements", "unsafe-plants", "feeding"].includes(chapter) &&
+      <Accordion type="single" collapsible defaultValue={chapter === "feeding" ? "schedule" : chapter === "unsafe-plants" ? "toxic" : "supplements"} className="w-full">
+        {chapter === "supplements" && <AccordionItem value="supplements">
           <AccordionTrigger>{isDe ? "Kalzium und Vitamine" : "Supplementation Protocol"}</AccordionTrigger>
           <AccordionContent>
             <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-4">
@@ -334,13 +322,13 @@ function DietPanel({ initial }: { initial: string }) {
               <a className="underline underline-offset-4 text-foreground/80" href={sources.feederNutrients2015[1]} target="_blank" rel="noopener noreferrer">{sources.feederNutrients2015[0]}</a>
             </p>
           </AccordionContent>
-        </AccordionItem>
+        </AccordionItem>}
 
-        <AccordionItem value="schedule">
+        {chapter === "feeding" && <AccordionItem value="schedule">
           <AccordionTrigger>{isDe ? "Fütterungsplan nach Alter" : "Feeding Schedule by Age"}</AccordionTrigger>
           <AccordionContent>
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="mobile-rows w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-border font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                     <th className="py-2 pr-4 font-normal">{isDe ? "Alter" : "Age"}</th>
@@ -352,19 +340,19 @@ function DietPanel({ initial }: { initial: string }) {
                 <tbody className="divide-y divide-border/60 text-body-sm">
                   {feedingSchedule.map((row) => (
                     <tr key={row.age}>
-                      <td className="py-3 pr-4 font-serif text-foreground ">{row.age}</td>
-                      <td className="py-3 pr-4 font-mono text-data-sm text-accent  tabular">{row.offer}</td>
-                      <td className="py-3 pr-4 text-muted-foreground ">{row.focus}</td>
-                      <td className="py-3 font-mono text-data-sm text-muted-foreground text-right  tabular">{row.monitor}</td>
+                      <td data-label={isDe ? "Alter" : "Age"} className="py-3 pr-4 font-serif text-foreground ">{row.age}</td>
+                      <td data-label={isDe ? "Futterangebot" : "Food offered"} className="py-3 pr-4 font-mono text-data-sm text-accent  tabular">{row.offer}</td>
+                      <td data-label={isDe ? "Schwerpunkt" : "Focus"} className="py-3 pr-4 text-muted-foreground ">{row.focus}</td>
+                      <td data-label={isDe ? "Beobachtung" : "Monitor"} className="py-3 font-mono text-data-sm text-muted-foreground text-right  tabular">{row.monitor}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </AccordionContent>
-        </AccordionItem>
+        </AccordionItem>}
 
-        <AccordionItem value="toxic">
+        {chapter === "unsafe-plants" && <AccordionItem value="toxic">
           <AccordionTrigger>{isDe ? "Weitere ungeeignete Lebensmittel" : "Other foods to avoid"}</AccordionTrigger>
           <AccordionContent>
             <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5">
@@ -379,18 +367,19 @@ function DietPanel({ initial }: { initial: string }) {
               ))}
             </ul>
           </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+        </AccordionItem>}
+      </Accordion>}
     </div>
   )
 }
 
-function BiologyPanel() {
+function BiologyPanel({ conditions }: { conditions: boolean }) {
   const { lang, isDe } = useLanguage()
   const { anatomy, reproduction, healthIssues } = getBiologyData(lang)
 
   return (
     <div className="space-y-12">
+      {!conditions ? <>
       <div className="grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-7">
           <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-0">
@@ -428,13 +417,14 @@ function BiologyPanel() {
       </div>
 
       <EmbryoTimeline />
+      </> : (
 
       <div>
         <h3 className="folio-kicker pb-3 border-b border-foreground/20 mb-2">
           {isDe ? "Krankheiten und Warnzeichen" : "Common Health Reference"}
         </h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="mobile-rows w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-border font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                 <th className="py-3 pr-5 font-normal min-w-[180px]">{isDe ? "Krankheit" : "Condition"}</th>
@@ -446,66 +436,35 @@ function BiologyPanel() {
             <tbody className="divide-y divide-border/70 text-body-sm align-top">
               {healthIssues.map((item, index) => (
                 <tr id={"biology-" + index} key={item.name}>
-                  <td className="py-4 pr-5 font-serif text-[1.05rem] text-foreground">
+                  <td data-label={isDe ? "Krankheit" : "Condition"} className="py-4 pr-5 font-serif text-[1.05rem] text-foreground">
                     {item.name}
                   </td>
-                  <td className="py-4 pr-5 text-muted-foreground">{item.cause}</td>
-                  <td className="py-4 pr-5 text-muted-foreground">{item.signs}</td>
-                  <td className="py-4 text-forest font-medium">{item.prevention}</td>
+                  <td data-label={isDe ? "Ursache" : "Cause"} className="py-4 pr-5 text-muted-foreground">{item.cause}</td>
+                  <td data-label={isDe ? "Klinische Anzeichen" : "Clinical Signs"} className="py-4 pr-5 text-muted-foreground">{item.signs}</td>
+                  <td data-label={isDe ? "Vorbeugung" : "Prevention"} className="py-4 text-forest font-medium">{item.prevention}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </div>)}
     </div>
   )
 }
 
-export function InfoSections({ activeTab, onTabChange, detail, revision }: InfoSectionsProps) {
+export function InfoSections({ chapter, detail }: { chapter: Chapter, detail: string }) {
   const { isDe } = useLanguage()
-  const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
-  const tabs = (isDe ? tabsDe : tabsEn) as Array<{ id: InfoTabId; label: string }>
-
+  const notes = chapter === "feeding" ? "diet" : chapter === "habitat" || chapter === "biology" || chapter === "behavior" ? chapter : null
   return (
-    <section
-      id="biology"
-      ref={sectionRef}
-      className={`editorial-section scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
-    >
-      <div className="editorial-container">
-        <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10">
-          <div className="lg:col-span-7">
-            <p className="folio-kicker mb-3">02 · {isDe ? "Naturgeschichte" : "Natural History"}</p>
-              <h2 className="font-serif text-display-md text-foreground font-normal">
-                {isDe ? "Lebensweise & Biologie" : "Ecology, Diet & Physiology"}
-              </h2>
-          </div>
-          <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
-            {isDe ? "Wie lebt die Bartagame im australischen Inland? Entdecke, was sie frisst, wie sie sich verständigt und woran du gesundheitliche Probleme erkennst." : "Explore life in the Australian interior, how diet changes with age, how dragons communicate and when to seek veterinary care."}
-          </p>
-        </header>
-
-        <NoteSearch />
-        <Tabs
-          value={activeTab}
-          onValueChange={(value) => onTabChange(value as InfoTabId)}
-          className="w-full"
-        >
-          <TabsList className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-1" aria-label={isDe ? "Kapitel zur Naturgeschichte" : "Natural history chapters"}>
-            {tabs.map((tab) => (
-              <TabsTrigger className="max-sm:whitespace-normal max-sm:tracking-normal max-sm:break-words" key={tab.id} value={tab.id}>
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-
-          <TabsContent value="habitat"><ResearchNote chapter="habitat" /><HabitatPanel /><FieldNotes chapter="habitat" /></TabsContent>
-          <TabsContent value="diet"><ResearchNote chapter="diet" /><DietPanel key={detail + ":" + revision} initial={detail} /><FieldNotes chapter="diet" /></TabsContent>
-          <TabsContent value="behavior"><BehaviorPanel key={detail + ":" + revision} /><ResearchNote chapter="behavior" /><FieldNotes chapter="behavior" /></TabsContent>
-          <TabsContent value="biology"><ResearchNote chapter="biology" /><BiologyPanel /><FieldNotes chapter="biology" /></TabsContent>
-        </Tabs>
-      </div>
+    <section className="editorial-container py-8">
+      {chapter === "habitat" ? <HabitatPanel />
+        : chapter === "biology" || chapter === "conditions" ? <BiologyPanel conditions={chapter === "conditions"} />
+        : chapter === "behavior" || chapter === "routine" ? <BehaviorPanel routineOnly={chapter === "routine"} />
+        : <DietPanel initial={detail} chapter={chapter} />}
+      {notes && <details className="mt-8 border-y border-border py-4">
+        <summary className="cursor-pointer font-serif text-heading-lg">{isDe ? "Forschung & häufige Fragen" : "Research & common questions"}</summary>
+        <ResearchNote chapter={notes} /><FieldNotes chapter={notes} />
+      </details>}
     </section>
   )
 }

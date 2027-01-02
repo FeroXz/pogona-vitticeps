@@ -19,7 +19,7 @@ interface SpecRow {
   note?: string
 }
 
-export function CareGuide() {
+export function CareGuide({ chapter }: { chapter: string }) {
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>()
   const { lang, isDe } = useLanguage()
   const { enclosureSpecs, lightingSpecs, substrateOptions, furniture, dosAndDonts, legalDE } = getCareData(lang)
@@ -117,35 +117,13 @@ export function CareGuide() {
       className={`editorial-section bg-surface-warm/70 scroll-mt-16 reveal ${isVisible ? "active" : ""}`}
     >
       <div className="editorial-container">
-        <header className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-16">
-          <div className="lg:col-span-7">
-            <p className="folio-kicker mb-3">03 · {isDe ? "Haltung" : "Husbandry"}</p>
-            <h2 className="font-serif text-display-md text-foreground font-normal">
-              {isDe ? "Haltungsparameter" : "Captive Care Specifications"}
-            </h2>
-          </div>
-          <p className="lg:col-span-5 text-body text-muted-foreground max-w-[46ch]">
-            {isDe
-              ? "Evidenzbasierte Umgebungsparameter für die langfristige Gesundheit von "
-              : "Evidence-based environmental parameters for maintaining "}
-            <em className="species-italic text-foreground">Pogona vitticeps</em>
-            {isDe ? " in der Haltung." : " in long-term health."}
-          </p>
-        </header>
-        <FieldNotes chapter="care" />
-
-        {/* 3-Column Open Specification Sheets */}
-        <div className="grid lg:grid-cols-3 gap-10 lg:gap-0 lg:divide-x lg:divide-border pb-14 border-b border-border">
-          {careColumns.map((col, idx) => (
+        {careColumns.filter(col => col.key === (chapter === "care" ? "enclosure" : chapter === "hygiene" ? "humidity" : chapter)).map(col => (
             <div
               key={col.key}
-              className={`flex flex-col ${
-                idx === 0 ? "lg:pr-8" : idx === 1 ? "lg:px-8" : "lg:pl-8"
-              }`}
-            >
+              className="max-w-4xl mx-auto">
               <div className="pb-4 border-b border-foreground/20 mb-2">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent mb-1">
-                  Spec {col.index}
+                  {isDe ? "Bereich" : "Section"} {col.index}
                 </p>
                 <h3 className="font-serif text-heading-lg text-foreground">{col.label}</h3>
                 <p className="text-caption text-muted-foreground mt-0.5">{col.subtitle}</p>
@@ -174,7 +152,7 @@ export function CareGuide() {
                 ))}
               </dl>
 
-              <Accordion type="single" collapsible className="mt-2">
+              <Accordion type="single" defaultValue={col.detailsId} collapsible className="mt-2">
                 <AccordionItem value={col.detailsId}>
                   <AccordionTrigger className="py-3 text-heading-sm font-sans font-medium">
                     {col.detailsTitle}
@@ -183,14 +161,12 @@ export function CareGuide() {
                 </AccordionItem>
               </Accordion>
             </div>
-          ))}
-        </div>
-
-        <HumidityCycle />
-        <PhotoperiodChart />
-
+        ))}
+        {chapter === "climate" && <><LightingGradient /><HumidityCycle /></>}
+        {chapter === "lighting" && <PhotoperiodChart />}
+        {chapter === "substrate" && <>
         {/* Substrate Selection Table */}
-        <div className="py-14 border-b border-border">
+        <div className="py-5 border-b border-border">
           <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
             <h3 className="font-serif text-display-sm text-foreground font-normal">
               {isDe ? "Bodengrund-Vergleich" : "Substrate Comparison"}
@@ -200,7 +176,7 @@ export function CareGuide() {
             </p>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="mobile-rows w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-foreground/20 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                   <th className="py-3 pr-5 font-normal">{isDe ? "Bodengrund" : "Substrate"}</th>
@@ -211,15 +187,15 @@ export function CareGuide() {
               <tbody className="divide-y divide-border/70 text-body-sm">
                 {substrateOptions.map((opt) => (
                   <tr key={opt.name}>
-                    <td className="py-3.5 pr-5 font-serif text-[1.05rem] text-foreground whitespace-nowrap">
+                    <td data-label={isDe ? "Bodengrund" : "Substrate"} className="py-3.5 pr-5 font-serif text-[1.05rem] text-foreground whitespace-nowrap">
                       {opt.name}
                     </td>
-                    <td className="py-3.5 pr-5 whitespace-nowrap">
+                    <td data-label={isDe ? "Bewertung" : "Verdict"} className="py-3.5 pr-5 whitespace-nowrap">
                       <Badge variant={opt.recommended ? "spinifex" : "terracotta"}>
                         {opt.recommended ? (isDe ? "Empfohlen" : "Recommended") : (isDe ? "Meiden" : "Avoid")}
                       </Badge>
                     </td>
-                    <td className="py-3.5 text-muted-foreground">{opt.notes}</td>
+                    <td data-label={isDe ? "Hinweise" : "Notes"} className="py-3.5 text-muted-foreground">{opt.notes}</td>
                   </tr>
                 ))}
               </tbody>
@@ -239,8 +215,9 @@ export function CareGuide() {
           </p>
         </div>
 
-        {/* Furniture Checklist */}
-        <div className="py-14 border-b border-border">
+        </>}
+        {chapter === "care" && <>
+        <div className="py-5 border-b border-border">
           <h3 className="font-serif text-display-sm text-foreground font-normal mb-6">
             {isDe ? "Einrichtungs- & Anreicherungs-Checkliste" : "Furniture & Enrichment Checklist"}
           </h3>
@@ -264,7 +241,8 @@ export function CareGuide() {
           </dl>
         </div>
 
-        {/* Do / Don't Ledger */}
+        </>}
+        {chapter === "standards" && <>
         <div className="py-14 grid md:grid-cols-2 gap-12">
           <div>
             <h3 className="flex items-center gap-2 font-serif text-heading-lg text-forest pb-3 border-b-2 border-forest/40 mb-4">
@@ -312,6 +290,11 @@ export function CareGuide() {
             ))}
           </ul>
         </div>
+        <details className="border-y border-border py-4">
+          <summary className="font-serif text-heading-lg cursor-pointer">{isDe ? "Häufige Fragen zur Haltung" : "Common husbandry questions"}</summary>
+          <FieldNotes chapter="care" />
+        </details>
+        </>}
       </div>
     </section>
   )

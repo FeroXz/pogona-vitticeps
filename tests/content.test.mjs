@@ -1,3 +1,4 @@
+import { pages, resolveRoute } from "../src/lib/navigation.ts"
 import test from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs"
@@ -45,37 +46,36 @@ test("DE and EN data arrays have identical lengths across all content modules", 
   assert.equal(consDe.purchasingChecklist.length, consEn.purchasingChecklist.length)
 })
 
-test("all Header and Footer internal hash links target existing section IDs or InfoTabs", () => {
-  const srcDir = path.join(root, "src")
-  const files = []
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name)
-      if (entry.isDirectory()) walk(full)
-      else if (entry.name.endsWith(".tsx")) files.push(full)
+test("every chapter has a unique, round-trippable bilingual route", () => {
+  const ids = new Set()
+  for (const page of pages) {
+    for (const [id, de, en] of page.chapters) {
+      assert.ok(de && en && !ids.has(id))
+      ids.add(id)
+      const route = resolveRoute("#" + id)
+      assert.equal(route.page.id, page.id)
+      assert.equal(resolveRoute(route.href).chapter[0], id)
     }
   }
-  walk(srcDir)
+})
 
-  const knownIds = new Set(["habitat", "diet", "behavior", "biology"])
-  const knownRoutes = new Set(["", "overview", "naturgeschichte", "genetik", "haltung", "gesundheit", "praxis"])
-  for (const file of files) {
-    const content = fs.readFileSync(file, "utf8")
-    for (const match of content.matchAll(/\bid="([^"]+)"/g)) {
-      knownIds.add(match[1])
-    }
-  }
+test("legacy links open the corresponding new chapters and keep search details", () => {
+  for (const [hash, id] of Object.entries({
+    "#/naturgeschichte": "habitat", "#/naturgeschichte#diet": "diet",
+    "#/praxis": "tools", "#/praxis#learn": "quiz", "#/haltung#planner": "planner",
+    "#/gesundheit#reproduction": "reproduction", "#/praxis#sources": "sources",
+    "#biology?item=1": "conditions", "#/haltung#arrival": "arrival",
+    "#/praxis#care-log": "care-log", "#/unknown": "hero",
+  })) assert.equal(resolveRoute(hash).chapter[0], id)
+  const route = resolveRoute("#/naturgeschichte#diet?item=L%C3%B6wenzahn")
+  assert.equal(resolveRoute(route.href).detail, "Löwenzahn")
+})
 
-  for (const navFile of ["Header.tsx", "Footer.tsx"]) {
-    const content = fs.readFileSync(path.join(srcDir, "components", navFile), "utf8")
-    for (const match of content.matchAll(/href:\s*"#([^"]*)"/g)) {
-      const target = match[1]
-      if (target.startsWith("/")) {
-        const route = target.slice(1).split("#")[0]
-        assert.ok(knownRoutes.has(route), `${navFile} links to unknown route #${target}`)
-      } else {
-        assert.ok(knownIds.has(target), `${navFile} links to unknown anchor #${target}`)
-      }
+test("all fixed links in the header and footer still resolve", () => {
+  for (const name of ["Header", "Footer", "Hero", "MorphGuide"]) {
+    const source = fs.readFileSync(path.join(root, "src/components", name + ".tsx"), "utf8")
+    for (const [, hash] of source.matchAll(/href="#([^"]+)"/g)) {
+      if (hash !== "/") assert.notEqual(resolveRoute("#" + hash).chapter[0], "hero", hash)
     }
   }
 })
