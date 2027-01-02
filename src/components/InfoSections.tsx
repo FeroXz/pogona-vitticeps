@@ -370,6 +370,16 @@ function DietPanel() {
                 </div>
               ))}
             </dl>
+            <p className="mt-4 text-caption text-muted-foreground leading-relaxed">
+              {isDe
+                ? "Forschungsüberblick: Eine geeignete UVB-Versorgung unterstützt die körpereigene Vitamin-D₃-Bildung zuverlässiger als orale Gaben allein. Nährstoffprofile von Futterinsekten hängen stark vom Aufwertungsfutter (Gut-Loading) ab."
+                : "Research context: Adequate UVB exposure supports physiological vitamin D₃ levels more reliably than oral supplementation alone. Feeder insect nutrient profiles depend strongly on gut-loading diets."}{" "}
+              <a className="underline underline-offset-4 text-foreground/80" href={sources.uvbD3[1]} target="_blank" rel="noopener noreferrer">{sources.uvbD3[0]}</a>
+              {" · "}
+              <a className="underline underline-offset-4 text-foreground/80" href={sources.nutritionReview[1]} target="_blank" rel="noopener noreferrer">{sources.nutritionReview[0]}</a>
+              {" · "}
+              <a className="underline underline-offset-4 text-foreground/80" href={sources.feederNutrients2015[1]} target="_blank" rel="noopener noreferrer">{sources.feederNutrients2015[0]}</a>
+            </p>
           </AccordionContent>
         </AccordionItem>
 

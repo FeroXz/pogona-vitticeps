@@ -1,3 +1,4 @@
+import { sources } from "@/data/sources"
 import { useLanguage } from "@/i18n/language-provider"
 
 export function Reproduction() {
@@ -79,6 +80,17 @@ export function Reproduction() {
           {isDe
             ? "Nachzucht erfordert Erfahrung, Zeit und finanzielle Mittel. Überlege vor der Zucht, wer die Jungtiere aufnimmt, und halte nur Tiere mit bekannter Herkunft."
             : "Breeding requires experience, time and resources. Before breeding, consider who will receive the young animals, and keep only animals with known origin."}
+        </p>
+        <p className="mt-3 text-center text-caption text-muted-foreground flex flex-wrap justify-center gap-x-4 gap-y-1">
+          <a className="underline underline-offset-4 text-foreground/80" href={sources.genetics[1]} target="_blank" rel="noopener noreferrer">
+            {sources.genetics[0]}
+          </a>
+          <a className="underline underline-offset-4 text-foreground/80" href={sources.sexDevelopment[1]} target="_blank" rel="noopener noreferrer">
+            {sources.sexDevelopment[0]}
+          </a>
+          <a className="underline underline-offset-4 text-foreground/80" href={sources.incubationCognition[1]} target="_blank" rel="noopener noreferrer">
+            {sources.incubationCognition[0]}
+          </a>
         </p>
       </div>
     </div></section>

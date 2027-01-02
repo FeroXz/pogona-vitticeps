@@ -3,6 +3,7 @@
 import { FieldNotes } from "./FieldNotes"
 import { HumidityCycle } from "./HumidityCycle"
 import { PhotoperiodChart } from "./PhotoperiodChart"
+import { sources } from "@/data/sources"
 
 import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
@@ -224,6 +225,18 @@ export function CareGuide() {
               </tbody>
             </table>
           </div>
+          <p className="mt-4 text-caption text-muted-foreground max-w-[82ch] leading-relaxed">
+            {isDe
+              ? "Zur Studienlage: Naturnahe, strukturierte Terrarien bieten stabilere Temperaturvielfalt und fördern Erkundungsverhalten; die Gesamtgröße kann den Nutzen von Einrichtung jedoch begrenzen. Bei Verstopfungsrisiken auf losem Substrat wirken Partikelgröße, Hydration, Temperatur und UVB/Kalziumversorgung zusammen."
+              : "Research context: Naturalistic, structured enclosures offer greater thermal heterogeneity and support exploratory behaviour, though overall size may limit the benefit of enrichment. Impaction risk on loose substrate reflects the combined effects of particle size, hydration, heat, and UVB/calcium status."}{" "}
+            <a className="underline underline-offset-4 text-foreground/80" href={sources.enclosureDesign[1]} target="_blank" rel="noopener noreferrer">
+              {sources.enclosureDesign[0]}
+            </a>
+            {" · "}
+            <a className="underline underline-offset-4 text-foreground/80" href={sources.enrichment[1]} target="_blank" rel="noopener noreferrer">
+              {sources.enrichment[0]}
+            </a>
+          </p>
         </div>
 
         {/* Furniture Checklist */}
